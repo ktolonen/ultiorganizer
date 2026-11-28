@@ -21,6 +21,10 @@ if (!isSuperAdmin()) {
 }
 require_once __DIR__ . '/../lib/pool.functions.php';
 
+// Keep exported IDs within the capacity of uo_pool.playoff_template.
+$templateIdMaxLength = 30;
+$templateIdPattern = '[a-zA-Z0-9_\-]{1,' . $templateIdMaxLength . '}';
+
 $error = '';
 if (isset($_POST['layout'])) {
     try {
@@ -33,7 +37,7 @@ if (isset($_POST['layout'])) {
         }
         RenderPlayoffTemplate($layout);
         $id = $_POST['template_id'] ?? '';
-        if (!is_string($id) || !preg_match('/^[a-zA-Z0-9_-]{1,100}$/D', $id)) {
+        if (!is_string($id) || !preg_match('/^' . $templateIdPattern . '$/D', $id)) {
             throw new InvalidArgumentException('Invalid template filename.');
         }
         header('Content-Type: application/json; charset=UTF-8');
@@ -230,7 +234,9 @@ ob_start();
 </div>
 <form method="post" action="?view=plugins/playoff_designer" id="pd-download" class="pd-tools">
 <button id="pd-undo" type="button"><?php echo _('Undo'); ?></button>
-<label><?php echo _('Template filename'); ?> <input id="pd-id" type="text" name="template_id" required="required" pattern="[a-zA-Z0-9_\-]{1,100}" /></label>
+<label><?php echo _('Template filename'); ?>
+<input id="pd-id" type="text" name="template_id" required="required"
+    maxlength="<?php echo $templateIdMaxLength; ?>" pattern="<?php echo $templateIdPattern; ?>" /></label>
 <input id="pd-data" name="layout" type="hidden" />
 <button type="submit"><?php echo _('Download JSON'); ?></button>
 </form>

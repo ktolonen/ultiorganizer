@@ -25,7 +25,8 @@ spreadsheet macros with an editor organized around games and advancement.
 4. Download JSON. The creator generates the standings layout automatically for
    new or edited brackets. A loaded template downloaded without any routing
    changes retains its original layout.
-5. Deploy the file under `cust/<customization>/layouts/<id>.json`.
+5. Deploy the file under `cust/<customization>/layouts/<id>.json`. The ID can
+   contain up to 30 characters, excluding the `.json` extension.
    Set the pool's playoff template to `<id>` without the extension, or use
    `<N>_teams_<R>_rounds.json` for automatic lookup. For supported generic
    filenames, run the layout checker. Verify `?view=poolstatus&pool=<id>` on
