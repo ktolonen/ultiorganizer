@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "teams": 4,
+  "rounds": 2,
+  "moves": [
+    [
+      1,
+      3,
+      2,
+      4
+    ],
+    [
+      1,
+      2,
+      3,
+      4
+    ]
+  ],
+  "rows": [
+    [
+      {"text": "[round 1]","borders": [],"bold": true,"center": true},
+      {"text": "[round 2]","borders": [],"bold": true,"center": true},
+      {"text": "[placement]","borders": [],"bold": true,"center": true}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/1]","borders": ["right","top"],"bold": true,"center": true},
+      {"text": "[winner 1/1]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 2]","borders": ["right","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left","right","top"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": ["top"],"bold": false,"center": false},
+      {"text": "[game 2/1]","borders": ["right"],"bold": true,"center": true},
+      {"text": "[placement 1]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 3]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["right"],"bold": false,"center": false},
+      {"text": "","borders": ["left","top"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/2]","borders": ["right","top"],"bold": true,"center": true},
+      {"text": "[winner 1/2]","borders": ["left","right","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 4]","borders": ["right","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left","top"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": ["top"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 2]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["top"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": true,"center": true},
+      {"text": "[loser 1/1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/2]","borders": ["right","top"],"bold": true,"center": true},
+      {"text": "[placement 3]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/2]","borders": ["right","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left","top"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["top"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": true,"center": true},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 4]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["top"],"bold": false,"center": false}
+    ]
+  ]
+}

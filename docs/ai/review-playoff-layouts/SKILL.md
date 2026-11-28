@@ -1,6 +1,6 @@
 ---
 name: review-playoff-layouts
-description: Read-only review skill for Ultiorganizer playoff bracket layouts. Use after adding or changing a `cust/<id>/layouts/<N>_teams_<R>_rounds.html` template, after editing the `PlayoffTemplate()` placeholder contract in `lib/pool.functions.php`, or after editing the move-comment parser in `GeneratePlayoffPools()`. Run the bundled checker first, then report findings without editing files.
+description: Read-only review skill for Ultiorganizer playoff bracket layouts. Use after adding or changing a `cust/<id>/layouts/<N>_teams_<R>_rounds.json` template or a legacy HTML template, after editing the `PlayoffTemplate()` placeholder contract in `lib/pool.functions.php`, or after editing the move-comment parser in `GeneratePlayoffPools()`. Run the bundled checker first, then report findings without editing files.
 metadata:
   short-description: Review playoff bracket layout placeholders, widths, and move-comment block
 ---
@@ -19,7 +19,7 @@ Always read this reference first:
 
 Use this skill for read-only review of:
 
-- placeholder coverage and consistency in `cust/*/layouts/<N>_teams_<R>_rounds.html`
+- placeholder coverage and consistency in `cust/*/layouts/<N>_teams_<R>_rounds.{json,html}`
 - CSS percentage widths and per-row column structure in those templates
 - move-comment data, when present, against the renderer's permutation contract
 - file naming versus declared rounds and the default-mode round-count formula
@@ -38,7 +38,7 @@ Use repo state to identify the first review scope:
 - `git diff --name-only`
 - `git diff --cached --name-only`
 
-Prioritize changed `cust/*/layouts/*.html` files first, then the `PlayoffTemplate()` callers and `GeneratePlayoffPools()` if those changed.
+Prioritize changed `cust/*/layouts/*.{json,html}` files first, then the `PlayoffTemplate()` callers and `GeneratePlayoffPools()` if those changed.
 
 ## Checker workflow
 
@@ -48,7 +48,7 @@ Run the bundled checker before manual review:
 
 Limit to changed files when the change scope is small:
 
-- `php docs/ai/review-playoff-layouts/scripts/check-playoff-layouts.php --file=cust/default/layouts/6_teams_3_rounds.html`
+- `php docs/ai/review-playoff-layouts/scripts/check-playoff-layouts.php --file=cust/default/layouts/6_teams_3_rounds.json`
 
 Limit to odd-team templates when reviewing odd-N work:
 
@@ -58,7 +58,7 @@ Pass `-v` for the informational notes that explain odd-team bye wiring and simil
 
 The checker enforces these rules:
 
-- file name `<N>_teams_<R>_rounds.html` matches the declared `[round 1..R]` headers and the `[placement]` header
+- file name `<N>_teams_<R>_rounds.json` (or legacy `.html`) matches the declared `[round 1..R]` headers and the `[placement]` header
 - `[team 1..N]` and `[placement 1..N]` are present, each `[placement N]` exactly once
 - each `[game R/G]` token appears exactly once and stays inside `1..R`
 - every `[winner R/G]` and `[loser R/G]` references an existing `[game R/G]`, with an explicit allowance for the odd-N bye pseudo-winner at `[winner 1/⌈N/2⌉]`

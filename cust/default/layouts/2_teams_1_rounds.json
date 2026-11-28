@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "teams": 2,
+  "rounds": 1,
+  "moves": [],
+  "rows": [
+    [
+      {"text": "[round 1]","borders": [],"bold": true,"center": true},
+      {"text": "[placement]","borders": [],"bold": true,"center": true}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/1]","borders": ["right","top"],"bold": true,"center": true},
+      {"text": "[placement 1]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 2]","borders": ["right","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left","top"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": ["top"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 2]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["top"],"bold": false,"center": false}
+    ]
+  ]
+}

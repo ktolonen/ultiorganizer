@@ -3092,6 +3092,109 @@ function SeriesRanking($series_id)
     return $ranking;
 }
 
+/** Render a versioned data-only bracket into the existing placeholder contract. */
+function RenderPlayoffTemplate(array $layout): string
+{
+    if (($layout['version'] ?? null) !== 1
+        || !is_int($layout['teams'] ?? null) || $layout['teams'] < 2 || $layout['teams'] > 128
+        || !is_int($layout['rounds'] ?? null) || $layout['rounds'] < 1 || $layout['rounds'] > 8
+        || !is_array($layout['rows'] ?? null) || !$layout['rows'] || count($layout['rows']) > 1024
+        || !is_array($layout['moves'] ?? null)) {
+        throw new InvalidArgumentException('Invalid bracket structure.');
+    }
+    $teams = $layout['teams'];
+    $rounds = $layout['rounds'];
+    $html = '';
+    if ($layout['moves']) {
+        if (count($layout['moves']) !== $rounds) {
+            throw new InvalidArgumentException('Expected one movement permutation per round.');
+        }
+        $html = "<!-- corresponding moves:\n";
+        foreach ($layout['moves'] as $move) {
+            if (!is_array($move)) {
+                throw new InvalidArgumentException('Invalid movement permutation.');
+            }
+            $sorted = $move;
+            sort($sorted);
+            if ($sorted !== range(1, $teams)) {
+                throw new InvalidArgumentException('Each movement must contain every team position exactly once.');
+            }
+            $html .= implode(' ', $move) . "\n";
+        }
+        $html .= "-->\n";
+    }
+    $html .= "<table style='border-collapse:separate' cellpadding='2' cellspacing='0' border='0' width='100%'>\n";
+    foreach ($layout['rows'] as $row) {
+        if (!is_array($row) || count($row) !== $rounds + 1) {
+            throw new InvalidArgumentException('Invalid bracket column count.');
+        }
+        $html .= "<tr>\n";
+        foreach ($row as $cell) {
+            if (!is_array($cell) || !is_string($cell['text'] ?? null) || strlen($cell['text']) > 100
+                || !is_array($cell['borders'] ?? null) || !is_bool($cell['bold'] ?? null)
+                || !is_bool($cell['center'] ?? null)) {
+                throw new InvalidArgumentException('Invalid bracket cell.');
+            }
+            $text = $cell['text'];
+            if ($text !== '' && $text !== 'BYE'
+                && !preg_match('/^\[(?:(?:round|team|placement) [1-9][0-9]*|placement|(?:game|winner|loser) [1-9][0-9]*\/[1-9][0-9]*)\]$/D', $text)) {
+                throw new InvalidArgumentException('Invalid bracket placeholder.');
+            }
+            $style = 'width:' . (100 / ($rounds + 1)) . '%;';
+            foreach ($cell['borders'] as $border) {
+                if (!in_array($border, ['top', 'right', 'bottom', 'left'], true)) {
+                    throw new InvalidArgumentException('Invalid bracket border.');
+                }
+                $style .= 'border-' . $border . ': 1px solid #E0E0E0;';
+            }
+            if ($cell['bold']) {
+                $style .= 'font-weight:bold;';
+            }
+            if ($cell['center']) {
+                $style .= 'text-align: center;vertical-align: middle;';
+            }
+            $html .= "<td style='" . $style . "'>" . ($text === '' ? '&nbsp;' : $text) . '</td>';
+        }
+        $html .= "\n</tr>\n";
+    }
+    preg_match_all('/\[(round|team|game|winner|loser|placement)(?: ([0-9]+)(?:\/([0-9]+))?)?\]/', $html, $tokens, PREG_SET_ORDER);
+    $counts = [];
+    foreach ($tokens as $token) {
+        $counts[$token[0]] = ($counts[$token[0]] ?? 0) + 1;
+        $kind = $token[1];
+        $number = isset($token[2]) ? (int) $token[2] : 0;
+        if (($kind === 'team' || $kind === 'placement') && $number > $teams
+            || in_array($kind, ['round', 'game', 'winner', 'loser'], true) && $number > $rounds
+            || isset($token[3]) && (int) $token[3] > (int) ceil($teams / 2)) {
+            throw new InvalidArgumentException('Bracket placeholder is out of range.');
+        }
+    }
+    for ($number = 1; $number <= $teams; $number++) {
+        if (empty($counts['[team ' . $number . ']']) || ($counts['[placement ' . $number . ']'] ?? 0) !== 1) {
+            throw new InvalidArgumentException('Missing team or duplicate or missing placement.');
+        }
+    }
+    if (($counts['[placement]'] ?? 0) !== 1) {
+        throw new InvalidArgumentException('Expected one placement header.');
+    }
+    for ($number = 1; $number <= $rounds; $number++) {
+        if (($counts['[round ' . $number . ']'] ?? 0) !== 1 || empty($counts['[game ' . $number . '/1]'])) {
+            throw new InvalidArgumentException('Missing round header or game.');
+        }
+    }
+    foreach ($tokens as $token) {
+        if ($token[1] === 'game' && $counts[$token[0]] !== 1) {
+            throw new InvalidArgumentException('Duplicate game placeholder.');
+        }
+        if (in_array($token[1], ['winner', 'loser'], true)
+            && empty($counts['[game ' . $token[2] . '/' . $token[3] . ']'])
+            && !($teams % 2 === 1 && $token[1] === 'winner' && (int) $token[3] === (int) ceil($teams / 2))) {
+            throw new InvalidArgumentException('Winner or loser references a missing game.');
+        }
+    }
+    return $html . "</table>\n";
+}
+
 function PlayoffTemplate($teams, $rounds, $id = "")
 {
     global $include_prefix;
@@ -3103,12 +3206,24 @@ function PlayoffTemplate($teams, $rounds, $id = "")
     // Layout ids are plain filenames; strip anything that could escape the layouts
     // directory (path traversal) before using $id in a filesystem path.
     $id = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $id);
-    if (is_file($include_prefix . "cust/" . CUSTOMIZATIONS . "/layouts/" . $id . ".html")) {
-        $ret2 = file_get_contents($include_prefix . "cust/" . CUSTOMIZATIONS . "/layouts/" . $id . ".html");
-    } elseif (is_file($include_prefix . "cust/default/layouts/" . $id . ".html")) {
-        $ret2 = file_get_contents($include_prefix . "cust/default/layouts/" . $id . ".html");
-    } else {
-        $ret2 = "";
+    foreach (array_unique([CUSTOMIZATIONS, 'default']) as $customization) {
+        $base = $include_prefix . 'cust/' . $customization . '/layouts/' . $id;
+        if (is_file($base . '.json')) {
+            try {
+                $layout = json_decode(file_get_contents($base . '.json'), true, 32, JSON_THROW_ON_ERROR);
+                if (!is_array($layout) || ($layout['teams'] ?? null) !== (int) $teams
+                    || ($layout['rounds'] ?? null) !== (int) $rounds) {
+                    throw new InvalidArgumentException('Invalid bracket data.');
+                }
+                return RenderPlayoffTemplate($layout);
+            } catch (JsonException | InvalidArgumentException $error) {
+                error_log('Invalid playoff template ' . $id . ': ' . $error->getMessage());
+            }
+        }
+        if (is_file($base . '.html')) {
+            return file_get_contents($base . '.html');
+        }
     }
+    $ret2 = "";
     return $ret2;
 }

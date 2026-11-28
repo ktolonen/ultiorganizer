@@ -45,6 +45,8 @@ Uploads are stored `0644` in `0775` directories so a web server running as anoth
 
 Install packages include `sql/ultiorganizer.sql` and `conf/config.inc.example.php` for the installer; don't expose them for browsing afterwards.
 
+The bundled playoff layouts now use JSON. Deploy the new `cust/default/layouts/*.json` files together with the PHP renderer. After updating, remove the old bundled `*_teams_*_rounds.html` files and the obsolete `playoff_layouts.ods` and `playoff_layouts.xls` files. Custom HTML templates remain supported. See [playoff-templates.md](playoff-templates.md) for the visual designer.
+
 Extracting an update package over an installation does not delete files a release removed. Delete them by hand; for example, the legacy `mobile/` directory is no longer shipped and its leftover pages no longer work.
 
 After an update that changes translations, gracefully reload the web server (or PHP-FPM). gettext caches each `.mo` catalog per worker process, so old workers keep showing the previous strings until they restart.

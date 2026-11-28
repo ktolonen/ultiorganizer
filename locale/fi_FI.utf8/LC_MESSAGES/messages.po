@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 16:28+0200\n"
+"POT-Creation-Date: 2026-11-28 22:53+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: stm <stm2@sourceforge.net>\n"
 "Language-Team: Ultiorganizer\n"
@@ -838,7 +838,8 @@ msgstr "Vierasjoukkueen spirit-keskeytykset"
 #: cust/bula/pdfscoresheet.php:72 cust/default/pdfscoresheet.php:68
 #: cust/gummis/pdfscoresheet.php:70 cust/slkl/pdfscoresheet.php:68
 #: cust/windmill/pdfscoresheet.php:72 lib/scoresheethistory.functions.php:700
-#: user/adddefensesheet.php:211 user/addscoresheet.php:691
+#: plugins/playoff_designer.php:70 user/adddefensesheet.php:211
+#: user/addscoresheet.php:691
 msgid "Away team"
 msgstr "Vierasjoukkue"
 
@@ -922,6 +923,10 @@ msgstr "Blogger"
 #: user/scoresheethistory.php:207
 msgid "Both teams forfeited"
 msgstr "Molemmat joukkueet luovuttivat"
+
+#: plugins/playoff_designer.php:228
+msgid "Bracket"
+msgstr "Kaavio"
 
 #: statistics.php:50 statistics.php:269 lib/pool.functions.php:303
 #: lib/standings.functions.php:953
@@ -1825,6 +1830,10 @@ msgstr "Poista kävijäloki käytöstä"
 msgid "Disc retrieval"
 msgstr "Kiekon nouto"
 
+#: plugins/playoff_designer.php:73
+msgid "Discard unsaved changes?"
+msgstr "Hylätäänkö tallentamattomat muutokset?"
+
 #: timekeeper/index.php:61 timekeeper/index.php:167
 msgid "Dismiss"
 msgstr "Kuittaa"
@@ -1920,6 +1929,10 @@ msgstr ""
 #: timekeeper/index.php:127
 msgid "Done"
 msgstr "Valmis"
+
+#: plugins/playoff_designer.php:235
+msgid "Download JSON"
+msgstr "Lataa JSON"
 
 #: admin/privacyplayer.php:111
 msgid "Download player privacy report"
@@ -2711,6 +2724,7 @@ msgstr "TM ka."
 #: cust/gummis/pdfscoresheet.php:273 cust/slkl/pdfscoresheet.php:251
 #: cust/wfdf/pdfscoresheet.php:659 cust/wfdf/pdfscoresheet.php:1586
 #: cust/windmill/pdfscoresheet.php:249 lib/search.functions.php:865
+#: plugins/playoff_designer.php:64
 msgid "Game"
 msgstr "Peli"
 
@@ -3270,8 +3284,8 @@ msgstr "Kotijoukkueen spirit-keskeytykset"
 #: admin/editgame.php:156 cust/bula/pdfscoresheet.php:71
 #: cust/default/pdfscoresheet.php:67 cust/gummis/pdfscoresheet.php:69
 #: cust/slkl/pdfscoresheet.php:67 cust/windmill/pdfscoresheet.php:71
-#: lib/scoresheethistory.functions.php:700 user/adddefensesheet.php:209
-#: user/addscoresheet.php:689
+#: lib/scoresheethistory.functions.php:700 plugins/playoff_designer.php:69
+#: user/adddefensesheet.php:209 user/addscoresheet.php:689
 msgid "Home team"
 msgstr "Kotijoukkue"
 
@@ -3373,6 +3387,10 @@ msgstr ""
 #: admin/eventdataimport.php:230
 msgid "Import"
 msgstr "Tuo"
+
+#: plugins/playoff_designer.php:224
+msgid "Import JSON"
+msgstr "Tuo JSON"
 
 #: admin/eventdataimport.php:217
 msgid "Import as new event"
@@ -3492,8 +3510,9 @@ msgstr "Ei oikeuksia."
 #: admin/seasonstandings.php:19 admin/seasonteams.php:19
 #: admin/serieteams.php:33 admin/spirit.php:689 admin/spiritsettings.php:12
 #: admin/tdtools.php:237 admin/translations.php:482
-#: cust/slkl/mass-accreditation.php:22 spiritkeeper/editgame.php:24
-#: spiritkeeper/editgame.php:43 user/addspirit.php:77 user/addspirit.php:92
+#: cust/slkl/mass-accreditation.php:22 plugins/playoff_designer.php:20
+#: spiritkeeper/editgame.php:24 spiritkeeper/editgame.php:43
+#: user/addspirit.php:77 user/addspirit.php:92
 msgid "Insufficient user rights"
 msgstr "Riittämättömät käyttöoikeudet."
 
@@ -3539,6 +3558,10 @@ msgstr "Virheellinen linkkikohde."
 #: install.php:733
 msgid "Invalid password (min. 5, max. 20 characters)."
 msgstr "Virheellinen salasana (vähintään 5 ja enintään 20 merkkiä)."
+
+#: plugins/playoff_designer.php:45 plugins/playoff_designer.php:72
+msgid "Invalid playoff template."
+msgstr "Virheellinen playoff-pohja."
 
 #: admin/seasonpoints.php:116
 #, php-format
@@ -3781,6 +3804,10 @@ msgstr "Livestriimin URL"
 msgid "Live video"
 msgstr "Live video"
 
+#: plugins/playoff_designer.php:221
+msgid "Load"
+msgstr "Avaa"
+
 #: lib/timetable.functions.php:731
 msgid "Local time"
 msgstr "Paikallisaika"
@@ -3858,6 +3885,10 @@ msgstr "Lokit"
 #: admin/addlocations.php:181
 msgid "Longitude"
 msgstr "Pituusaste"
+
+#: plugins/playoff_designer.php:67
+msgid "Loser"
+msgstr "Häviäjä"
 
 #: poolstatus.php:948
 msgid "Losers continue in:"
@@ -4232,6 +4263,10 @@ msgstr ""
 #: scorekeeper/addscorecap.php:103
 msgid "New point cap"
 msgstr "Uusi pistekatto"
+
+#: plugins/playoff_designer.php:223
+msgid "New template"
+msgstr "Uusi pohja"
 
 #: admin/translations.php:561
 msgid "New translation"
@@ -4784,6 +4819,7 @@ msgstr "Syntymäpaikka"
 #: poolstatus.php:710 poolstatus.php:713 teams.php:325
 #: admin/finalstandings.php:162 admin/seasonpools.php:123
 #: ext/countrystatus.php:229 ext/eventpools.php:189 ext/poolstatus.php:187
+#: plugins/playoff_designer.php:68
 msgid "Placement"
 msgstr "Sijoitus"
 
@@ -4965,6 +5001,10 @@ msgstr "Pudotuspeli"
 #: admin/seasonpools.php:251 admin/seasonpools.php:253
 msgid "Playoff games"
 msgstr "Pudotuspelit"
+
+#: plugins/playoff_designer.php:213 plugins/playoff_designer.php:595
+msgid "Playoff template designer"
+msgstr "Playoff-pohjien suunnittelu"
 
 #: admin/poolgames.php:196 admin/seriesgames.php:103
 msgid "Playoff-type of pool"
@@ -5601,6 +5641,7 @@ msgid "Rosters"
 msgstr "Pelaajalistat"
 
 #: poolstatus.php:561 admin/seasonpoints.php:194 admin/seasonpoints.php:237
+#: plugins/playoff_designer.php:63
 msgid "Round"
 msgstr "Kierros"
 
@@ -6083,6 +6124,14 @@ msgstr "Rankkaus"
 msgid "Select"
 msgstr "Valitse"
 
+#: plugins/playoff_designer.php:226
+msgid ""
+"Select a game, BYE or placement to change its source. Choosing a source "
+"swaps it with the current assignment."
+msgstr ""
+"Valitse peli, BYE-paikka tai sijoitus muuttaaksesi sen lähdettä. Valittu "
+"lähde ja nykyinen lähde vaihtavat paikkaa."
+
 #: admin/translations.php:473
 msgid "Select a key and edit each supported language on its own row."
 msgstr "Valitse avain ja muokkaa jokaista tuettua kieltä omalla rivillään."
@@ -6449,7 +6498,7 @@ msgstr "Ääni päälle"
 
 #: admin/accreditation.php:138 admin/eventviewer.php:142
 #: admin/finalstandings.php:144 admin/seasonscoresheethistory.php:60
-#: user/scoresheethistory.php:400
+#: plugins/playoff_designer.php:71 user/scoresheethistory.php:400
 msgid "Source"
 msgstr "Lähde"
 
@@ -6838,8 +6887,8 @@ msgstr "Tehtävä"
 #: lib/search.functions.php:168 lib/search.functions.php:234
 #: lib/search.functions.php:388 lib/search.functions.php:552
 #: lib/search.functions.php:718 lib/swissdraw.functions.php:215
-#: plugins/reassign_playoffpools.php:55 user/enrollteam.php:77
-#: user/respteams.php:22 user/scoresheethistory.php:677
+#: plugins/playoff_designer.php:65 plugins/reassign_playoffpools.php:55
+#: user/enrollteam.php:77 user/respteams.php:22 user/scoresheethistory.php:677
 msgid "Team"
 msgstr "Joukkue"
 
@@ -6927,7 +6976,7 @@ msgstr "Aikalisän ottava joukkue"
 #: admin/seasonscoresheethistory.php:56 admin/seasonseries.php:122
 #: admin/seasonstats.php:25 admin/seasonstats.php:39 admin/seasonteams.php:16
 #: admin/serieteams.php:29 admin/stats.php:135
-#: lib/scoresheethistory.functions.php:642
+#: lib/scoresheethistory.functions.php:642 plugins/playoff_designer.php:222
 msgid "Teams"
 msgstr "Joukkueet"
 
@@ -6947,10 +6996,14 @@ msgstr "Joukkueet edustavat maita eivätkä seuroja. Seurakentät piilotetaan."
 msgid "Teams saved"
 msgstr "Joukkueet tallennettu"
 
-#: admin/addseasonpools.php:216 timekeeper/index.php:60
-#: timekeeper/index.php:103
+#: admin/addseasonpools.php:216 plugins/playoff_designer.php:215
+#: timekeeper/index.php:60 timekeeper/index.php:103
 msgid "Template"
 msgstr "Pohja"
+
+#: plugins/playoff_designer.php:233
+msgid "Template filename"
+msgstr "Pohjan tiedostonimi"
 
 #: user/addresult.php:116
 #, php-format
@@ -7696,6 +7749,7 @@ msgstr "Ratkaisematta"
 
 #: admin/seasonmoves.php:174 admin/seasonmoves.php:207
 #: admin/seasonstandings.php:601 admin/stats.php:151
+#: plugins/playoff_designer.php:232
 msgid "Undo"
 msgstr "Kumoa"
 
@@ -8043,6 +8097,10 @@ msgstr "Kumpi aloitti hyökkäyksessä?"
 #: teamcard.php:713
 msgid "Win-%"
 msgstr "Voitto-%"
+
+#: plugins/playoff_designer.php:66
+msgid "Winner"
+msgstr "Voittaja"
 
 #: user/addresult.php:38 user/addresult.php:40
 #, php-format
