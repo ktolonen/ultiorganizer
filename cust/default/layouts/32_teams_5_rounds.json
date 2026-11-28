@@ -1,0 +1,1488 @@
+{
+  "version": 1,
+  "teams": 32,
+  "rounds": 5,
+  "moves": [],
+  "rows": [
+    [
+      {"text": "[round 1]","borders": [],"bold": true,"center": true},
+      {"text": "[round 2]","borders": [],"bold": true,"center": true},
+      {"text": "[round 3]","borders": [],"bold": true,"center": true},
+      {"text": "[round 4]","borders": [],"bold": true,"center": true},
+      {"text": "[round 5]","borders": [],"bold": true,"center": true},
+      {"text": "[placement]","borders": [],"bold": true,"center": true}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/1]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/1]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 2]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/1]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/1]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 3]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/2]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/2]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 4]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/1]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/1]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 5]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/3]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/3]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 6]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/2]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/2]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 7]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/4]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/4]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 8]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/1]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/1]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 9]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": true},
+      {"text": "","borders": ["left","top"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/5]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/5]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 10]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/3]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/3]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 11]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/6]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/6]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 12]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/2]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/2]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 13]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/7]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/7]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 14]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/4]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/4]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 15]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/8]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/8]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 16]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/1]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 1]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 17]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/9]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/9]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 18]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/5]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/5]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 19]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/10]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/10]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 20]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/3]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/3]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 21]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/11]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/11]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 22]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/6]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/6]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 23]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/12]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/12]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 24]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/2]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/2]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 25]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": true},
+      {"text": "","borders": ["left","top"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/13]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/13]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[placement 2]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 26]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/7]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/7]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 27]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/14]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/14]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 28]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/4]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/4]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 29]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/15]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/15]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[loser 4/1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 30]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[game 5/2]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 3]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/8]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/8]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[loser 4/2]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 31]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/16]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/16]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[loser 3/1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 4]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 32]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/3]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/3]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/2]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/3]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 5]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/3]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/4]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/4]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/4]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 6]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/3]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/4]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 7]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/4]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/5]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/5]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 8]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/2]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/5]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/5]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/3]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/6]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/6]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/4]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/5]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 9]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/5]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/7]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/7]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/6]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/6]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/6]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/7]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/8]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/8]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[placement 10]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/8]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/5]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/6]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 11]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/6]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/5]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 12]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/7]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/7]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/6]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/7]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 13]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/7]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/8]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/8]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/8]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 14]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/7]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/8]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 15]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/8]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 16]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/9]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/9]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/2]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/9]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/9]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/3]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/10]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/10]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/4]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/9]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/9]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/5]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/11]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/11]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/6]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/10]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/10]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/7]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/12]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/12]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/8]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/9]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 17]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/9]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": true},
+      {"text": "","borders": ["left","top"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/13]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/13]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/10]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/11]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/11]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/11]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/14]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/14]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/12]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/10]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/10]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/13]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/15]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/15]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[placement 18]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/14]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/12]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/12]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/15]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/16]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 2/16]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[loser 4/9]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 1/16]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/10]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 19]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/10]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/9]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 20]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/11]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/11]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/10]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/11]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 21]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/11]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/12]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/12]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/12]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 22]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/11]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/12]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 23]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/12]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/9]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/13]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/13]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 24]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/10]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/13]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/13]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/11]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/14]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/14]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/12]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/13]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 25]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/13]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/15]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/15]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/14]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/14]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/14]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/15]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 3/16]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 3/16]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "[placement 26]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 2/16]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/13]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/14]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 27]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/14]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/13]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 28]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/15]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/15]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/14]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/15]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 29]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/15]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 4/16]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 4/16]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 3/16]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 30]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/15]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 5/16]","borders": [],"bold": true,"center": true},
+      {"text": "[placement 31]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[loser 4/16]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 32]","borders": ["bottom"],"bold": false,"center": false}
+    ]
+  ]
+}

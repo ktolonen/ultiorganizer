@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "teams": 3,
+  "rounds": 2,
+  "moves": [
+    [
+      3,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      3
+    ]
+  ],
+  "rows": [
+    [
+      {"text": "[round 1]","borders": [],"bold": true,"center": true},
+      {"text": "[round 2]","borders": [],"bold": true,"center": true},
+      {"text": "[placement]","borders": [],"bold": true,"center": true}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 3]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "[winner 1/2]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": true,"center": true},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[game 2/1]","borders": [],"bold": true,"center": true},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 1]","borders": ["left","bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[game 1/1]","borders": [],"bold": true,"center": true},
+      {"text": "[winner 1/1]","borders": ["left","bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "[team 2]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "","borders": ["left"],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "[placement 2]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": true,"center": true},
+      {"text": "[loser 1/1]","borders": ["bottom"],"bold": false,"center": false},
+      {"text": "[placement 3]","borders": ["bottom"],"bold": false,"center": false}
+    ],
+    [
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": false,"center": false},
+      {"text": "","borders": [],"bold": true,"center": true}
+    ]
+  ]
+}

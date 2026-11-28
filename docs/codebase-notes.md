@@ -22,6 +22,7 @@ Implementation notes for third-party code, PDFs, plugins, customizations, guards
 ## Plugins
 
 - `plugins/` are optional and primarily admin-only tools.
+- Keep plugin-specific functionality, CSS and JavaScript inside the plugin PHP file so installing a plugin does not require separate skin or script assets. Shared runtime helpers belong in the existing relevant `lib/` module.
 - Normal application behavior should not depend on plugins.
 - `plugins/*.php` are routed admin views, not standalone scripts. They should run through `?view=plugins/...` and use `plugins/auth.php` for direct-hit redirect/auth behavior.
 

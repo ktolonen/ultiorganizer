@@ -27,7 +27,7 @@ Use this index to find existing shared helpers before adding new utility code or
 - `lib/pdf.interfaces.php`: PDF purpose-file interfaces (`SchedulePdf`, `ScoreSheetPdf`, `BundledPlayerListScoreSheet`) implemented by `cust/*/pdfschedule.php` and `pdfscoresheet.php`.
 - `lib/player.functions.php`: player/profile CRUD, roster/profile sync, player stats, profile media, and CSV export.
 - `lib/plugin.functions.php`: plugin manifest lookup by category/type/format.
-- `lib/pool.functions.php`: pool/template CRUD, pool teams and games, standings-derived moves, playoff generation, swiss helpers, and CSV export.
+- `lib/pool.functions.php`: pool/template CRUD, pool teams and games, standings-derived moves, playoff generation, JSON layout validation/rendering, swiss helpers, and CSV export.
 - `lib/privacy.functions.php`: privacy export, anonymization, deletion, and audit helpers for registered-user and player data.
 - `lib/reservation.functions.php`: reservation/field CRUD, scheduled-game lookups, unscheduled-team helpers, and delete checks.
 - `lib/scorekeeper.functions.php`: scorekeeping links for Scorekeeper: issuing, replacing and revoking tokens, the event's link list, the printable field sheet, opening a link (`ScorekeeperTokenIdFromLink()` resolves the QR string to a token id), claiming pending tokens after login, the live coverage check behind `ScorekeeperGrantCovers()`, granted games and events, and the inline-SVG QR code.

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 16:28+0200\n"
+"POT-Creation-Date: 2026-11-28 22:53+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: stm <stm2@sourceforge.net>\n"
 "Language-Team: Ultiorganizer\n"
@@ -858,7 +858,8 @@ msgstr "Pausas de espíritu visitante"
 #: cust/bula/pdfscoresheet.php:72 cust/default/pdfscoresheet.php:68
 #: cust/gummis/pdfscoresheet.php:70 cust/slkl/pdfscoresheet.php:68
 #: cust/windmill/pdfscoresheet.php:72 lib/scoresheethistory.functions.php:700
-#: user/adddefensesheet.php:211 user/addscoresheet.php:691
+#: plugins/playoff_designer.php:70 user/adddefensesheet.php:211
+#: user/addscoresheet.php:691
 msgid "Away team"
 msgstr "Equipo visitante"
 
@@ -942,6 +943,10 @@ msgstr "Blogger"
 #: user/scoresheethistory.php:207
 msgid "Both teams forfeited"
 msgstr "Ambos equipos forfeit"
+
+#: plugins/playoff_designer.php:228
+msgid "Bracket"
+msgstr "Llave"
 
 #: statistics.php:50 statistics.php:269 lib/pool.functions.php:303
 #: lib/standings.functions.php:953
@@ -1860,6 +1865,10 @@ msgstr "Deshabilitar el registro de visitantes"
 msgid "Disc retrieval"
 msgstr "Recuperación del disco"
 
+#: plugins/playoff_designer.php:73
+msgid "Discard unsaved changes?"
+msgstr "¿Descartar los cambios sin guardar?"
+
 #: timekeeper/index.php:61 timekeeper/index.php:167
 msgid "Dismiss"
 msgstr "Descartar"
@@ -1954,6 +1963,10 @@ msgstr ""
 #: timekeeper/index.php:127
 msgid "Done"
 msgstr "Listo"
+
+#: plugins/playoff_designer.php:235
+msgid "Download JSON"
+msgstr "Descargar JSON"
 
 #: admin/privacyplayer.php:111
 msgid "Download player privacy report"
@@ -2751,6 +2764,7 @@ msgstr "GF Avg."
 #: cust/gummis/pdfscoresheet.php:273 cust/slkl/pdfscoresheet.php:251
 #: cust/wfdf/pdfscoresheet.php:659 cust/wfdf/pdfscoresheet.php:1586
 #: cust/windmill/pdfscoresheet.php:249 lib/search.functions.php:865
+#: plugins/playoff_designer.php:64
 msgid "Game"
 msgstr "Juego"
 
@@ -3307,8 +3321,8 @@ msgstr "Pausas de espíritu local"
 #: admin/editgame.php:156 cust/bula/pdfscoresheet.php:71
 #: cust/default/pdfscoresheet.php:67 cust/gummis/pdfscoresheet.php:69
 #: cust/slkl/pdfscoresheet.php:67 cust/windmill/pdfscoresheet.php:71
-#: lib/scoresheethistory.functions.php:700 user/adddefensesheet.php:209
-#: user/addscoresheet.php:689
+#: lib/scoresheethistory.functions.php:700 plugins/playoff_designer.php:69
+#: user/adddefensesheet.php:209 user/addscoresheet.php:689
 msgid "Home team"
 msgstr "Equipo local"
 
@@ -3412,6 +3426,10 @@ msgstr ""
 #: admin/eventdataimport.php:230
 msgid "Import"
 msgstr "Importar"
+
+#: plugins/playoff_designer.php:224
+msgid "Import JSON"
+msgstr "Importar JSON"
 
 #: admin/eventdataimport.php:217
 msgid "Import as new event"
@@ -3531,8 +3549,9 @@ msgstr "Derechos insuficientes."
 #: admin/seasonstandings.php:19 admin/seasonteams.php:19
 #: admin/serieteams.php:33 admin/spirit.php:689 admin/spiritsettings.php:12
 #: admin/tdtools.php:237 admin/translations.php:482
-#: cust/slkl/mass-accreditation.php:22 spiritkeeper/editgame.php:24
-#: spiritkeeper/editgame.php:43 user/addspirit.php:77 user/addspirit.php:92
+#: cust/slkl/mass-accreditation.php:22 plugins/playoff_designer.php:20
+#: spiritkeeper/editgame.php:24 spiritkeeper/editgame.php:43
+#: user/addspirit.php:77 user/addspirit.php:92
 msgid "Insufficient user rights"
 msgstr "Derechos de usuario insuficientes"
 
@@ -3578,6 +3597,10 @@ msgstr "Destino de enlace no válido."
 #: install.php:733
 msgid "Invalid password (min. 5, max. 20 characters)."
 msgstr "Contraseña no válida (mínimo 5, máximo 20 caracteres)."
+
+#: plugins/playoff_designer.php:45 plugins/playoff_designer.php:72
+msgid "Invalid playoff template."
+msgstr "Plantilla de playoffs no válida."
 
 #: admin/seasonpoints.php:116
 #, php-format
@@ -3820,6 +3843,10 @@ msgstr "URL de transmisión en vivo"
 msgid "Live video"
 msgstr "Vídeo en vivo"
 
+#: plugins/playoff_designer.php:221
+msgid "Load"
+msgstr "Cargar"
+
 #: lib/timetable.functions.php:731
 msgid "Local time"
 msgstr "Hora local"
@@ -3897,6 +3924,10 @@ msgstr "Registros"
 #: admin/addlocations.php:181
 msgid "Longitude"
 msgstr "Longitud"
+
+#: plugins/playoff_designer.php:67
+msgid "Loser"
+msgstr "Perdedor"
 
 #: poolstatus.php:948
 msgid "Losers continue in:"
@@ -4272,6 +4303,10 @@ msgstr ""
 #: scorekeeper/addscorecap.php:103
 msgid "New point cap"
 msgstr "Nuevo límite de puntos"
+
+#: plugins/playoff_designer.php:223
+msgid "New template"
+msgstr "Nueva plantilla"
 
 #: admin/translations.php:561
 msgid "New translation"
@@ -4830,6 +4865,7 @@ msgstr "Lugar de nacimiento"
 #: poolstatus.php:710 poolstatus.php:713 teams.php:325
 #: admin/finalstandings.php:162 admin/seasonpools.php:123
 #: ext/countrystatus.php:229 ext/eventpools.php:189 ext/poolstatus.php:187
+#: plugins/playoff_designer.php:68
 msgid "Placement"
 msgstr "Clasificación"
 
@@ -5010,6 +5046,10 @@ msgstr "Play-off"
 #: admin/seasonpools.php:251 admin/seasonpools.php:253
 msgid "Playoff games"
 msgstr "Juegos de Play-off"
+
+#: plugins/playoff_designer.php:213 plugins/playoff_designer.php:595
+msgid "Playoff template designer"
+msgstr "Diseñador de plantillas de playoffs"
 
 #: admin/poolgames.php:196 admin/seriesgames.php:103
 msgid "Playoff-type of pool"
@@ -5650,6 +5690,7 @@ msgid "Rosters"
 msgstr "Listas de Jugadores"
 
 #: poolstatus.php:561 admin/seasonpoints.php:194 admin/seasonpoints.php:237
+#: plugins/playoff_designer.php:63
 msgid "Round"
 msgstr "Ronda"
 
@@ -6136,6 +6177,15 @@ msgstr "Sembrados"
 msgid "Select"
 msgstr "Seleccionar"
 
+#: plugins/playoff_designer.php:226
+msgid ""
+"Select a game, BYE or placement to change its source. Choosing a source "
+"swaps it with the current assignment."
+msgstr ""
+"Selecciona un juego, un pase directo (BYE) o una posición de clasificación "
+"para cambiar su origen. El origen elegido se intercambia con la asignación "
+"actual."
+
 #: admin/translations.php:473
 msgid "Select a key and edit each supported language on its own row."
 msgstr "Selecciona una llave y edita cada idioma admitido en su propia fila."
@@ -6505,7 +6555,7 @@ msgstr "Sonido activado"
 
 #: admin/accreditation.php:138 admin/eventviewer.php:142
 #: admin/finalstandings.php:144 admin/seasonscoresheethistory.php:60
-#: user/scoresheethistory.php:400
+#: plugins/playoff_designer.php:71 user/scoresheethistory.php:400
 msgid "Source"
 msgstr "Fuente"
 
@@ -6896,8 +6946,8 @@ msgstr "Tareas"
 #: lib/search.functions.php:168 lib/search.functions.php:234
 #: lib/search.functions.php:388 lib/search.functions.php:552
 #: lib/search.functions.php:718 lib/swissdraw.functions.php:215
-#: plugins/reassign_playoffpools.php:55 user/enrollteam.php:77
-#: user/respteams.php:22 user/scoresheethistory.php:677
+#: plugins/playoff_designer.php:65 plugins/reassign_playoffpools.php:55
+#: user/enrollteam.php:77 user/respteams.php:22 user/scoresheethistory.php:677
 msgid "Team"
 msgstr "Equipo"
 
@@ -6985,7 +7035,7 @@ msgstr "Equipo tomando tiempo fuera"
 #: admin/seasonscoresheethistory.php:56 admin/seasonseries.php:122
 #: admin/seasonstats.php:25 admin/seasonstats.php:39 admin/seasonteams.php:16
 #: admin/serieteams.php:29 admin/stats.php:135
-#: lib/scoresheethistory.functions.php:642
+#: lib/scoresheethistory.functions.php:642 plugins/playoff_designer.php:222
 msgid "Teams"
 msgstr "Equipos"
 
@@ -7007,10 +7057,14 @@ msgstr ""
 msgid "Teams saved"
 msgstr "Equipos salvados"
 
-#: admin/addseasonpools.php:216 timekeeper/index.php:60
-#: timekeeper/index.php:103
+#: admin/addseasonpools.php:216 plugins/playoff_designer.php:215
+#: timekeeper/index.php:60 timekeeper/index.php:103
 msgid "Template"
 msgstr "Plantilla"
+
+#: plugins/playoff_designer.php:233
+msgid "Template filename"
+msgstr "Nombre de archivo de la plantilla"
 
 #: user/addresult.php:116
 #, php-format
@@ -7785,6 +7839,7 @@ msgstr "Indeciso"
 
 #: admin/seasonmoves.php:174 admin/seasonmoves.php:207
 #: admin/seasonstandings.php:601 admin/stats.php:151
+#: plugins/playoff_designer.php:232
 msgid "Undo"
 msgstr "Deshacer"
 
@@ -8139,6 +8194,10 @@ msgstr "¿Quién empezó en la ofensiva?"
 #: teamcard.php:713
 msgid "Win-%"
 msgstr "Ganadas-%"
+
+#: plugins/playoff_designer.php:66
+msgid "Winner"
+msgstr "Ganador"
 
 #: user/addresult.php:38 user/addresult.php:40
 #, php-format

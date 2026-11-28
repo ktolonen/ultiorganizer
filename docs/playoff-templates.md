@@ -1,25 +1,69 @@
 # Playoff templates
 
-HTML bracket templates under `cust/<id>/layouts/` are static scaffolds with placeholder tokens. `poolstatus.php` fills them with team names, scores and final placements, and `GeneratePlayoffPools()` in `lib/pool.functions.php` reads an optional move-comment block to wire up the bracket flow.
+Data-only JSON bracket templates under `cust/<id>/layouts/` describe cells, connecting borders and team movements. The renderer generates HTML with placeholder tokens; templates contain no executable code or raw HTML. `poolstatus.php` fills them with team names, scores and final placements, and `GeneratePlayoffPools()` in `lib/pool.functions.php` reads an optional move-comment block to wire up the bracket flow.
 
-## Adding a template
+## Visual designer
 
-1. Sketch the bracket: round-1 pairings, later pairings, and where each placement comes from. Anything beyond a plain knock-out usually needs a move-comment block.
-2. Copy a template with the same column count to `cust/<id>/layouts/<N>_teams_<R>_rounds.html` (or `cust/default/layouts/` for the global default).
-3. Keep `R + 1` cells per row with period-decimal widths summing to 100%.
-4. Fill round 1 with `[team N]` and `[game 1/G]`, later rounds with `[winner R/G]`, `[loser R/G]` and `[game R/G]`, and the last column with `[placement P]`.
-5. Add the move-comment block if needed, and `BYE` markers for an odd team carried forward.
-6. Run `php docs/ai/review-playoff-layouts/scripts/check-playoff-layouts.php --file=<path>`.
-7. Check `?view=poolstatus&pool=<id>` on desktop and mobile; the bracket lines are CSS borders and break silently.
+Open **Administration > Database > Playoff template designer**, or
+`?view=plugins/playoff_designer` (superadmin access required). This plugin replaces
+spreadsheet macros with an editor organized around games and advancement.
+
+1. Load a bundled template, import a JSON template, or enter a team count and
+   select **New template**. The creator uses the same round count as the pool
+   generator. Each round has a game for every pair and a BYE for the last slot
+   when the team count is odd.
+2. Select a game to see its sources and connected paths. In the first round,
+   teams are paired in their pool slot order. Set that order in the pool.
+   For later rounds, choose a winner, loser, or BYE from the previous round.
+   Selecting a source swaps it with the current assignment, so each outcome
+   still feeds exactly one slot. Solid lines show winners and byes, and dashed
+   lines show losers.
+3. Select a placement to choose which final-round result determines it.
+   Two-team playoffs use the only game's winner and loser as first and second
+   place. Use **Undo** to revert up to 50 swaps. Scroll the diagram to see more
+   rounds or games.
+4. Download JSON. The creator generates the standings layout automatically for
+   new or edited brackets. A loaded template downloaded without any routing
+   changes retains its original layout.
+5. Deploy the file under `cust/<customization>/layouts/<id>.json`.
+   Set the pool's playoff template to `<id>` without the extension, or use
+   `<N>_teams_<R>_rounds.json` for automatic lookup. For supported generic
+   filenames, run the layout checker. Verify `?view=poolstatus&pool=<id>` on
+   desktop and mobile before using the template for an event.
+
+The designer edits a draft in the browser and downloads a file for deployment.
+It does not change tournament data or rewrite movement rules in pools that have
+already been generated.
+
+## JSON format
+
+Version 1 has integer `teams` (2..128), integer `rounds` (1..8), `moves`, and
+`rows`. Every row has exactly `rounds + 1` cells. A cell has `text` (one placeholder,
+`BYE`, or an empty string), `borders` (a list of `top`, `right`, `bottom`, `left`),
+`bold` (boolean), and `center` (boolean). Columns have equal widths.
+
+`moves` is empty for standard movements, or contains exactly `rounds` arrays,
+each a permutation of integers 1..teams. It has the same semantics as the legacy
+move-comment block described below. The renderer emits that block for existing
+pool-generation consumers, so their mapping and placeholder contracts stay the
+same.
+
+The bundled HTML layouts have been migrated to JSON, retaining their cells,
+borders and movement permutations. JSON separates the bracket data from HTML
+and avoids shipping the static HTML files that some hosting malware scanners
+misclassify. Acceptance still depends on the hosting scanner; this is not a
+guarantee that a particular signature will stop matching.
 
 ## File location and lookup
 
 Templates live under `cust/<id>/layouts/` and are loaded through `PlayoffTemplate($teams, $rounds, $id = "")` in `lib/pool.functions.php`:
 
 1. If `$id` is empty, it is built from the team and round count: `<N>_teams_<R>_rounds`.
-2. The loader looks for `cust/<CUSTOMIZATIONS>/layouts/<id>.html` first.
-3. If that file does not exist, it falls back to `cust/default/layouts/<id>.html`.
-4. If neither is present, the renderer falls back to a plain table per round and a list of placements.
+2. The loader looks for `cust/<CUSTOMIZATIONS>/layouts/<id>.json` first and validates and renders it.
+3. Legacy `<id>.html` is still supported in the same customization directory.
+4. The same JSON-then-HTML lookup runs in `cust/default/layouts/` as fallback.
+5. Invalid JSON is logged and skipped. If no usable template is present, the
+   renderer falls back to a plain table per round and a list of placements.
 
 A pool's `uo_pool.playoff_template` overrides the derived `$id`, pointing one bracket at a tournament-specific layout.
 
@@ -58,7 +102,7 @@ Cell widths in a row sum to 100% and use period decimals (`33.3333333333333%`); 
 
 ## The move-comment block
 
-Some templates open with a comment that tells `GeneratePlayoffPools()` how to move teams between pools and how to map the final pool's standings to event placements:
+The JSON renderer generates a comment from `moves`. Legacy HTML templates may open with a comment that tells `GeneratePlayoffPools()` how to move teams between pools and how to map the final pool's standings to event placements:
 
 ```
 <!--  corresponding moves:
@@ -102,7 +146,7 @@ The validator allows `[winner R/⌈N/2⌉]` to exist without a matching `[game R
 
 ## Validator
 
-`docs/ai/review-playoff-layouts/scripts/check-playoff-layouts.php` checks:
+`docs/ai/review-playoff-layouts/scripts/check-playoff-layouts.php` checks JSON and legacy HTML layouts. JSON first passes the runtime validator and is rendered into the same placeholder contract. The checker then checks:
 
 - file name vs declared `[round R]` and `[placement]` headers
 - coverage of `[team 1..N]` and `[placement 1..N]`
@@ -112,12 +156,16 @@ The validator allows `[winner R/⌈N/2⌉]` to exist without a matching `[game R
 - per-row td count of `R + 1` and width sum near 100 percent
 - well-formed move-comment block with exactly `R` permutation lines
 
-Run it with `--odd` to focus on odd-team templates, `--file=` for a single file, and `-v` for informational notes such as the bye carry-over annotation.
+Run `php docs/ai/review-playoff-layouts/scripts/test-json-layouts.php` for the JSON renderer contract and invalid-input regression checks.
+
+Run the layout checker with `--odd` to focus on odd-team templates, `--file=` for a single file, and `-v` for informational notes such as the bye carry-over annotation.
 
 ## Related files
 
 - `lib/pool.functions.php`: `PlayoffTemplate()` (template lookup) and `GeneratePlayoffPools()` (pool generation, move-comment parsing, special vs standard moves).
 - `poolstatus.php`: main page that consumes the placeholder grammar; canonical reference for substitution behaviour.
 - `ext/poolstatus.php`, `ext/eventpools.php`, `ext/countrystatus.php`: alternative entry points that share the placeholder contract.
-- `cust/default/layouts/`: ships the canonical templates plus the `playoff_layouts.ods` / `.xls` design aids.
+- `cust/default/layouts/`: ships the canonical JSON templates.
+- `plugins/playoff_designer.php`: self-contained visual editor, including its CSS and JavaScript.
+- `lib/pool.functions.php`: shared JSON validation and rendering.
 - `docs/ai/review-playoff-layouts/SKILL.md`: read-only review skill, with the bundled validator under `scripts/`.
