@@ -273,6 +273,132 @@ function GamePool($gameId)
     return $result;
 }
 
+/** Effective Rule A settings for a GameResult() row, or null. */
+function GameMixedRatio($game)
+{
+    if (empty($game) || !empty($game['forfeit'])) {
+        return null;
+    }
+    $players = (int) ($game['mixed_ratio_players'] ?? 0);
+    $pull = !empty($game['mixed_ratio_pull']);
+    if (!GameHasStarted($game)) {
+        $pool = PoolInfo((int) ($game['pool'] ?? 0));
+        $players = (int) ($pool['mixed_ratio_rule'] ?? 0) === 1 ? (int) $pool['players_per_side'] : 0;
+        $pull = !empty($pool['majority_pull']);
+    }
+    if (!in_array($players, [5, 7], true)) {
+        return null;
+    }
+    return ['players' => $players, 'pull' => $pull, 'opening' => $game['mixed_ratio_opening'] ?? null];
+}
+
+function GameMixedRatioPoolValueSql($field)
+{
+    return "(SELECT p.$field FROM uo_game_pool gp
+        JOIN uo_pool p ON p.pool_id=gp.pool
+        WHERE gp.game=uo_game.game_id AND gp.timetable=1
+          AND p.mixed_ratio_rule=1 AND p.players_per_side IN (5,7))";
+}
+
+function GameMixedRatioStartSql()
+{
+    $players = GameMixedRatioPoolValueSql('players_per_side');
+    $pull = GameMixedRatioPoolValueSql('majority_pull');
+    // Single-table UPDATE assigns in order. Read hasstarted before setting it.
+    return "mixed_ratio_players=IF(COALESCE(hasstarted,0)=0,$players,mixed_ratio_players),
+        mixed_ratio_pull=IF(COALESCE(hasstarted,0)=0,COALESCE($pull,0),mixed_ratio_pull)";
+}
+
+/** Saves the first point's majority, checking the settings and choice shown to the editor. */
+function GameSetMixedRatioOpening($gameId, $opening, $expectedOpening, $expectedPlayers)
+{
+    if (!hasEditGameEventsRight($gameId)) {
+        die('Insufficient rights to edit game events');
+    }
+    $choices = ['' => 'NULL', 'F' => "'F'", 'M' => "'M'"];
+    if (!in_array($opening, [null, 'F', 'M'], true)
+        || !in_array($expectedOpening, [null, 'F', 'M'], true)
+        || !in_array($expectedPlayers, [5, 7], true)
+    ) {
+        return false;
+    }
+    $ratio = GameMixedRatio(GameResult($gameId));
+    if ($ratio === null || $ratio['players'] !== $expectedPlayers || $ratio['opening'] !== $expectedOpening) {
+        return false;
+    }
+    if ($opening === $expectedOpening) {
+        return true;
+    }
+    ScoresheetHistorySnapshotIfNeeded($gameId);
+    $players = GameMixedRatioPoolValueSql('players_per_side');
+    DBExecute(sprintf(
+        "UPDATE uo_game SET mixed_ratio_opening=%s
+        WHERE game_id=%d AND forfeit=0 AND mixed_ratio_opening <=> %s
+          AND IF(COALESCE(hasstarted,0)=0,$players,mixed_ratio_players)=%d",
+        $choices[$opening ?? ''],
+        (int) $gameId,
+        $choices[$expectedOpening ?? ''],
+        $expectedPlayers,
+    ));
+    if (DBAffectedRows() < 1) {
+        return false;
+    }
+    ScoresheetHistoryRecord($gameId, 'mixed_ratio', 'update', [
+        'opening' => $opening,
+        'players' => $expectedPlayers,
+    ]);
+    return true;
+}
+
+/** Returns the majority group on a one-based point under Rule A. */
+function GameMixedRatioMajority($opening, $point)
+{
+    if ($point < 1 || !in_array($opening, ['F', 'M'], true)) {
+        return null;
+    }
+    return intdiv($point, 2) % 2 === 0 ? $opening : ($opening === 'F' ? 'M' : 'F');
+}
+
+function GameMixedRatioText($players, $majority, bool $compact = false)
+{
+    if (!in_array($players, [5, 7], true) || !in_array($majority, ['F', 'M'], true)) {
+        return '';
+    }
+    $minority = intdiv($players, 2);
+    $female = $minority + ($majority === 'F' ? 1 : 0);
+    $male = $players - $female;
+    return $compact
+        ? sprintf(_("%1\$dF / %2\$dM"), $female, $male)
+        : sprintf(_("%d female-matching / %d male-matching"), $female, $male);
+}
+
+/** Maps recorded goals to the prescribed majority while their running scores identify the points. */
+function GameMixedRatioGoals($game, $goals, $ratio)
+{
+    if ($ratio === null || $ratio['opening'] === null || $goals === []) {
+        return [];
+    }
+    // A partial sheet does not say where result-only points occurred.
+    $last = $goals[count($goals) - 1];
+    if ((int) $last['homescore'] !== (int) $game['homescore']
+        || (int) $last['visitorscore'] !== (int) $game['visitorscore']
+    ) {
+        return [];
+    }
+    $home = 0;
+    $away = 0;
+    $majorities = [];
+    foreach ($goals as $goal) {
+        $home += (int) $goal['ishomegoal'] === 1 ? 1 : 0;
+        $away += (int) $goal['ishomegoal'] === 0 ? 1 : 0;
+        if ((int) $goal['homescore'] !== $home || (int) $goal['visitorscore'] !== $away) {
+            break;
+        }
+        $majorities[(int) $goal['num']] = GameMixedRatioMajority($ratio['opening'], $home + $away);
+    }
+    return $majorities;
+}
+
 /**
  * Which team took the first offence, or null when it was never recorded.
  *
@@ -1452,7 +1578,8 @@ function GameUpdateResult($gameId, $home, $away, $snapshot = true)
             ScoresheetHistorySnapshotIfNeeded($gameId);
         }
         $query = sprintf(
-            "UPDATE uo_game SET homescore='%s', visitorscore='%s', isongoing='1', hasstarted='1' WHERE game_id='%s'",
+            "UPDATE uo_game SET %s, homescore='%s', visitorscore='%s', isongoing='1', hasstarted='1' WHERE game_id='%s'",
+            GameMixedRatioStartSql(),
             DBEscapeString($home),
             DBEscapeString($away),
             DBEscapeString($gameId),
@@ -1491,7 +1618,7 @@ function GameApplyScoreTap($gameId, $home, $delta)
     $homeDelta = $home ? ($delta > 0 ? 1 : -1) : 0;
     $awayDelta = $home ? 0 : ($delta > 0 ? 1 : -1);
     DBExecute(sprintf(
-        "UPDATE uo_game SET homescore=COALESCE(homescore,0)+%1\$d, visitorscore=COALESCE(visitorscore,0)+%2\$d,
+        "UPDATE uo_game SET %5\$s, homescore=COALESCE(homescore,0)+%1\$d, visitorscore=COALESCE(visitorscore,0)+%2\$d,
 			isongoing=1, hasstarted=1
 		WHERE game_id=%3\$d AND (hasstarted=0 OR isongoing=1)
 			AND COALESCE(homescore,0)+%1\$d BETWEEN 0 AND %4\$d
@@ -1500,6 +1627,7 @@ function GameApplyScoreTap($gameId, $home, $delta)
         $awayDelta,
         (int) $gameId,
         MAX_GAME_SCORE,
+        GameMixedRatioStartSql(),
     ));
     if (DBAffectedRows() < 1) {
         return false;
@@ -1595,7 +1723,8 @@ function GameSetResult($gameId, $home, $away, $updatePools = true, $expected = n
 
         ScoresheetHistorySnapshotIfNeeded($gameId);
         $query = sprintf(
-            "UPDATE uo_game SET homescore='%s', visitorscore='%s', isongoing='0', hasstarted='2', timer_start=NULL, timer_pause_start=NULL, timer_paused_duration=0 WHERE game_id='%s'%s",
+            "UPDATE uo_game SET %s, homescore='%s', visitorscore='%s', isongoing='0', hasstarted='2', timer_start=NULL, timer_pause_start=NULL, timer_paused_duration=0 WHERE game_id='%s'%s",
+            GameMixedRatioStartSql(),
             DBEscapeString($home),
             DBEscapeString($away),
             DBEscapeString($gameId),
@@ -3445,8 +3574,9 @@ function GameTimeStart($gameId)
     }
 
     $query = sprintf(
-        "UPDATE uo_game SET hasstarted = 1, isongoing = 1, timer_start = %d, timer_pause_start = NULL, timer_paused_duration = 0
+        "UPDATE uo_game SET %s, hasstarted = 1, isongoing = 1, timer_start = %d, timer_pause_start = NULL, timer_paused_duration = 0
 		WHERE game_id = %d AND (hasstarted = 0 OR isongoing = 1)",
+        GameMixedRatioStartSql(),
         time(),
         $gameId,
     );

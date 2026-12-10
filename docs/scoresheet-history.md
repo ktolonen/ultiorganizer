@@ -86,6 +86,7 @@ Exceptions:
 | `fixture` | `move` | `SetGame()`, when the pool changes |
 | `official` | `update` | `GameSetScoreSheetKeeper()` |
 | `halftime` | `update` | `GameSetHalftime()` |
+| `mixed_ratio` | `update` | `GameSetMixedRatioOpening()` |
 | `comment` | `update` / `remove` | `SetGameComment()` |
 | `timer` | `start` / `pause` / `resume` / `reset` / `update` | `GameTimeStart()`, `GameTimePause()`, `GameTimeResume()`, `GameTimeReset()`, `GameTimeSetElapsed()` |
 | `snapshot` | `capture` | `ScoresheetHistorySnapshotIfNeeded()` |
@@ -133,7 +134,7 @@ A row written by the scorekeeping app API (source `api`) stores the link's token
 
 ### Reading a saved state
 
-"Show" renders the snapshot section by section: result, halftime, starting offence, cap events, forfeit, game clock, defence counts, scorekeeper, game comment, then points, rosters, defences, timeouts and spirit stoppages. Sections empty on both sides are omitted.
+"Show" displays the saved result, halftime, starting offence, mixed playing format and opening ratio, cap events, forfeit, game clock, defence counts, scorekeeper and game comment. It then shows points, rosters, defences, timeouts and spirit stoppages. Sections empty on both sides are omitted.
 
 Each section is compared against the current scoresheet, built with the same `ScoresheetHistoryBuildSnapshot()`. Rows pair by key (`num` for defences and stoppages, `player` for roster rows); points pair by order, because `num` may start at 0 or 1. Rows are marked `*` (a displayed field differs), `-` (only in the saved state) or `+` (only in the current one), and a changed value is shown beside the current one. The heading counts the differences.
 
@@ -148,6 +149,8 @@ The guard compares teams only. A pool move or reservation change keeps the same 
 ## Restoring a snapshot
 
 `ScoresheetHistoryRestore($historyId)` rebuilds the scoresheet from a snapshot's JSON.
+
+A snapshot with mixed-ratio settings restores the game's saved playing format and opening ratio.
 
 The replay is neither transactional nor serialized. A failure midway leaves a mixed state, so safety rests on checking every needed right before the first write. A concurrent point save or second restore can interleave, leaving the point sequence and `uo_game` score from different states. Serializing would lock the pool and standings tables during live scoring; this is an accepted residual, bounded by the restore right being admin-only and by the pre-restore snapshot.
 

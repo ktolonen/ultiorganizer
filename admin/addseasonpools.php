@@ -73,6 +73,7 @@ if (!empty($_POST['add'])) {
 }
 
 if (!empty($_POST['save'])) {
+    $pp += PoolPlayingFormat($_POST);
     $pp['name'] = $_POST['name'];
     $pp['series'] = $seriesId;
     /*$pp['teams']=intval($_POST['teams']);*/
@@ -132,12 +133,17 @@ if (!empty($_POST['save'])) {
         $pp['drawsallowed'] = 0;
     }
 
-    SetPoolDetails($poolId, $pp, $comment);
-    session_write_close();
-    header("location:?view=admin/seasonpools&season=$season");
+    if (!empty($_POST['mixed_ratio_rule']) && !$pp['mixed_ratio_rule']) {
+        $html .= "<p class='warning'>" . _("Rule A requires 5 or 7 players per side.") . "</p>";
+    } else {
+        SetPoolDetails($poolId, $pp, $comment);
+        session_write_close();
+        header("location:?view=admin/seasonpools&season=$season");
+    }
 }
 if ($poolId) {
     $info = PoolInfo($poolId);
+    $pp = PoolPlayingFormat($info) + $pp;
 
     $pp['name'] = $info['name'];
     $pp['teams'] = $info['teams'];
@@ -395,6 +401,7 @@ if (!$poolId || $addmore) {
     echo "<h2>" . _("Rules") . " " . _("(from the selected template)") . ":</h2>";
 
     echo "<table cellpadding='2'>";
+    echo PoolPlayingFormatFields($pp);
 
     echo "<tr><td class='infocell'>" . _("Game points") . ":</td>
 			<td><input class='input' id='gameto' name='gameto' value='" . utf8entities($pp['winningscore']) . "'/></td>

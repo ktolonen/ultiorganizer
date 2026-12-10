@@ -144,8 +144,9 @@ function ScoresheetHistoryBuildSnapshot($gameId)
     $game = DBQueryToRow(sprintf(
         "SELECT homescore, visitorscore, isongoing, hasstarted, forfeit, official, halftime,
 			homedefenses, visitordefenses, timer_start, timer_pause_start, timer_paused_duration,
-			hometeam, visitorteam
-			FROM uo_game WHERE game_id=%d",
+			hometeam, visitorteam, mixed_ratio_players, mixed_ratio_pull, mixed_ratio_opening, gp.pool
+			FROM uo_game LEFT JOIN uo_game_pool gp ON gp.game=game_id AND gp.timetable=1
+			WHERE game_id=%d",
         $gameId,
     ));
 
@@ -217,6 +218,17 @@ function ScoresheetHistoryBuildSnapshot($gameId)
         'hasstarted', 'forfeit', 'halftime', 'homedefenses', 'visitordefenses',
         'timer_start', 'timer_pause_start', 'timer_paused_duration',
         'hometeam', 'visitorteam']);
+    unset($gameFields['pool'], $gameFields['mixed_ratio_players'], $gameFields['mixed_ratio_pull'], $gameFields['mixed_ratio_opening']);
+    $mixedRatio = GameMixedRatio($game);
+    if ($mixedRatio !== null || isset($game['mixed_ratio_players']) || isset($game['mixed_ratio_opening'])) {
+        $gameFields['mixed_ratio'] = [
+            'frozen_players' => isset($game['mixed_ratio_players']) ? (int) $game['mixed_ratio_players'] : null,
+            'frozen_pull' => !empty($game['mixed_ratio_pull']),
+            'opening' => $game['mixed_ratio_opening'] ?? null,
+            'players' => $mixedRatio['players'] ?? null,
+            'pull' => $mixedRatio['pull'] ?? false,
+        ];
+    }
     // timer_elapsed (v3) lets the restore derive a fresh timer_start instead
     // of replaying the stale absolute epoch in timer_start.
     $gameFields['timer_elapsed'] = (int) GameTimerState($gameId)['elapsed'];
@@ -617,6 +629,10 @@ function ScoresheetHistoryFormatDetail($row)
     }
     if ($target == "official") {
         return sprintf("%s %s", _("Scorekeeper"), $detail['name'] ?? "");
+    }
+    if ($target === "mixed_ratio") {
+        $ratio = GameMixedRatioText((int) ($detail['players'] ?? 0), $detail['opening'] ?? null);
+        return sprintf("%s: %s", _("Opening ratio"), $ratio === '' ? _("unknown") : $ratio);
     }
     if ($target == "forfeit") {
         $labels = [
@@ -1091,6 +1107,14 @@ function ScoresheetHistoryRestore($historyId)
             sprintf("hasstarted=%d", (int) ($resultFields['hasstarted'] ?? 0)),
             sprintf("isongoing=%d", (int) ($resultFields['isongoing'] ?? 0)),
         ];
+        if (isset($resultFields['mixed_ratio'])) {
+            $ratio = $resultFields['mixed_ratio'];
+            $frozenPlayers = $ratio['frozen_players'] ?? null;
+            $opening = $ratio['opening'] ?? null;
+            $set[] = "mixed_ratio_players=" . (in_array($frozenPlayers, [5, 7], true) ? $frozenPlayers : "NULL");
+            $set[] = "mixed_ratio_pull=" . (!empty($ratio['frozen_pull']) ? 1 : 0);
+            $set[] = "mixed_ratio_opening=" . (in_array($opening, ['F', 'M'], true) ? "'$opening'" : "NULL");
+        }
 
         // A v1 snapshot never captured the timer columns; leave whatever the
         // result branch above did to them. None of those three takes a

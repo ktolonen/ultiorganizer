@@ -9,6 +9,16 @@ A scoresheet is not one table. It combines:
 
 See `sql/ultiorganizer.sql` for columns.
 
+## Mixed ratio rules
+
+Rule templates set defaults for players per side, mixed ratio Rule A (ABBA), and majority pull. A pool copies those defaults when it is created from a template or another pool. Organizers can set a different combination in the pool editor. For example, Finnish mixed play can use 7-on-7 outdoors or 5-on-5 indoors, both with Rule A and majority pull. With the rule off, the scoresheet has no mixed ratio controls.
+
+In **Rule templates**, **Copy** creates a separate template with the same rules and opens it for editing.
+
+A game reads its owning pool's rules before play. Starting the clock or saving the first result captures the applicable ratio settings in `uo_game`. The opening majority is stored on the game. Later pool edits affect unstarted games. The same Rule A calculation drives the live hint and the Gameplay timeline. Each known point ratio appears at the top of its **Game events** cell, with the full matching-group names in the abbreviation's tooltip.
+
+In Gameplay **Game statistics**, the rows below **Goals** show each team's goals by prescribed ratio, with the total points beside each ratio. A note reports how many completed points have a known ratio when coverage is incomplete. An aggregate score can drive the live hint, but a scoresheet that differs from the aggregate score does not identify where score-only points occurred, so it does not contribute to the breakdown. The breakdown describes the prescribed lineup sizes.
+
 ## Input paths
 
 All paths write through shared mutators, mostly in `lib/game.functions.php`, that check their own rights: `hasEditGameEventsRight($gameId)` for most, `hasEditGamePlayersRight($gameId)` for roster changes, and the comment rights in `SetGameComment()`. These rights are false in a read-only event unless the user can bypass it (see `docs/permissions.md`).
