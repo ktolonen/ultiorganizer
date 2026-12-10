@@ -225,6 +225,30 @@ if (!function_exists('ScorekeeperScoresheetBehindResult')) {
     }
 }
 
+if (!function_exists('ScorekeeperMixedRatioHint')) {
+    function ScorekeeperMixedRatioHint($game)
+    {
+        if (GameHasStarted($game) && empty($game['isongoing'])) {
+            return "";
+        }
+        $ratio = GameMixedRatio($game);
+        if ($ratio === null) {
+            return "";
+        }
+        $point = (int) $game['homescore'] + (int) $game['visitorscore'] + 1;
+        $majority = GameMixedRatioMajority($ratio['opening'], $point);
+        if ($majority === null) {
+            return "";
+        }
+        $html = "<p><strong>" . utf8entities(sprintf(_("Point %d"), $point)) . " &middot; "
+            . utf8entities(GameMixedRatioText($ratio['players'], $majority)) . "</strong>";
+        if ($ratio['pull']) {
+            $html .= "<br>" . ($majority === 'F' ? _("Female-matching player pulls") : _("Male-matching player pulls"));
+        }
+        return $html . "</p>";
+    }
+}
+
 if (!function_exists('scorekeeperRequestGameId')) {
     function scorekeeperRequestGameId()
     {

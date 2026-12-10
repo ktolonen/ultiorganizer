@@ -1344,7 +1344,54 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": ["status", "data"],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": ["ok"]
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": ["rules", "metadata"],
+                      "properties": {
+                        "rules": {
+                          "type": "object",
+                          "properties": {
+                            "mixed_ratio": {
+                              "type": "object",
+                              "description": "Applicable mixed ratio rule. Uses the owning pool's settings before the game starts and the saved settings after it starts. Omitted when no rule applies.",
+                              "required": ["rule", "players_per_side", "majority_pull"],
+                              "properties": {
+                                "rule": {
+                                  "type": "string",
+                                  "enum": ["rule_a"]
+                                },
+                                "players_per_side": {
+                                  "type": "integer",
+                                  "enum": [5, 7]
+                                },
+                                "majority_pull": {
+                                  "type": "boolean"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "metadata": {
+                          "type": "object",
+                          "properties": {
+                            "opening_majority": {
+                              "type": "string",
+                              "nullable": true,
+                              "enum": ["female_matching", "male_matching", null],
+                              "description": "The majority group chosen for point one. Null until recorded. Omitted when no mixed ratio rule applies."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }

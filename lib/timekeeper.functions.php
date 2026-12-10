@@ -209,14 +209,16 @@ function AddTimekeeperTemplate($params, $signals)
 {
     TimekeeperRequireSuperAdmin('add');
     $caps = TimekeeperNormalizeTemplateCaps($params);
-    $templateId = DBQueryInsert(sprintf(
-        "INSERT INTO uo_timekeeper_template (name, is_default, is_system, half_time_cap, time_cap) VALUES ('%s', 0, 0, %d, %d)",
-        DBEscapeString($params['name']),
-        (int) $caps['half_time_cap'],
-        (int) $caps['time_cap'],
-    ));
-    SetTimekeeperTemplateSignals($templateId, $signals);
-    return $templateId;
+    return TimekeeperTemplateTransaction(static function () use ($params, $caps, $signals) {
+        $templateId = DBQueryInsert(sprintf(
+            "INSERT INTO uo_timekeeper_template (name, is_default, is_system, half_time_cap, time_cap) VALUES ('%s', 0, 0, %d, %d)",
+            DBEscapeString($params['name']),
+            (int) $caps['half_time_cap'],
+            (int) $caps['time_cap'],
+        ));
+        SetTimekeeperTemplateSignals($templateId, $signals);
+        return $templateId;
+    });
 }
 
 function SetTimekeeperTemplate($templateId, $params, $signals)
@@ -228,14 +230,65 @@ function SetTimekeeperTemplate($templateId, $params, $signals)
     }
 
     $caps = TimekeeperNormalizeTemplateCaps($params);
-    DBQuery(sprintf(
-        "UPDATE uo_timekeeper_template SET name='%s', half_time_cap=%d, time_cap=%d WHERE template_id=%d",
-        DBEscapeString($params['name']),
-        (int) $caps['half_time_cap'],
-        (int) $caps['time_cap'],
-        (int) $templateId,
-    ));
-    SetTimekeeperTemplateSignals($templateId, $signals);
+    TimekeeperTemplateTransaction(static function () use ($templateId, $params, $caps, $signals) {
+        DBQuery(sprintf(
+            "UPDATE uo_timekeeper_template SET name='%s', half_time_cap=%d, time_cap=%d WHERE template_id=%d",
+            DBEscapeString($params['name']),
+            (int) $caps['half_time_cap'],
+            (int) $caps['time_cap'],
+            (int) $templateId,
+        ));
+        SetTimekeeperTemplateSignals($templateId, $signals);
+    });
+}
+
+/**
+ * Copies the caps and signals to a custom template. Returns zero if the source is missing.
+ */
+function CopyTimekeeperTemplate(int $templateId): int
+{
+    TimekeeperRequireSuperAdmin('copy');
+
+    $suffix = _("(copy)");
+    return TimekeeperTemplateTransaction(static function () use ($templateId, $suffix): int {
+        $source = DBQueryToValueUncached(sprintf(
+            "SELECT template_id FROM uo_timekeeper_template WHERE template_id=%d LOCK IN SHARE MODE",
+            $templateId,
+        ));
+        if ($source === null) {
+            return 0;
+        }
+
+        $copyId = (int) DBQueryInsert(sprintf(
+            "INSERT INTO uo_timekeeper_template (name, is_default, is_system, half_time_cap, time_cap)
+            SELECT CONCAT_WS(' ', NULLIF(LEFT(name, %d), ''), '%s'), 0, 0, half_time_cap, time_cap
+            FROM uo_timekeeper_template WHERE template_id=%d",
+            49 - mb_strlen($suffix, 'UTF-8'),
+            DBEscapeString($suffix),
+            $templateId,
+        ));
+        DBExecute(sprintf(
+            "INSERT INTO uo_timekeeper_template_signal (template_id, action_key, signal_time, signal_text)
+            SELECT %d, action_key, signal_time, signal_text FROM uo_timekeeper_template_signal
+            WHERE template_id=%d ORDER BY signal_id",
+            $copyId,
+            $templateId,
+        ));
+        return $copyId;
+    });
+}
+
+function TimekeeperTemplateTransaction(callable $write)
+{
+    DBTransactionBegin();
+    try {
+        $result = $write();
+        DBTransactionCommit();
+        return $result;
+    } catch (Throwable $error) {
+        DBTransactionRollback();
+        throw $error;
+    }
 }
 
 function DeleteTimekeeperTemplate($templateId)

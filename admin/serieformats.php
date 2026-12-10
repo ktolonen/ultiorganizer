@@ -9,6 +9,17 @@ $LAYOUT_ID = SERIEFORMATS;
 
 $title = _("Rule templates");
 $html = "";
+$canCopy = hasCurrentSeasonsEditRight();
+
+if (isset($_POST['copy'])) {
+    $sourceId = filter_var($_POST['copy'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $copyId = $sourceId ? CopyPoolTemplate($sourceId) : 0;
+    if ($copyId) {
+        header("Location: ?view=admin/addserieformats&template=$copyId", true, 303);
+        exit();
+    }
+    $html .= "<p class='warning'>" . _("Rule template not found") . "</p>";
+}
 
 //common page
 pageTopHeadOpen($title);
@@ -17,7 +28,7 @@ leftMenu($LAYOUT_ID);
 contentStart();
 
 //process itself on submit
-if (!empty($_POST['remove_x'])) {
+if (isset($_POST['remove_x'])) {
     $id = $_POST['hiddenDeleteId'];
     DeletePoolTemplate($id);
 }
@@ -26,7 +37,7 @@ $html .= "<form method='post' action='?view=admin/serieformats'>";
 $html .= "<h2>" . _("Rule templates") . "</h2>\n";
 $html .= "<table style='width:100%' border='0' cellpadding='4'>\n";
 $html .= "<tr>";
-$html .= "<th>" . _("Name") . "</th> <th class='center'>" . _("Winning points") . "</th> <th class='center'>" . _("Point cap") . "</th> <th class='center'>" . _("Draws allowed") . "</th>  <th class='center'>" . _("Time cap") . "</th><th class='center'>" . _("Timeouts") . "</th><th></th>";
+$html .= "<th>" . _("Name") . "</th> <th class='center'>" . _("Winning points") . "</th> <th class='center'>" . _("Point cap") . "</th> <th class='center'>" . _("Draws allowed") . "</th>  <th class='center'>" . _("Time cap") . "</th><th class='center'>" . _("Timeouts") . "</th><th></th><th></th>";
 $html .= "</tr>\n";
 
 $templates = PoolTemplates();
@@ -45,7 +56,12 @@ foreach ($templates as $row) {
         $html .= "<td class='center'>-</td>";
     }
 
-    $html .= "<td class='center'><input class='deletebutton' type='image' src='images/remove.png' alt='X' name='remove' value='" . _("X") . "' onclick=\"setId(" . $row['template_id'] . ");\"/></td>";
+    $html .= "<td class='center'>";
+    if ($canCopy) {
+        $html .= "<button class='button center' type='submit' name='copy' value='" . (int) $row['template_id'] . "'>" . utf8entities(_("Copy")) . "</button>";
+    }
+    $html .= "</td><td class='center'>";
+    $html .= "<input class='deletebutton center' type='image' src='images/remove.png' alt='X' name='remove' value='" . _("X") . "' onclick=\"setId(" . $row['template_id'] . ");\"/></td>";
     $html .= "</tr>\n";
 }
 

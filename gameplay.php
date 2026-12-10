@@ -52,6 +52,17 @@ $guest_team_score_board = GameTeamScoreBoardArray($gameId, $game_result['visitor
 $poolinfo = PoolInfo($game_result['pool']);
 
 $goals = GameGoals($gameId);
+$mixedRatio = GameMixedRatio($game_result);
+$pointMajorities = GameMixedRatioGoals($game_result, $goals, $mixedRatio);
+$mixedRatioCoverage = "";
+$completedPoints = (int) $game_result['homescore'] + (int) $game_result['visitorscore'];
+if ($mixedRatio !== null && !$game_result['isongoing'] && count($pointMajorities) < $completedPoints) {
+    $mixedRatioCoverage = "<p>" . sprintf(
+        _("Prescribed ratio available for %1\$d of %2\$d completed points."),
+        count($pointMajorities),
+        $completedPoints,
+    ) . "</p>\n";
+}
 $gameevents = GameEvents($gameId);
 $mediaevents = GameMediaEvents($gameId);
 
@@ -124,6 +135,9 @@ if (GameHasStarted($game_result) > 0) {
 			  <p>" . _("Please check the status again later.") . "</p>";
         foreach ($gameevents as $event) {
             $html .= $renderGameEvent($event);
+        }
+        if ($mixedRatioCoverage !== '') {
+            $html .= "<h2>" . _("Game statistics") . "</h2>\n" . $mixedRatioCoverage;
         }
     } else {
 
@@ -206,6 +220,8 @@ if (GameHasStarted($game_result) > 0) {
             $points[$i][4] = intval($goal['time']);
             $points[$i][5] = $goal['homescore'];
             $points[$i][6] = $goal['visitorscore'];
+            $points[$i][7] = isset($pointMajorities[(int) $goal['num']])
+                ? GameMixedRatioText($mixedRatio['players'], $pointMajorities[(int) $goal['num']]) : "";
 
             $lprev = intval($goal['time']);
             $total += $points[$i][0];
@@ -245,23 +261,24 @@ if (GameHasStarted($game_result) > 0) {
                     $pointTitle = SecToMin($points[$i][4]) . " " . $points[$i][5] . "-" . $points[$i][6] . " " . $points[$i][3] . " -> " . $points[$i][2];
                 }
             }
+            if (!empty($points[$i][7])) {
+                $pointTitle .= " | " . utf8entities($points[$i][7]);
+            }
             $html .= "<td style='width:" . $width_a . "px' class='$color' title='$pointTitle'></td>\n";
         }
         $html .= "</tr></table>\n";
 
+        $showGameEvents = $pointMajorities !== [] || $gameevents !== [] || $mediaevents !== [];
         $html .= "<table border='1' cellpadding='2' width='100%'>\n";
         $html .= "<tr><th>" . _("Scores") . "</th><th>" . _("Assist") . "</th><th>" . _("Goal") . "</th>";
         if (!$hideTimeOnScoresheet) {
             $html .= "<th>" . _("Time") . "</th><th>" . _("Dur.") . "</th>";
         }
-        if (count($gameevents) || count($mediaevents)) {
+        if ($showGameEvents) {
             $html .= "<th>" . _("Game events") . "</th>";
         }
         $html .= "</tr>\n";
-        $goalTableColspan = $hideTimeOnScoresheet ? 3 : 5;
-        if (count($gameevents) || count($mediaevents)) {
-            $goalTableColspan++;
-        }
+        $goalTableColspan = ($hideTimeOnScoresheet ? 3 : 5) + ($showGameEvents ? 1 : 0);
 
         $bHt = false;
 
@@ -306,8 +323,14 @@ if (GameHasStarted($game_result) > 0) {
                 $html .= "<td>" . SecToMin($duration) . "</td>";
             }
 
-            if (count($gameevents) || count($mediaevents)) {
+            if ($showGameEvents) {
                 $html .= "<td>";
+                $majority = $pointMajorities[(int) $goal['num']] ?? null;
+                if ($majority !== null) {
+                    $ratioText = GameMixedRatioText($mixedRatio['players'], $majority);
+                    $ratioLabel = GameMixedRatioText($mixedRatio['players'], $majority, compact: true);
+                    $html .= "<div><abbr title='" . utf8entities($ratioText) . "'>" . utf8entities($ratioLabel) . "</abbr></div>";
+                }
                 //gameevents
                 foreach ($gameevents as $event) {
                     if ((intval($event['time']) >= $prevgoal) &&
@@ -538,6 +561,22 @@ if (GameHasStarted($game_result) > 0) {
               "</th><th style='width:25%'>" . utf8entities($game_result['visitorteamname']) . "</th></tr>";
 
             $html .= "<tr><td>" . _("Goals") . ":</td> <td class='home'>$nHGoals</td> <td class='guest'>$nVGoals</td></tr>\n";
+            if ($pointMajorities !== []) {
+                $counts = ['F' => [0, 0], 'M' => [0, 0]];
+                foreach ($goals as $goal) {
+                    $majority = $pointMajorities[(int) $goal['num']] ?? null;
+                    if ($majority !== null) {
+                        $counts[$majority][empty($goal['ishomegoal']) ? 1 : 0]++;
+                    }
+                }
+                $pointsAbbr = ColumnAbbr('points');
+                foreach ($counts as $majority => [$home, $away]) {
+                    $html .= "<tr><td>" . utf8entities(GameMixedRatioText($mixedRatio['players'], $majority))
+                        . " (" . ($home + $away) . "&nbsp;<abbr title='" . utf8entities($pointsAbbr['label']) . "'>"
+                        . utf8entities($pointsAbbr['abbr']) . "</abbr>)</td>"
+                        . "<td class='home'>$home</td><td class='guest'>$away</td></tr>";
+                }
+            }
 
             $dblHAvg = SafeDivide($nHTotalTime, ($nHTotalTime + $nVTotalTime)) * 100;
             $dblVAvg = SafeDivide($nVTotalTime, ($nHTotalTime + $nVTotalTime)) * 100;
@@ -601,7 +640,7 @@ if (GameHasStarted($game_result) > 0) {
                     $html .= "<td class='guest'>-</td></tr>";
                 }
             }
-            $html .= "</table>";
+            $html .= "</table>" . $mixedRatioCoverage;
         }
         // spirit points
         if ((isset($seasoninfo['spiritmode']) && $seasoninfo['spiritmode'] > 0) && !intval($game_result['isongoing']) && CanViewSpiritScoresForGame($gameId, $seasoninfo)) {

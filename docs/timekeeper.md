@@ -70,10 +70,12 @@ future timers and do not reset the running clock.
   Score-dependent target handling remains outside Timekeeper.
 
 Superadmins can add installation-specific templates with their own signal schedules and editable
-signal texts. Action labels remain static gettext-backed interface strings. Signal texts are stored
-with the template and rendered through the database translation mechanism. Public users can choose a
-template and make local, unsaved timing adjustments for their browser. Apps read the same templates
-from `GET /api/v1/timekeeper/templates` (`docs/api.md`).
+signal texts. **Copy** in the template list creates a separate template with the same caps and
+signals and opens it for editing. The current default stays selected. Action labels remain static
+gettext-backed interface strings. Signal texts are stored with the template and rendered through
+the database translation mechanism. Public users can choose a template and make local, unsaved
+timing adjustments for their browser. Apps read the same templates from
+`GET /api/v1/timekeeper/templates` (`docs/api.md`).
 
 ### Game clock
 

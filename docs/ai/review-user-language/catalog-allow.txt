@@ -8,6 +8,7 @@ term: Suggested by season points
 variants: (C) | C
 variants: (C, SC) | C&SC
 variants: (SC) | SC
+variants: (copy) | Copy
 variants: ALL | All | all
 variants: Add more | Add more ...
 variants: Clear cache | Clear cache?

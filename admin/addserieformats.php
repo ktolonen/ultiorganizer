@@ -46,31 +46,31 @@ if (isset($_GET["template"])) {
 }
 //process itself on submit
 if (!empty($_POST['save']) || !empty($_POST['add'])) {
-    $pp['name'] = empty($_POST['name']) ? "no name" : $_POST['name'];
-    $pp['timeoutlen'] = intval($_POST['timeoutlength']);
-    $pp['halftime'] = intval($_POST['halftimelength']);
-    $pp['winningscore'] = intval($_POST['gameto']);
-    $pp['timecap'] = intval($_POST['timecap']);
-    $pp['timeslot'] = intval($_POST['timeslot']);
-    $pp['scorecap'] = intval($_POST['pointcap']);
-    $pp['addscore'] = intval($_POST['extrapoint']);
-    $pp['halftimescore'] = intval($_POST['halftimepoint']);
-    $pp['timeouts'] = intval($_POST['timeouts']);
-    $pp['timeoutsper'] = $_POST['timeoutsfor'];
-    $pp['timeoutsovertime'] = intval($_POST['timeoutsOnOvertime']);
-    $pp['timeoutstimecap'] = intval($_POST['timeoutsOnOvertime']);
-    $pp['betweenpointslen'] = intval($_POST['timebetweenPoints']);
+    $settings = PoolPlayingFormat($_POST) + [
+        'name' => empty($_POST['name']) ? "no name" : $_POST['name'],
+        'timeoutlen' => intval($_POST['timeoutlength']),
+        'halftime' => intval($_POST['halftimelength']),
+        'winningscore' => intval($_POST['gameto']),
+        'timecap' => intval($_POST['timecap']),
+        'timeslot' => intval($_POST['timeslot']),
+        'scorecap' => intval($_POST['pointcap']),
+        'addscore' => intval($_POST['extrapoint']),
+        'halftimescore' => intval($_POST['halftimepoint']),
+        'timeouts' => intval($_POST['timeouts']),
+        'timeoutsper' => $_POST['timeoutsfor'],
+        'timeoutsovertime' => intval($_POST['timeoutsOnOvertime']),
+        'betweenpointslen' => intval($_POST['timebetweenPoints']),
+        'drawsallowed' => empty($_POST['drawsallowed']) ? 0 : 1,
+    ];
+    $pp = $settings + $pp;
 
-    if (!empty($_POST['drawsallowed'])) {
-        $pp['drawsallowed'] = 1;
-    } else {
-        $pp['drawsallowed'] = 0;
-    }
-
-    if (!empty($_POST['add'])) {
+    if (!empty($_POST['mixed_ratio_rule']) && !$settings['mixed_ratio_rule']) {
+        $html .= "<p class='warning'>" . _("Rule A requires 5 or 7 players per side.") . "</p>";
+    } elseif (!empty($_POST['add'])) {
+        $pp['timeoutstimecap'] = $settings['timeoutsovertime'];
         $poolId = AddPoolTemplate($pp);
     } else {
-        SetPoolTemplate($poolId, $pp);
+        SetPoolTemplate($poolId, $settings);
     }
 }
 
@@ -84,6 +84,7 @@ contentStart();
 
 if ($poolId) {
     $info = PoolTemplateInfo($poolId);
+    $pp = PoolPlayingFormat($info) + $pp;
     $pp['name'] = $info['name'];
     $pp['type'] = $info['type'];
     $pp['teams'] = $info['teams'];
@@ -113,79 +114,40 @@ if ($poolId) {
     $html .= "<form method='post' action='?view=admin/addserieformats'>";
 }
 
-$html .= "<table cellpadding='2'>
-			<tr><td class='infocell'>" . _("Name") . ":</td>
-			<td>" . TranslatedField("name", $pp['name'], "150", "30") . "</td><td></td></tr>\n";
+$numberInput = static function (string $id, $value): string {
+    return "<input class='input' size='12' id='$id' name='$id' value='" . utf8entities($value) . "'/>";
+};
 
-$html .= "<tr><td class='infocell'>" . _("Game points") . ":</td>
-		<td><input class='input' id='gameto' name='gameto' value='" . utf8entities($pp['winningscore']) . "'/></td>
-		<td></td></tr>
-		
-	<tr><td class='infocell'>" . _("Halftime") . ":</td>
-		<td><input class='input' id='halftimelength' name='halftimelength' value='" . utf8entities($pp['halftime']) . "'/></td>
-		<td>" . _("minutes") . "</td></tr>		
+$html .= "<div class='settings-form'>\n";
+$html .= "<fieldset class='settings-group'><legend>" . _("Playing format") . "</legend>\n";
+$html .= SettingsRow(_("Name"), TranslatedField("name", $pp['name'], "150", "50"), "", "name");
+$html .= PoolPlayingFormatFields($pp, settingsLayout: true);
+$html .= "</fieldset>\n";
 
-	<tr><td class='infocell'>" . _("Halftime at point") . ":</td>
-		<td><input class='input' id='halftimepoint' name='halftimepoint' value='" . utf8entities($pp['halftimescore']) . "'/></td>
-		<td></td></tr>		
-		
-	<tr><td class='infocell'>" . _("Time cap") . ":</td>
-		<td><input class='input' id='timecap' name='timecap' value='" . utf8entities($pp['timecap']) . "'/></td>
-		<td>" . _("minutes") . "</td></tr>		
-	
-	<tr><td class='infocell'>" . _("Time slot") . ":</td>
-		<td><input class='input' id='timeslot' name='timeslot' value='" . utf8entities($pp['timeslot']) . "'/></td>
-		<td>" . _("minutes") . "</td></tr>		
-		
-	<tr><td class='infocell'>" . _("Point cap") . ":</td>
-		<td><input class='input' id='pointcap' name='pointcap' value='" . utf8entities($pp['scorecap']) . "'/></td>
-		<td>" . _("points") . "</td></tr>
+$html .= "<fieldset class='settings-group'><legend>" . _("Scoring and caps") . "</legend>\n";
+$html .= SettingsRow(_("Game points"), $numberInput("gameto", $pp['winningscore']), "", "gameto");
+$html .= SettingsRow(_("Halftime at point"), $numberInput("halftimepoint", $pp['halftimescore']), "", "halftimepoint");
+$html .= SettingsRow(_("Time cap"), $numberInput("timecap", $pp['timecap']), _("minutes"), "timecap");
+$html .= SettingsRow(_("Point cap"), $numberInput("pointcap", $pp['scorecap']), _("points"), "pointcap");
+$html .= SettingsRow(_("Additional points after time cap"), $numberInput("extrapoint", $pp['addscore']), _("points"), "extrapoint");
+$html .= SettingsCheckRow("drawsallowed", _("Draws allowed"), !empty($pp['drawsallowed']));
+$html .= "</fieldset>\n";
 
-	<tr><td class='infocell'>" . _("Additional points after time cap") . ":</td>
-		<td><input class='input' id='extrapoint' name='extrapoint' value='" . utf8entities($pp['addscore']) . "'/></td>
-		<td>" . _("points") . "</td></tr>
-
-		
-	<tr><td class='infocell'>" . _("Time between points") . ":</td>
-		<td><input class='input' id='timebetweenPoints' name='timebetweenPoints' value='" . utf8entities($pp['betweenpointslen']) . "'/></td>
-		<td>" . _("seconds") . "</td></tr>
-		
-	<tr><td class='infocell'>" . _("Timeouts") . ":</td>
-		<td><input class='input' id='timeouts' name='timeouts' value='" . utf8entities($pp['timeouts']) . "'/></td>
-		<td>
-		<select class='dropdown' name='timeoutsfor'>";
-
-if ($pp['timeoutsper'] == "game" || $pp['timeoutsper'] == "") {
-    $html .= "<option class='dropdown' selected='selected' value='game'>" . _("per game") . "</option>";
-} else {
-    $html .= "<option class='dropdown' value='game'>" . _("per game") . "</option>";
+$timeoutsSelect = "<select class='dropdown' id='timeoutsfor' name='timeoutsfor' aria-label='" . utf8entities(_("Timeouts")) . "'>";
+foreach (["game" => _("per game"), "half" => _("per half")] as $value => $label) {
+    $selected = $pp['timeoutsper'] === $value ? " selected='selected'" : "";
+    $timeoutsSelect .= "<option value='$value'$selected>" . utf8entities($label) . "</option>";
 }
+$timeoutsSelect .= "</select>";
 
-if ($pp['timeoutsper'] == "half") {
-    $html .= "<option class='dropdown' selected='selected' value='half'>" . _("per half") . "</option>";
-} else {
-    $html .= "<option class='dropdown' value='half'>" . _("per half") . "</option>";
-}
-
-$html .= "	</select>
-		</td></tr>
-	<tr><td class='infocell'>" . _("Timeout duration") . ":</td>
-		<td><input class='input' id='timeoutlength' name='timeoutlength' value='" . utf8entities($pp['timeoutlen']) . "'/></td>
-		<td>" . _("seconds") . "</td></tr>
-
-	<tr><td class='infocell'>" . _("Timeouts in overtime") . ":</td>
-		<td><input class='input' id='timeoutsOnOvertime' name='timeoutsOnOvertime' value='" . utf8entities($pp['timeoutsovertime']) . "'/></td>
-		<td>" . _("per team") . "</td></tr>";
-
-$html .= "<tr><td class='infocell'>" . _("Draws allowed") . ":</td>";
-if (intval($pp['drawsallowed'])) {
-    $html .= "<td><input class='input' type='checkbox' id='drawsallowed' name='drawsallowed' checked='checked'/></td>";
-} else {
-    $html .= "<td><input class='input' type='checkbox' id='drawsallowed' name='drawsallowed' /></td>";
-}
-$html .= "<td></td></tr>";
-
-$html .= "</table>";
+$html .= "<fieldset class='settings-group'><legend>" . _("Timing and timeouts") . "</legend>\n";
+$html .= SettingsRow(_("Halftime"), $numberInput("halftimelength", $pp['halftime']), _("minutes"), "halftimelength");
+$html .= SettingsRow(_("Time slot"), $numberInput("timeslot", $pp['timeslot']), _("minutes"), "timeslot");
+$html .= SettingsRow(_("Time between points"), $numberInput("timebetweenPoints", $pp['betweenpointslen']), _("seconds"), "timebetweenPoints");
+$html .= SettingsRow(_("Timeouts"), $numberInput("timeouts", $pp['timeouts']) . " " . $timeoutsSelect, "", "timeouts");
+$html .= SettingsRow(_("Timeout duration"), $numberInput("timeoutlength", $pp['timeoutlen']), _("seconds"), "timeoutlength");
+$html .= SettingsRow(_("Timeouts in overtime"), $numberInput("timeoutsOnOvertime", $pp['timeoutsovertime']), _("per team"), "timeoutsOnOvertime");
+$html .= "</fieldset>\n</div>\n";
 
 if ($poolId) {
     $html .= "<p><input class='button' name='save' type='submit' value='" . _("Save") . "'/>";

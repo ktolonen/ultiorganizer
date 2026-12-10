@@ -222,18 +222,6 @@ if (isset($_POST['add']) || isset($_POST['forceadd'])) {
     }
 }
 
-if (isset($_POST['save']) && !$useGameClock && !$isFinal && !ScorekeeperScoresheetBehindResult($scores, $game_result)) {
-    $home = 0;
-    $away = 0;
-    if ($lastscore) {
-        $home = $lastscore['homescore'];
-        $away = $lastscore['visitorscore'];
-    }
-    GameSetResult($gameId, $home, $away);
-    header("location:?view=gameplay&game=" . $gameId);
-    exit;
-}
-
 if (!$hideTimeOnScoresheet) {
     if (isset($_POST['timemm']) && $_POST['timemm'] !== '') {
         $timemm = intval($_POST['timemm']);
@@ -265,15 +253,31 @@ $html .= "<h1>" . _("Scoresheet") . ": " . utf8entities($game_result['hometeamna
 $html .= "</div><!-- /header -->\n\n";
 
 $html .= "<div data-role='content'>\n";
-$html .= "<form action='?view=addscoresheet&amp;game=" . $gameId . "' method='post' data-ajax='false'>\n";
 
 // The stored result can differ from the goals below: the Result page keeps
 // it without a scoresheet.
-$storedScore = intval($game_result['homescore']) . " - " . intval($game_result['visitorscore']);
+$homeScore = (int) $game_result['homescore'];
+$awayScore = (int) $game_result['visitorscore'];
+$storedScore = $homeScore . " - " . $awayScore;
+$hasStarted = GameHasStarted($game_result);
 if ($isFinal) {
     $html .= "<p class='sk-result-status'>" . _("Final result") . ": " . $storedScore . "</p>";
-} elseif (GameHasStarted($game_result)) {
+} elseif ($hasStarted) {
     $html .= "<p class='sk-result-status sk-result-status--ongoing'>" . _("Game ongoing") . ": " . $storedScore . "</p>";
+}
+if (!$isFinal && ($hasStarted || $timerState['started'] || $lastscore !== null)) {
+    if (ScorekeeperScoresheetBehindResult($scores, $game_result)) {
+        $saveLabel = _("Save final result");
+        $confirmation = utf8entities(json_encode($saveLabel . " " . $storedScore . "?"));
+        $html .= "<form action='?view=addresult&amp;game=" . $gameId . "' method='post' data-ajax='false'>";
+        $html .= "<input type='hidden' name='home' value='$homeScore'/><input type='hidden' name='away' value='$awayScore'/>";
+        $html .= "<input type='hidden' name='shownhome' value='" . ($game_result['homescore'] === null ? "" : $homeScore) . "'/>";
+        $html .= "<input type='hidden' name='shownaway' value='" . ($game_result['visitorscore'] === null ? "" : $awayScore) . "'/>";
+        $html .= "<input type='submit' name='save' value='" . utf8entities($saveLabel)
+            . "' onclick='return confirm(" . $confirmation . ");'/></form>";
+    } else {
+        $html .= "<a href='?view=endgame&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("End game") . "</a>";
+    }
 }
 if ($lastscore) {
     $html .= "#" . count($scores) . " " . _("Score") . ": " . $lastscore['homescore'] . " - " . $lastscore['visitorscore'] . " ";
@@ -285,19 +289,17 @@ if ($lastscore) {
         $html .= utf8entities($goalText);
     }
     $html .= " <a href='?view=deletescore&amp;game=" . $gameId . "' data-ajax='false'>" . _("Delete goal") . "</a>";
-} elseif (!GameHasStarted($game_result)) {
+} elseif (!$hasStarted) {
     $html .= _("Score") . ": 0 - 0";
 }
+
+$html .= ScorekeeperMixedRatioHint($game_result);
+$html .= "<form action='?view=addscoresheet&amp;game=" . $gameId . "' method='post' data-ajax='false'>\n";
 
 if ($useGameClock) {
     $noGameClock = "<input type='submit' name='nogameclock' data-ajax='false' value='" . _("No game clock") . "'/>";
     $scoreless = $lastscore === null && intval($game_result['homescore']) === 0 && intval($game_result['visitorscore']) === 0;
     $html .= ScorekeeperClockControls($timerState, $noGameClock, $scoreless);
-    if (ScorekeeperScoresheetBehindResult($scores, $game_result)) {
-        $html .= "<a href='?view=addresult&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("Result") . "</a>";
-    } elseif ($timerState['started'] || GameHasStarted($game_result)) {
-        $html .= "<a href='?view=endgame&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("End game") . "</a>";
-    }
 } elseif ($manualNoGameClock && !$isFinal) {
     $html .= "<h3>" . _("Game clock") . "</h3>";
     $html .= "<p><strong>" . _("Status") . ":</strong> " . _("Manual time entry") . "</p>";
@@ -455,18 +457,6 @@ if ($halfCapEvent || $timeCapEvent) {
         $html .= "<li>" . GameCapEventText($capEvent, !$hideTimeOnScoresheet) . "</li>\n";
     }
     $html .= "</ul>\n";
-}
-
-if (!$useGameClock && !$isFinal) {
-    $html .= "<h3>" . _("Game has ended") . "</h3>";
-    if (ScorekeeperScoresheetBehindResult($scores, $game_result)) {
-        $html .= "<a href='?view=addresult&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("Result") . "</a>";
-    } elseif ($lastscore) {
-        $home = $lastscore['homescore'];
-        $away = $lastscore['visitorscore'];
-        $html .= "<input type='submit' name='save' data-ajax='false' value='" . _("Save final result") . " $home - $away'/>";
-        $html .= "<a href='?view=addplayerlists&amp;game=" . $gameId . "&amp;team=" . $game_result['hometeam'] . "' data-role='button' data-ajax='false'>" . _("Roster") . "</a>";
-    }
 }
 
 $html .= "<a class='back-resp-button' href='?view=respgames' data-role='button' data-ajax='false'>" . _("Back to game responsibilities") . "</a>";

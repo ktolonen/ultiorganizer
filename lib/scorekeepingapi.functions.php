@@ -808,6 +808,19 @@ function ScorekeeperEntryContext($gameId, &$validator = null)
             ],
             'token' => $token,
         ];
+        $mixedRatio = $stored['mixed_ratio'] ?? null;
+        if (isset($mixedRatio['players'])) {
+            $context['rules']['mixed_ratio'] = [
+                'rule' => 'rule_a',
+                'players_per_side' => $mixedRatio['players'],
+                'majority_pull' => $mixedRatio['pull'],
+            ];
+            $context['metadata']['opening_majority'] = match ($mixedRatio['opening']) {
+                'F' => 'female_matching',
+                'M' => 'male_matching',
+                default => null,
+            };
+        }
         // The running clock's reading changes every second; its basis does not.
         $hashed = $context;
         if ($clock !== null) {

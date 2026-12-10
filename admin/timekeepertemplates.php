@@ -12,10 +12,17 @@ $LAYOUT_ID = TIMEKEEPERTEMPLATES;
 $title = _("Timekeeper templates");
 $html = "";
 
-if (!empty($_POST['remove_x'])) {
+if (isset($_POST['copy'])) {
+    $sourceId = filter_var($_POST['copy'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $copyId = $sourceId ? CopyTimekeeperTemplate($sourceId) : 0;
+    if ($copyId) {
+        header("Location: ?view=admin/addtimekeepertemplate&template=$copyId", true, 303);
+        exit();
+    }
+    $html .= "<p class='warning'>" . _("Timekeeper template not found") . "</p>";
+} elseif (isset($_POST['remove_x'])) {
     DeleteTimekeeperTemplate((int) $_POST['hiddenDeleteId']);
-}
-if (!empty($_POST['set_default'])) {
+} elseif (!empty($_POST['set_default'])) {
     SetDefaultTimekeeperTemplate((int) $_POST['set_default']);
 }
 
@@ -49,10 +56,10 @@ foreach (TimekeeperTemplateRows() as $row) {
     $html .= "</td>";
     $html .= "<td class='center'>" . (int) $row['signal_count'] . "</td>";
     $html .= "<td class='center'>";
+    $html .= "<button class='button center' type='submit' name='copy' value='" . $templateId . "'>" . utf8entities(_("Copy")) . "</button>";
+    $html .= "</td><td class='center'>";
     if (!$isDefault) {
-        $html .= "<input class='deletebutton' type='image' src='images/remove.png' alt='X' name='remove' value='" . _("X") . "' onclick=\"setId(" . $templateId . ");\"/>";
-    } else {
-        $html .= "-";
+        $html .= "<input class='deletebutton center' type='image' src='images/remove.png' alt='X' name='remove' value='" . _("X") . "' onclick=\"setId(" . $templateId . ");\"/>";
     }
     $html .= "</td>";
     $html .= "</tr>\n";

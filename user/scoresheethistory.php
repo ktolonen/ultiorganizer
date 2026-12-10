@@ -471,6 +471,18 @@ if ($viewEntry !== null && is_array($viewEntry['snapshot'])) {
         isset($currentEvents['offence'])
             ? (empty($currentEvents['offence']['ishome']) ? $visitorTeam : $homeTeam) : "",
     ];
+    if (isset($savedGame['mixed_ratio'])) {
+        $playedFormat = [];
+        $openings = [];
+        foreach ([$savedGame, $currentGame] as $game) {
+            $ratio = $game['mixed_ratio'] ?? [];
+            $players = $ratio['players'] ?? 0;
+            $playedFormat[] = $players ? "$players vs $players" . (!empty($ratio['pull']) ? " / " . _("Majority pull") : "") : "";
+            $openings[] = GameMixedRatioText($players, $ratio['opening'] ?? null);
+        }
+        $fields[] = [_("Playing format"), ...$playedFormat];
+        $fields[] = [_("Opening ratio"), ...$openings];
+    }
     foreach (['half_cap' => _("Halftime cap"), 'time_cap' => _("Time cap")] as $capType => $capLabel) {
         $savedCap = ScoresheetHistoryStateCap($savedEvents[$capType] ?? null);
         $currentCap = ScoresheetHistoryStateCap($currentEvents[$capType] ?? null);
