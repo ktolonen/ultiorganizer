@@ -1381,6 +1381,56 @@ function IsPoolLocked($poolId)
     return $poolinfo['played'];
 }
 
+function PoolPlayingFormat($params)
+{
+    $players = (int) ($params['players_per_side'] ?? 0);
+    $players = in_array($players, [5, 7], true) ? $players : 0;
+    $rule = $players && (int) ($params['mixed_ratio_rule'] ?? 0) === 1 ? 1 : 0;
+
+    return [
+        'players_per_side' => $players,
+        'mixed_ratio_rule' => $rule,
+        'majority_pull' => $rule && !empty($params['majority_pull']) ? 1 : 0,
+    ];
+}
+
+/** Form rows shared by the rule template and pool editors. */
+function PoolPlayingFormatFields($params, bool $settingsLayout = false)
+{
+    $format = PoolPlayingFormat($params);
+    $playersSelect = "<select class='dropdown' id='players_per_side' name='players_per_side'>";
+    foreach ([0 => _("Not specified"), 5 => "5", 7 => "7"] as $value => $label) {
+        $selected = $format['players_per_side'] === $value ? " selected='selected'" : "";
+        $playersSelect .= "<option value='$value'$selected>" . utf8entities($label) . "</option>";
+    }
+    $playersSelect .= "</select>";
+
+    $ruleSelect = "<select class='dropdown' id='mixed_ratio_rule' name='mixed_ratio_rule'>";
+    foreach ([0 => _("None"), 1 => _("Rule A (ABBA)")] as $value => $label) {
+        $selected = $format['mixed_ratio_rule'] === $value ? " selected='selected'" : "";
+        $ruleSelect .= "<option value='$value'$selected>" . utf8entities($label) . "</option>";
+    }
+    $ruleSelect .= "</select>";
+    $ruleHint = _("Rule A requires 5 or 7 players per side.");
+
+    if ($settingsLayout) {
+        return SettingsRow(_("Players per side"), $playersSelect, "", "players_per_side")
+            . SettingsRow(_("Mixed ratio rule"), $ruleSelect, $ruleHint, "mixed_ratio_rule")
+            . SettingsCheckRow("majority_pull", _("Majority pull"), !empty($format['majority_pull']));
+    }
+
+    $html = "<tr><td colspan='3'><h3>" . _("Playing format") . "</h3></td></tr>";
+    $html .= "<tr><td class='infocell'><label for='players_per_side'>" . _("Players per side") . "</label></td>"
+        . "<td>" . $playersSelect . "</td><td></td></tr>";
+    $html .= "<tr><td class='infocell'><label for='mixed_ratio_rule'>" . _("Mixed ratio rule") . "</label></td>"
+        . "<td>" . $ruleSelect . "</td><td>" . $ruleHint . "</td></tr>";
+    $checked = $format['majority_pull'] ? " checked='checked'" : "";
+    $html .= "<tr><td class='infocell'><label for='majority_pull'>" . _("Majority pull") . "</label></td>"
+        . "<td><input type='checkbox' id='majority_pull' name='majority_pull' value='1'$checked></td><td></td></tr>";
+
+    return $html;
+}
+
 /**
  * Adds pool template.
  *
@@ -1389,13 +1439,14 @@ function IsPoolLocked($poolId)
 function AddPoolTemplate($params)
 {
     if (hasCurrentSeasonsEditRight()) {
+        $format = PoolPlayingFormat($params);
         $query = sprintf(
             "INSERT INTO uo_pooltemplate
             (name, timeoutlen, halftime, winningscore, drawsallowed, timecap, scorecap, addscore, halftimescore, timeouts,
             timeoutsper, timeoutsovertime, timeoutstimecap, betweenpointslen, continuingpool, mvgames, type,
-            ordering, teams, timeslot, forfeitagainst, forfeitscore)
+            ordering, teams, timeslot, forfeitagainst, forfeitscore, players_per_side, mixed_ratio_rule, majority_pull)
             VALUES ('%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s',
-            '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s')",
+            '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', %d, %d, %d)",
             DBEscapeString($params['name']),
             DBEscapeString($params['timeoutlen']),
             DBEscapeString($params['halftime']),
@@ -1418,6 +1469,9 @@ function AddPoolTemplate($params)
             DBEscapeString($params['timeslot']),
             DBEscapeString($params['forfeitagainst']),
             DBEscapeString($params['forfeitscore']),
+            $format['players_per_side'],
+            $format['mixed_ratio_rule'],
+            $format['majority_pull'],
         );
 
         return DBQueryInsert($query);
@@ -1426,51 +1480,51 @@ function AddPoolTemplate($params)
     }
 }
 
+const POOL_TEMPLATE_RULE_FIELDS = [
+    'ordering', 'continuingpool', 'teams', 'mvgames', 'timeoutlen', 'halftime', 'winningscore', 'timecap',
+    'scorecap', 'addscore', 'halftimescore', 'timeouts', 'timeoutsper', 'timeoutsovertime', 'timeoutstimecap',
+    'betweenpointslen', 'type', 'timeslot', 'forfeitscore', 'forfeitagainst', 'drawsallowed',
+    'players_per_side', 'mixed_ratio_rule', 'majority_pull',
+];
+
 /**
- * Updates pool template.
+ * Updates the supplied rule template fields.
  *
  * @param int $poolId
  * @param array $params uo_pooltemplate.* data
  */
 function SetPoolTemplate($poolId, $params)
 {
-    if (hasCurrentSeasonsEditRight()) {
-        $query = sprintf(
-            "UPDATE uo_pooltemplate SET
-            name='%s', timeoutlen='%s', halftime='%s', winningscore='%s', drawsallowed='%s', timecap='%s', scorecap='%s',
-            addscore='%s', halftimescore='%s', timeouts='%s', timeoutsper='%s', timeoutsovertime='%s',
-            timeoutstimecap='%s', betweenpointslen='%s', continuingpool='%s', mvgames='%s', type='%s', ordering='%s',
-            teams='%s', timeslot='%s', forfeitagainst='%s', forfeitscore='%s'
-            WHERE template_id='%s'",
-            DBEscapeString($params['name']),
-            DBEscapeString($params['timeoutlen']),
-            DBEscapeString($params['halftime']),
-            DBEscapeString($params['winningscore']),
-            DBEscapeString($params['drawsallowed']),
-            DBEscapeString($params['timecap']),
-            DBEscapeString($params['scorecap']),
-            DBEscapeString($params['addscore']),
-            DBEscapeString($params['halftimescore']),
-            DBEscapeString($params['timeouts']),
-            DBEscapeString($params['timeoutsper']),
-            DBEscapeString($params['timeoutsovertime']),
-            DBEscapeString($params['timeoutstimecap']),
-            DBEscapeString($params['betweenpointslen']),
-            DBEscapeString($params['continuingpool']),
-            DBEscapeString($params['mvgames']),
-            DBEscapeString($params['type']),
-            DBEscapeString($params['ordering']),
-            DBEscapeString($params['teams']),
-            DBEscapeString($params['timeslot']),
-            DBEscapeString($params['forfeitagainst']),
-            DBEscapeString($params['forfeitscore']),
-            DBEscapeString($poolId),
-        );
-
-        return DBQuery($query);
-    } else {
+    if (!hasCurrentSeasonsEditRight()) {
         die('Insufficient rights to edit pool template.');
     }
+    $params = array_intersect_key(PoolPlayingFormat($params) + $params, array_flip(['name', ...POOL_TEMPLATE_RULE_FIELDS]));
+    return DBSetRow("uo_pooltemplate", $params, "template_id=" . (int) $poolId);
+}
+
+/**
+ * Copies a rule template and returns the new ID, or zero if the source is missing.
+ */
+function CopyPoolTemplate(int $templateId): int
+{
+    if (!hasCurrentSeasonsEditRight()) {
+        http_response_code(403);
+        die(utf8entities(_("Insufficient rights.")));
+    }
+
+    $fields = implode(', ', POOL_TEMPLATE_RULE_FIELDS);
+    $suffix = _("(copy)");
+    $query = sprintf(
+        "INSERT INTO uo_pooltemplate (name, %s)
+        SELECT CONCAT_WS(' ', NULLIF(LEFT(name, %d), ''), '%s'), %s
+        FROM uo_pooltemplate WHERE template_id=%d",
+        $fields,
+        49 - mb_strlen($suffix, 'UTF-8'),
+        DBEscapeString($suffix),
+        $fields,
+        $templateId,
+    );
+    return (int) DBQueryInsert($query);
 }
 
 /**
@@ -1633,10 +1687,10 @@ function PoolFromPoolTemplate($seriesId, $name, $ordering, $poolTemplateId)
             "INSERT INTO uo_pool
             (type, timeoutlen, halftime, winningscore, drawsallowed, timecap, scorecap, addscore, halftimescore, timeouts,
             timeoutsper, timeoutsovertime, timeoutstimecap,betweenpointslen, continuingpool, forfeitagainst, forfeitscore, visible, played,
-            mvgames, ordering, teams, timeslot, name, series)
+            mvgames, ordering, teams, timeslot, name, series, players_per_side, mixed_ratio_rule, majority_pull)
             SELECT type, timeoutlen, halftime, winningscore, drawsallowed, timecap, scorecap, addscore, halftimescore, timeouts,
             timeoutsper, timeoutsovertime, timeoutstimecap,betweenpointslen, continuingpool, forfeitagainst, forfeitscore, 0, 0,
-            mvgames, '%s', teams, timeslot, '%s', %d
+            mvgames, '%s', teams, timeslot, '%s', %d, players_per_side, mixed_ratio_rule, majority_pull
             FROM uo_pooltemplate WHERE template_id=%d",
             DBEscapeString($ordering),
             DBEscapeString($name),
@@ -1674,10 +1728,10 @@ function PoolFromAnotherPool($seriesId, $name, $ordering, $poolId, $follower = f
             "INSERT INTO uo_pool
             (type, timeoutlen, halftime, winningscore, drawsallowed, timecap, scorecap, addscore, halftimescore, timeouts,
             timeoutsper, timeoutsovertime, timeoutstimecap,betweenpointslen, continuingpool, forfeitagainst, forfeitscore, visible, played,
-            mvgames, ordering, teams, timeslot, name, series)
+            mvgames, ordering, teams, timeslot, name, series, players_per_side, mixed_ratio_rule, majority_pull)
             SELECT type, timeoutlen, halftime, winningscore, drawsallowed, timecap, scorecap, addscore, halftimescore, timeouts,
             timeoutsper, timeoutsovertime, timeoutstimecap,betweenpointslen, continuingpool, forfeitagainst, forfeitscore, 0, 0,
-            mvgames, '%s', teams, timeslot, '%s', %d
+            mvgames, '%s', teams, timeslot, '%s', %d, players_per_side, mixed_ratio_rule, majority_pull
             FROM uo_pool WHERE pool_id=%d",
             DBEscapeString($ordering),
             DBEscapeString($name),
@@ -1713,6 +1767,10 @@ function SetPoolDetails($poolId, $params, $comment = null)
 {
     $poolinfo = PoolInfo($poolId);
     if (hasEditSeasonSeriesRight($poolinfo['season'])) {
+        $format = array_intersect_key($params, PoolPlayingFormat([]));
+        if ($format !== []) {
+            $params = PoolPlayingFormat($format + $poolinfo) + $params;
+        }
         $result = DBSetRow("uo_pool", $params, "pool_id=$poolId");
         if ($result && isset($comment)) {
             SetComment(3, $poolId, $comment);

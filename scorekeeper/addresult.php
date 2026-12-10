@@ -46,7 +46,7 @@ if (isset($_POST['save'])) {
     if (empty($info)) {
         $ok = GameSetResult($gameId, $home, $away, true, $expected);
         if (!$ok && $expected !== null) {
-            $info = "<p class='warning'>" . _("Result not saved: the score has changed since this page was opened.") . "</p>";
+            $info = "<p class='warning'>" . _("Result not saved. The score has changed. Review the current score and try again.") . "</p>";
         } elseif ($ok) {
             $game_result = GameResult($gameId);
             $saveSucceeded = true;
@@ -120,12 +120,13 @@ if ($useGameClock && !$isFinal) {
 // One form serves both uses: a live game taps +1/-1, which save at once
 // through the scoretaps form and mark the game ongoing, and a known result is
 // typed into the score fields and saved as final.
-$html .= "<form id='scoreform' action='" . $action . "' method='post' data-ajax='false'>\n";
 if ($isFinal) {
     $html .= "<p class='sk-result-status'>" . _("Final result") . ": " . $homeScore . " - " . $awayScore . "</p>";
 } elseif (GameHasStarted($result)) {
     $html .= "<p class='sk-result-status sk-result-status--ongoing'>" . _("Game ongoing") . ": " . $homeScore . " - " . $awayScore . "</p>";
 }
+$html .= ScorekeeperMixedRatioHint($result);
+$html .= "<form id='scoreform' action='" . $action . "' method='post' data-ajax='false'>\n";
 $html .= "<input type='hidden' name='shownhome' value='" . ($result['homescore'] === null ? "" : $homeScore) . "'/>";
 $html .= "<input type='hidden' name='shownaway' value='" . ($result['visitorscore'] === null ? "" : $awayScore) . "'/>";
 $html .= "<div class='sk-score-cards'>";

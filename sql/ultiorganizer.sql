@@ -349,7 +349,8 @@ INSERT IGNORE INTO `uo_database` (`version`, `updated`) VALUES
 	(103, '2026-10-04 00:00:00'),
 	(104, '2026-10-17 00:00:00'),
 	(105, '2026-11-01 00:00:00'),
-	(106, '2026-11-15 00:00:00');
+	(106, '2026-11-15 00:00:00'),
+	(107, '2026-11-29 00:00:00');
 
 CREATE TABLE IF NOT EXISTS `uo_defense` (
   `game` int(10) NOT NULL,
@@ -449,6 +450,9 @@ CREATE TABLE IF NOT EXISTS `uo_game` (
   `timer_pause_start` bigint(20) DEFAULT NULL,
   `timer_paused_duration` bigint(20) NOT NULL DEFAULT 0,
   `forfeit` tinyint(1) NOT NULL DEFAULT 0,
+  `mixed_ratio_players` tinyint unsigned DEFAULT NULL,
+  `mixed_ratio_pull` tinyint(1) NOT NULL DEFAULT 0,
+  `mixed_ratio_opening` char(1) DEFAULT NULL,
   PRIMARY KEY (`game_id`),
   KEY `idx_hometeam` (`hometeam`),
   KEY `idx_visitorteam` (`visitorteam`),
@@ -775,6 +779,9 @@ CREATE TABLE IF NOT EXISTS `uo_pool` (
   `follower` int(10) DEFAULT NULL,
   `drawsallowed` smallint(5) DEFAULT 0,
   `playoff_template` varchar(30) DEFAULT NULL,
+  `players_per_side` tinyint unsigned NOT NULL DEFAULT 0,
+  `mixed_ratio_rule` tinyint unsigned NOT NULL DEFAULT 0,
+  `majority_pull` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`pool_id`),
   KEY `idx_series` (`series`),
   KEY `idx_pool_series_ordering` (`series`,`ordering`)
@@ -805,6 +812,9 @@ CREATE TABLE IF NOT EXISTS `uo_pooltemplate` (
   `forfeitscore` int(10) DEFAULT NULL,
   `forfeitagainst` int(10) DEFAULT NULL,
   `drawsallowed` smallint(5) DEFAULT 0,
+  `players_per_side` tinyint unsigned NOT NULL DEFAULT 0,
+  `mixed_ratio_rule` tinyint unsigned NOT NULL DEFAULT 0,
+  `majority_pull` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`template_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

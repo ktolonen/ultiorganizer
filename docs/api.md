@@ -117,6 +117,8 @@ These routes work for private events and ignore the event's `api_public` and `an
 
 - `clock` is `null` while the event hides times. Otherwise `state` is `not_started`, `running`, `paused` or `stopped` (a game kept without a running clock, or final), and `elapsed` is the reading in seconds when the response was built; while running it advances one per second.
 - `note` is the game note for a user-scoped token, the only kind that may write one, and `null` otherwise or when there is none.
+- For a game using Mixed Rule A, `rules.mixed_ratio` contains `rule` (`rule_a`), `players_per_side` (5 or 7) and `majority_pull` (boolean). Before the game starts these are the owning pool's settings. Started games return their saved settings.
+- `metadata.opening_majority` is `female_matching`, `male_matching` or `null` while the scorekeeper has yet to record a choice. Both mixed-ratio fields are omitted for games with no applicable rule. With a known opening majority, Rule A uses it on point 1, reverses it on points 2 and 3, and switches every two points throughout the game. The next point number is one plus the sum of both teams' scores. When `majority_pull` is true, a player in that point's majority group pulls.
 - The strong `ETag` is `token`, a dash and 32 hex characters of a hash of the whole context, so it changes with anything in the context, the clock included, but not with a running clock's reading. `If-None-Match` with it answers `304 Not Modified` without a body while nothing changed; the request still counts against the rate limit. The upload's `If-Match` accepts either `token` or this `ETag`.
 
 Players on the game roster who belong to neither team of the fixture are not listed, and an upload drops them.

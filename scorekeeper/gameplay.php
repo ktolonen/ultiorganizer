@@ -8,6 +8,8 @@ $game_result = GameResult($gameId);
 $seasoninfo = SeasonInfo(GameSeason($gameId));
 $hideTimeOnScoresheet = !empty($seasoninfo['hide_time_on_scoresheet']);
 $goals = GameGoals($gameId);
+$mixedRatio = GameMixedRatio($game_result);
+$pointMajorities = GameMixedRatioGoals($game_result, $goals, $mixedRatio);
 $gameevents = GameEvents($gameId);
 $halftime = GameHalftimeSeconds($game_result);
 
@@ -104,6 +106,10 @@ if (count($goals) <= 0) {
         $goalText = GoalDisplayText($goal, $gameId);
         if ($goalText !== '') {
             $html .= utf8entities($goalText) . "&nbsp;";
+        }
+        if (isset($pointMajorities[(int) $goal['num']])) {
+            $html .= "<br><small>" . utf8entities(GameMixedRatioText($mixedRatio['players'], $pointMajorities[(int) $goal['num']]))
+                . "</small>";
         }
 
         $html .= "</td></tr>\n";

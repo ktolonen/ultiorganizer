@@ -1670,6 +1670,37 @@ function upgrade106()
     }
 }
 
+function upgrade107()
+{
+    if (!hasColumn('uo_pooltemplate', 'players_per_side')) {
+        addColumn('uo_pooltemplate', 'players_per_side', 'tinyint unsigned NOT NULL DEFAULT 0');
+    }
+    if (!hasColumn('uo_pooltemplate', 'mixed_ratio_rule')) {
+        addColumn('uo_pooltemplate', 'mixed_ratio_rule', 'tinyint unsigned NOT NULL DEFAULT 0');
+    }
+    if (!hasColumn('uo_pooltemplate', 'majority_pull')) {
+        addColumn('uo_pooltemplate', 'majority_pull', 'tinyint(1) NOT NULL DEFAULT 0');
+    }
+    if (!hasColumn('uo_pool', 'players_per_side')) {
+        addColumn('uo_pool', 'players_per_side', 'tinyint unsigned NOT NULL DEFAULT 0');
+    }
+    if (!hasColumn('uo_pool', 'mixed_ratio_rule')) {
+        addColumn('uo_pool', 'mixed_ratio_rule', 'tinyint unsigned NOT NULL DEFAULT 0');
+    }
+    if (!hasColumn('uo_pool', 'majority_pull')) {
+        addColumn('uo_pool', 'majority_pull', 'tinyint(1) NOT NULL DEFAULT 0');
+    }
+    if (!hasColumn('uo_game', 'mixed_ratio_players')) {
+        addColumn('uo_game', 'mixed_ratio_players', 'tinyint unsigned DEFAULT NULL');
+    }
+    if (!hasColumn('uo_game', 'mixed_ratio_pull')) {
+        addColumn('uo_game', 'mixed_ratio_pull', 'tinyint(1) NOT NULL DEFAULT 0');
+    }
+    if (!hasColumn('uo_game', 'mixed_ratio_opening')) {
+        addColumn('uo_game', 'mixed_ratio_opening', 'char(1) DEFAULT NULL');
+    }
+}
+
 function upgradeGamePoolSeasonJoinSql($gameAlias, $poolAlias)
 {
     if (hasColumn('uo_game', 'pool')) {

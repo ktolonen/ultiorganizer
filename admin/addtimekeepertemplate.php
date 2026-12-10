@@ -64,7 +64,7 @@ $capValues = TimekeeperTemplateCapDefaults();
 if ($templateId) {
     $info = TimekeeperTemplateInfo($templateId);
     if (!$info) {
-        die('Timekeeper template not found.');
+        die(utf8entities(_("Timekeeper template not found")));
     }
     $templateName = $info['name'];
     $capValues = TimekeeperTemplateCapsFromRow($info);
@@ -96,7 +96,7 @@ if ($templateId) {
 
 $html .= "<table cellpadding='2'>\n";
 $html .= "<tr><td class='infocell'>" . _("Name") . ":</td><td>";
-$html .= TranslatedField("name", $templateName, "150", "30");
+$html .= TranslatedField("name", $templateName, "150", "50");
 $html .= "</td><td></td></tr>\n";
 foreach (TimekeeperTemplateCapFields() as $capFieldId => $capField) {
     $html .= "<tr><td class='infocell'>" . utf8entities($capField['label']) . ":</td><td>";

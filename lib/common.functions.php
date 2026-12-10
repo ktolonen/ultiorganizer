@@ -1670,6 +1670,8 @@ function ColumnAbbr($key)
         // Standings / results columns.
         case 'games':
             return ['abbr' => 'GP', 'label' => _("Games")];
+        case 'points':
+            return ['abbr' => 'Pts', 'label' => _("Points")];
         case 'wins':
             return ['abbr' => 'W', 'label' => _("Wins")];
         case 'draws':

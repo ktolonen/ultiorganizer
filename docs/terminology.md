@@ -95,6 +95,7 @@ Use these only when space is constrained, such as statistics tables, standings t
 | Assists | `A` | Use only when the table context is clearly player stats. |
 | Callahans | `Call.` | Prefer this over a single-letter shorthand. |
 | Games played | `GP` | Prefer `GP` over `G` to avoid confusion with goals. |
+| Points | `Pts` | Count of points played, for example in the prescribed-ratio breakdown. |
 | Wins | `W` | Standings and results tables. |
 | Losses | `L` | Standings and results tables. |
 | Draws | `D` | Standings tables only; the `W`/`D`/`L` sequence disambiguates it from Defence. |
