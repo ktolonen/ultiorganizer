@@ -26,88 +26,86 @@ $title = _("Roster") . ": " . utf8entities($teaminfo['name']);
 
 $players = TeamPlayerList($teamId);
 
-$html .= "<h1>" . _("Roster") . "</h1>\n";
+$html .= "<h1 id='roster-heading'>" . _("Roster") . "</h1>\n";
 $html .= "<h2>" . utf8entities($teaminfo['name']) . " (" . utf8entities(U_($teaminfo['seriesname'])) . ")</h2>\n";
 
-$html .= "<table style='width:60%' cellpadding='2'>\n";
+$html .= "<div class='roster-scroll' role='region' aria-labelledby='roster-heading' tabindex='0'>\n";
+$html .= "<table class='roster-table' cellpadding='2'>\n";
+$html .= ColumnLegend(['assists', 'goals', 'total', 'avg', 'callahans', 'wins']);
+$avg = ColumnAbbrLabel('avg');
 $html .= "<tr><th>" . _("Name") . "</th>
 	<th class='center'>" . _("Events") . "</th>
 	<th class='center'>" . _("Games") . "</th>
 	<th class='center'>" . _("Assists") . "</th>
 	<th class='center'>" . _("Goals") . "</th>
-	<th class='center'>" . _("Tot.") . "</th></tr>\n";
+	<th class='center'>" . ColumnAbbrLabel('total') . "</th>\n";
+foreach (['assists', 'goals', 'total'] as $column) {
+    $html .= "<th class='center'>" . ColumnAbbrLabel($column) . " " . $avg . "</th>";
+}
+$html .= ColumnAbbrCell('callahans') . ColumnAbbrCell('wins') . "<th class='center'>" . _("Win-%") . "</th></tr>\n";
 
-$stats = [[]];
-$i = 0;
+$stats = [];
+$totals = ['seasons' => 0, 'played' => 0, 'passes' => 0, 'goals' => 0, 'total' => 0, 'callahans' => 0, 'wins' => 0];
 foreach ($players as $player) {
     $playerinfo = PlayerInfo($player['player_id']);
     if (!$playerinfo) {
         continue;
     }
-    $stats[$i]['name'] = $playerinfo['firstname'] . " " . $playerinfo['lastname'];
-    $stats[$i]['id'] = $player['player_id'];
-    $stats[$i]['goals'] = 0;
-    $stats[$i]['passes'] = 0;
-    $stats[$i]['played'] = 0;
-    $stats[$i]['seasons'] = 0;
-    $stats[$i]['total'] = 0;
-    if (!empty($playerinfo['profile_id'])) {
-        $player_stats = PlayerStatistics($playerinfo['profile_id']);
-    } else {
-        $player_stats = [];
-    }
+    $playerStat = $totals + [
+        'name' => $playerinfo['firstname'] . " " . $playerinfo['lastname'],
+        'id' => $player['player_id'],
+        'profile' => !empty($playerinfo['profile_id']),
+    ];
+    $playerSeasons = $playerStat['profile'] ? PlayerStatistics($playerinfo['profile_id']) : [];
 
-    foreach ($player_stats as $season) {
-        $stats[$i]['goals'] += $season['goals'];
-        $stats[$i]['passes'] += $season['passes'];
-        $stats[$i]['played'] += $season['games'];
-        $stats[$i]['total'] = $stats[$i]['passes'] + $stats[$i]['goals'];
-        $stats[$i]['seasons']++;
+    foreach ($playerSeasons as $season) {
+        if (!CanAccessSeason($season['season'])) {
+            continue;
+        }
+        $playerStat['played'] += $season['games'];
+        $playerStat['passes'] += $season['passes'];
+        $playerStat['goals'] += $season['goals'];
+        $playerStat['callahans'] += $season['callahans'];
+        $playerStat['wins'] += $season['wins'];
+        $playerStat['seasons']++;
     }
-    $i++;
+    $playerStat['total'] = $playerStat['passes'] + $playerStat['goals'];
+    $stats[] = $playerStat;
 }
 mergesort($stats, function ($b, $a) {
     return strcmp($b['name'], $a['name']);
 });
-$teamseasons = 0;
-$teamplayed = 0;
-$teampasses = 0;
-$teamgoal = 0;
-$teamtotal = 0;
-
+$renderStatCells = static function (array $stat): string {
+    $games = $stat['played'];
+    $cells = [
+        $stat['seasons'],
+        $games,
+        $stat['passes'],
+        $stat['goals'],
+        $stat['total'],
+        number_format(SafeDivide($stat['passes'], $games), 2),
+        number_format(SafeDivide($stat['goals'], $games), 2),
+        number_format(SafeDivide($stat['total'], $games), 2),
+        $stat['callahans'],
+        $stat['wins'],
+        number_format(SafeDivide($stat['wins'], $games) * 100, 1) . "%",
+    ];
+    return "<td class='center'>" . implode("</td><td class='center'>", $cells) . "</td>";
+};
 
 foreach ($stats as $player) {
-    if (!empty($player)) {
-        $playerinfo = PlayerInfo($player['id']);
-        $html .= "<tr><td>";
-        if (!empty($playerinfo['profile_id'])) {
-            $html .= "<a href='?view=playercard&amp;series=0&amp;player=" . $player['id'] . "'>" .
-              utf8entities($player['name']) . "</a>";
-        } else {
-            $html .= utf8entities($player['name']);
-        }
-        $html .= "</td>";
-        $html .= "<td class='center'>" . $player['seasons'] . "</td>";
-        $html .= "<td class='center'>" . $player['played'] . "</td>";
-        $html .= "<td class='center'>" . $player['passes'] . "</td>";
-        $html .= "<td class='center'>" . $player['goals'] . "</td>";
-        $html .= "<td class='center'>" . $player['total'] . "</td></tr>\n";
-        $teamseasons += $player['seasons'];
-        $teamplayed += $player['played'];
-        $teampasses += $player['passes'];
-        $teamgoal += $player['goals'];
-        $teamtotal += $player['total'];
+    $name = utf8entities($player['name']);
+    if ($player['profile']) {
+        $name = "<a href='?view=playercard&amp;series=0&amp;player=" . $player['id'] . "'>" . $name . "</a>";
+    }
+    $html .= "<tr><td>" . $name . "</td>" . $renderStatCells($player) . "</tr>\n";
+    foreach (array_keys($totals) as $key) {
+        $totals[$key] += $player[$key];
     }
 }
-if ($teamseasons) {
-    $html .= "<tr><td>";
-    $html .= "</td>";
-    $html .= "<td style='border-top-style:solid; border-top-width: 1px;' class='center'>" . $teamseasons . "</td>";
-    $html .= "<td style='border-top-style:solid; border-top-width: 1px;' class='center'>" . $teamplayed . "</td>";
-    $html .= "<td style='border-top-style:solid; border-top-width: 1px;' class='center'>" . $teampasses . "</td>";
-    $html .= "<td style='border-top-style:solid; border-top-width: 1px;' class='center'>" . $teamgoal . "</td>";
-    $html .= "<td style='border-top-style:solid; border-top-width: 1px;' class='center'>" . $teamtotal . "</td></tr>\n";
-    $html .= "</table>\n";
+if ($totals['seasons']) {
+    $html .= "<tfoot><tr><td></td>" . $renderStatCells($totals) . "</tr></tfoot>\n";
 }
+$html .= "</table>\n</div>\n";
 
 showPage($title, $html);

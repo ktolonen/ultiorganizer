@@ -248,11 +248,13 @@ table[border="2"] {
 	padding-left: 0;
 }
 
-.spirit-table tr:nth-child(even) td {
+.spirit-table tr:nth-child(even) td,
+.roster-table tbody tr:nth-child(even) td {
 	background-color: var(--table-row-even);
 }
 
-.spirit-table tr:nth-child(odd) td {
+.spirit-table tr:nth-child(odd) td,
+.roster-table tbody tr:nth-child(odd) td {
 	background-color: var(--table-row-odd);
 }
 
@@ -389,6 +391,30 @@ table[border="2"] {
 	padding: 2px 3px;
 	font-weight: bold;
 	text-align: center;
+}
+
+.roster-scroll {
+	overflow-x: auto;
+}
+
+.roster-table {
+	width: 100%;
+	margin-inline: 0;
+	overflow-wrap: anywhere;
+}
+
+.roster-table th:first-child {
+	min-width: 10em;
+}
+
+.roster-table th:not(:first-child),
+.roster-table td:not(:first-child) {
+	padding-inline: 4px;
+	white-space: nowrap;
+}
+
+.roster-table tfoot td:not(:first-child) {
+	border-top: 1px solid;
 }
 
 @media only screen and (max-width: 768px) {
@@ -1107,7 +1133,8 @@ table#pagemenu a.current {
 	background-color: var(--table-row-even);
 }
 
-.games-table tr:hover td {
+.games-table tr:hover td,
+.roster-table tbody tr:hover td {
 	background-color: var(--table-row-hover);
 }
 
