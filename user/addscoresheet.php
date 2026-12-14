@@ -895,7 +895,6 @@ foreach ($scores as $row) {
 
     if (intval($row['iscallahan'])) {
         $n = !empty($row['postedpass']) ? $row['postedpass'] : "XX";
-        echo "<td class='center' style='width:50px;$style_mid'><input class='input' onkeyup=\"validNumberX(this);\" inputmode='numeric' pattern='[0-9xX]*' id='pass$i' name='pass$i' maxlength='3' size='4' value='" . utf8entities($n) . "'/></td>";
     } else {
         if (array_key_exists('postedpass', $row)) {
             $n = $row['postedpass'];
@@ -905,9 +904,8 @@ foreach ($scores as $row) {
                 $n = "";
             }
         }
-
-        echo "<td class='center' style='width:50px;$style_mid'><input class='input' onkeyup=\"validNumberX(this);\" inputmode='numeric' pattern='[0-9xX]*' id='pass$i' name='pass$i' maxlength='3' size='4' value='" . utf8entities($n) . "'/></td>";
     }
+    echo "<td class='center' style='width:50px;$style_mid'><input class='input' onkeyup=\"validNumberX(this);\" inputmode='text' pattern='[0-9xX]*' id='pass$i' name='pass$i' maxlength='3' size='4' value='" . utf8entities($n) . "'/></td>";
 
     if (array_key_exists('postedgoal', $row)) {
         $n = $row['postedgoal'];
@@ -934,7 +932,7 @@ for ($i; $i < $maxscores; $i++) {
     echo "<td class='center' style='width:25px;color:#B0B0B0;'>", $i + 1, "</td>\n";
     echo "<td class='center' style='width:40px;$style_left' onclick=\"clickButton('hteam$i');\"><input onclick=\"updateScores($i);\" id='hteam$i' name='team$i' type='radio' value='H' /></td>";
     echo "<td class='center' style='width:40px;$style_mid' onclick=\"clickButton('ateam$i');\"><input onclick=\"updateScores($i);\" id='ateam$i' name='team$i' type='radio' value='A' /></td>";
-    echo "<td class='center' style='width:50px;$style_mid'><input class='input' onkeyup=\"validNumberX(this);\" inputmode='numeric' pattern='[0-9xX]*' id='pass$i' name='pass$i' size='3' maxlength='2'/></td>";
+    echo "<td class='center' style='width:50px;$style_mid'><input class='input' onkeyup=\"validNumberX(this);\" inputmode='text' pattern='[0-9xX]*' id='pass$i' name='pass$i' size='3' maxlength='2'/></td>";
     echo "<td  class='center' style='width:50px;$style_mid'><input class='input' onkeyup=\"validNumber(this);\" inputmode='numeric' pattern='[0-9]*' id='goal$i' name='goal$i' size='3' maxlength='2'/></td>";
     if (!$hideTimeOnScoresheet) {
         echo "<td style='width:60px;$style_mid'><input class='input' onkeyup=\"validTime(this);\" inputmode='decimal' pattern='[0-9.,:;]*' id='time$i' name='time$i' maxlength='8' size='8'/></td>";
