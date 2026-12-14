@@ -220,6 +220,7 @@ function ScoresheetHistoryBuildSnapshot($gameId)
         'hometeam', 'visitorteam']);
     unset($gameFields['pool'], $gameFields['mixed_ratio_players'], $gameFields['mixed_ratio_pull'], $gameFields['mixed_ratio_opening']);
     $mixedRatio = GameMixedRatio($game);
+    $gameFields['mixed_ratio'] = null;
     if ($mixedRatio !== null || isset($game['mixed_ratio_players']) || isset($game['mixed_ratio_opening'])) {
         $gameFields['mixed_ratio'] = [
             'frozen_players' => isset($game['mixed_ratio_players']) ? (int) $game['mixed_ratio_players'] : null,
@@ -1107,7 +1108,8 @@ function ScoresheetHistoryRestore($historyId)
             sprintf("hasstarted=%d", (int) ($resultFields['hasstarted'] ?? 0)),
             sprintf("isongoing=%d", (int) ($resultFields['isongoing'] ?? 0)),
         ];
-        if (isset($resultFields['mixed_ratio'])) {
+        // A null ratio clears the stored settings. Older snapshots can omit the field.
+        if (array_key_exists('mixed_ratio', $resultFields)) {
             $ratio = $resultFields['mixed_ratio'];
             $frozenPlayers = $ratio['frozen_players'] ?? null;
             $opening = $ratio['opening'] ?? null;
