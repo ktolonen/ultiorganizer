@@ -150,7 +150,7 @@ The guard compares teams only. A pool move or reservation change keeps the same 
 
 `ScoresheetHistoryRestore($historyId)` rebuilds the scoresheet from a snapshot's JSON.
 
-A snapshot with mixed-ratio settings restores the game's saved playing format and opening ratio.
+A snapshot that records mixed ratio restores the game's saved playing format and opening ratio. An explicit no-rule state clears the stored settings. Older snapshots that omit the field skip this restore step.
 
 The replay is neither transactional nor serialized. A failure midway leaves a mixed state, so safety rests on checking every needed right before the first write. A concurrent point save or second restore can interleave, leaving the point sequence and `uo_game` score from different states. Serializing would lock the pool and standings tables during live scoring; this is an accepted residual, bounded by the restore right being admin-only and by the pre-restore snapshot.
 
