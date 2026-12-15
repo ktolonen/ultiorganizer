@@ -68,6 +68,31 @@ Templates live under `cust/<id>/layouts/` and are loaded through `PlayoffTemplat
 
 A pool's `uo_pool.playoff_template` overrides the derived `$id`, pointing one bracket at a tournament-specific layout.
 
+When a generated five-team bracket uses the default ID, the pool and embedded
+views also check its saved moves. Older brackets that advanced the semifinal
+bye to the gold game keep that drawing. Teams, fixtures and placement rules
+are read from the existing event.
+
+If an archived follower link points to a missing pool, the views can use the
+saved movements to recover a single next playoff pool in the same division.
+Older slot sequences with gaps are rendered in slot order while keeping their
+stored slot numbers and standings.
+
+### Five-team playoff with a first-place bye
+
+Select `5_teams_2_rounds_top_seed_bye` before generating the playoff pools and
+fixtures. Assign the incoming teams to slots 1 through 5 in this order by
+qualifying-pool finish: **2nd, 4th, 3rd, 5th, 1st**.
+
+| Round | Game 1 | Game 2 | Bye |
+|---|---|---|---|
+| Semifinals | 2nd vs 4th | 3rd vs 5th | 1st |
+| Finals | Semifinal 1 winner vs the semifinal bye team | Semifinal 2 winner vs semifinal 1 loser | Semifinal 2 loser |
+
+The finals decide first and second place in game 1 and third and fourth place
+in game 2. The semifinal 2 loser finishes fifth. If the higher-placed team
+wins every game, the playoff placements follow the qualifying-pool order.
+
 ## File naming
 
 `N` is the number of teams in the master pool and `R` the number of rounds. `R` must match `GeneratePlayoffPools()`: start with `roundsToWin = (N + 1) / 2` and halve until below one, counting iterations (`N = 6` is hard-coded to `roundsToWin = 4`). The validator warns on a mismatch.
@@ -128,7 +153,10 @@ The flow for `?view=poolstatus` is:
 4. After the per-round loop it walks placement positions 1..N, calls `PoolTeamFromStandings(...)`, and substitutes `[placement P]`.
 5. Finally `[placement]` (the header) is replaced with the localised "Placement" string.
 
-The external entry points follow the same shape with minor differences such as no fallback "Game N" label in `ext/*`, and country-aware flag rendering in `ext/countrystatus.php`.
+The external entry points match entrants to their incoming slots, including
+slots still waiting for a team. They use the source placement number to fill
+winner and loser placeholders, so a bye or a reordered move keeps its own
+label. Embedded views omit the "Game N" fallback.
 
 ## Pool generation
 
@@ -142,6 +170,8 @@ Templates handle byes in two ways:
 
 - **Carry-over only.** Templates for 3, 5, and 7 teams place the bye team's `[team N]` token directly into a column or rely on `[winner 1/⌈N/2⌉]` substitution to label the round-2 slot. They contain no `BYE` literal and no `[game R/G]` for the bye pair.
 - **Visible BYE marker.** The 9-team template uses an explicit `BYE` literal in cells where the bye team's "opponent" would sit, and reserves slots in pool 2 and pool 3 for the bye carry-over. Cells that pair an actual team with `BYE` must not contain a `[game R/G]` token, because no game is generated for the pair and `str_replace` cannot fill the cell with a real score.
+
+The default five-team layout pairs the two semifinal winners for gold and the two semifinal losers for bronze. The team with the bye finishes fifth without playing a game in the bracket.
 
 The validator allows `[winner R/⌈N/2⌉]` to exist without a matching `[game R/⌈N/2⌉]` in odd-team templates: the renderer fills these via the bye-pseudo-winner branch rather than from a stored game.
 
@@ -160,6 +190,10 @@ The validator allows `[winner R/⌈N/2⌉]` to exist without a matching `[game R
 Run `php docs/ai/review-playoff-layouts/scripts/test-json-layouts.php` for the JSON renderer contract and invalid-input regression checks.
 
 Run the layout checker with `--odd` to focus on odd-team templates, `--file=` for a single file, and `-v` for informational notes such as the bye carry-over annotation.
+
+To verify that the fixtures and placements follow qualifying order, play
+through a disposable bracket using the qualifying-order replay in
+`docs/ai/review-playoff-layouts/SKILL.md`.
 
 ## Related files
 
