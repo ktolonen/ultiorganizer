@@ -6,6 +6,7 @@ denyDirectCustomizationAccess(__FILE__);
 include_once 'lib/pdf.interfaces.php';
 include_once 'lib/tfpdf/tfpdf.php';
 include_once 'lib/hsvclass/HSVClass.php';
+include_once 'lib/game.functions.php';
 
 class PDF extends tFPDF implements ScoreSheetPdf
 {
@@ -76,20 +77,22 @@ class PDF extends tFPDF implements ScoreSheetPdf
         $this->Ln();
 
         $this->Timeouts();
-        $this->Ln();
-
-        $this->OneCellTable($this->pdfText(_("Halftime ends (time)")), "");
-        $this->Ln();
-
-        $this->FinalScoreTable();
-        $this->Ln();
+        $this->Ln(4);
 
         $this->SpiritTimeouts();
+        $this->Ln(4);
+
+        $this->OneCellTable($this->pdfText(_("Halftime ends (time)")), "");
+        $this->Ln(6);
+
+        $this->FinalScoreTable();
+        $this->Ln(4);
 
         $this->Signatures();
         $this->Ln();
         $this->SetXY(95, 21);
-        $this->ScoreGrid();
+        $ratio = (int) $gameId > 0 ? GameMixedRatio(GameResult($gameId)) : null;
+        $this->ScoreGrid($ratio);
 
         $this->ScorekeepingQr($gameId);
     }
@@ -549,7 +552,6 @@ class PDF extends tFPDF implements ScoreSheetPdf
     }
     public function Signatures()
     {
-        $this->Ln();
         //header
         $this->SetFont('Arial', 'B', 12);
         $this->SetTextColor(0);
@@ -575,8 +577,11 @@ class PDF extends tFPDF implements ScoreSheetPdf
         $this->Ln();
     }
 
-    public function ScoreGrid()
+    public function ScoreGrid($ratio = null)
     {
+        $timeWidth = $ratio === null ? 25 : 20;
+        $scoreWidth = $ratio === null ? 21 : 20;
+        $ratioWidth = 6;
         $this->SetFont('Arial', '', 8);
         $this->SetTextColor(0);
         $this->SetFillColor(230);
@@ -590,8 +595,12 @@ class PDF extends tFPDF implements ScoreSheetPdf
         $this->Cell(12, 6, $this->pdfText(_("Away")), 'LRB', 0, 'C', true);
         $this->Cell(15, 6, $this->pdfText(_("Assist")), 'LRB', 0, 'C', true);
         $this->Cell(15, 6, $this->pdfText(_("Goal")), 'LRB', 0, 'C', true);
-        $this->Cell(25, 6, $this->pdfText(_("Time")), 'LRTB', 0, 'C', true);
-        $this->Cell(21, 6, $this->pdfText(_("Scores")), 'LRTB', 0, 'C', true);
+        $this->Cell($timeWidth, 6, $this->pdfText(_("Time")), 'LRTB', 0, 'C', true);
+        $this->Cell($scoreWidth, 6, $this->pdfText(_("Scores")), 'LRTB', 0, 'C', true);
+        if ($ratio !== null) {
+            $this->SetFont('Arial', '', 7);
+            $this->Cell($ratioWidth, 6, "M/F", 'LRTB', 0, 'C', true);
+        }
         $this->Ln();
         $this->SetTextColor(0);
         $this->SetFillColor(255);
@@ -604,8 +613,13 @@ class PDF extends tFPDF implements ScoreSheetPdf
             $this->Cell(12, 6, "", 'LRTB', 0, 'C', true);
             $this->Cell(15, 6, "", 'LRTB', 0, 'C', true);
             $this->Cell(15, 6, "", 'LRTB', 0, 'C', true);
-            $this->Cell(25, 6, "", 'LRTB', 0, 'C', true);
-            $this->Cell(21, 6, "-", 'LRTB', 0, 'C', true);
+            $this->Cell($timeWidth, 6, "", 'LRTB', 0, 'C', true);
+            $this->Cell($scoreWidth, 6, "-", 'LRTB', 0, 'C', true);
+            if ($ratio !== null) {
+                $this->SetFillColor(GameMixedRatioMajority('F', $i) === 'F' ? 230 : 255);
+                $this->Cell($ratioWidth, 6, GameMixedRatioMajority($ratio['opening'], $i) ?? "", 'LRTB', 0, 'C', true);
+                $this->SetFillColor(255);
+            }
             $this->Ln();
         }
     }
@@ -625,20 +639,22 @@ class PDF extends tFPDF implements ScoreSheetPdf
 
         $fontsize = 12;
         $this->SetFont('Arial', 'B', $fontsize);
-        while ($this->GetStringWidth($this->game['hometeamname']) > 36) {
+        while ($this->GetStringWidth($this->game['hometeamname']) > 38) {
             $this->SetFont('Arial', 'B', --$fontsize);
         }
 
-        $this->Cell(38, 6, $this->game['hometeamname'], 'LTB', 0, 'C', true);
-        $this->Cell(4, 6, "-", 'TB', 0, 'C', true);
+        $this->Cell(40, 6, $this->game['hometeamname'], 'LRTB', 0, 'C');
 
         $fontsize = 12;
         $this->SetFont('Arial', 'B', $fontsize);
-        while ($this->GetStringWidth($this->game['visitorteamname']) > 36) {
+        while ($this->GetStringWidth($this->game['visitorteamname']) > 38) {
             $this->SetFont('Arial', 'B', --$fontsize);
         }
-        $this->Cell(38, 6, $this->game['visitorteamname'], 'RTB', 0, 'C', true);
+        $this->Cell(40, 6, $this->game['visitorteamname'], 'RTB', 0, 'C');
 
+        $this->Ln();
+        $this->Cell(40, 6, "", 'LRB');
+        $this->Cell(40, 6, "", 'RB');
         $this->Ln();
     }
 

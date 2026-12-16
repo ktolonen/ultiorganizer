@@ -50,6 +50,8 @@ Methods that belong here:
 
 `PrintScoreSheet()` in the default and slkl files prints the game's scorekeeping link as a QR code (see `docs/scorekeeper.md`), and leaves it out when `ScorekeeperToken()` returns null for the user printing.
 
+For scheduled games using Rule A, the SLKL scoresheet shades the ratio cells in the ABBA pattern. Each cell records the majority as M or F and is prefilled when the game already has an opening ratio.
+
 `PrintPlayerList()` is the game player list printed with, or alongside, scoresheets for both teams in a scheduled game. `PrintRoster()` is the one-page team roster PDF called from roster/team flows. Both remain in `pdfscoresheet.php` because they share the same team and player layout concerns as scoresheets.
 
 ## Libraries And Fonts
