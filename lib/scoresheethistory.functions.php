@@ -376,7 +376,7 @@ function ScoresheetHistoryToken($gameId)
         "SELECT MAX(history_id) FROM uo_scoresheet_history
 			WHERE game=%d AND (target IN
 				('result','forfeit','goal','timeout','spirit_timeout',
-				 'official','halftime','comment','fixture','restore')
+				 'official','halftime','mixed_ratio','comment','fixture','restore')
 			OR (target='played' AND JSON_EXTRACT(detail, '$.role') IS NULL)
 			OR (target='timer' AND action IN ('start','reset'))
 			OR (target='gameevent'

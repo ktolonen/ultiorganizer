@@ -310,6 +310,11 @@ $show_comment_form = ($can_create_comment || $can_manage_comment);
 $scoreRows = [];
 $scoresheetSaved = false;
 $tokenConflict = false;
+$ratioConflict = false;
+$postedOpening = $_POST['mixed_ratio_opening'] ?? null;
+$shownOpening = $_POST['shown_mixed_ratio'] ?? false;
+$shownPlayers = (int) ($_POST['shown_mixed_players'] ?? 0);
+$openingChanged = $postedOpening !== null && $postedOpening !== $shownOpening;
 //process itself if submit was pressed
 if (!empty($_POST['save'])) {
     $time_delim = [",", ";", ":"];
@@ -515,6 +520,14 @@ if (!empty($_POST['save'])) {
         echo "<p>" . _("Your entries are kept below. Save again to overwrite the other changes, or reload to discard yours.") . "</p>";
         echo "<p><a href='?view=user/scoresheethistory&amp;game=$gameId'>" . _("Scoresheet history") . "</a>"
             . " | <a href='?view=user/addscoresheet&amp;game=$gameId'>" . _("Reload the scoresheet") . "</a></p>";
+    } elseif ($openingChanged && !GameSetMixedRatioOpening(
+        $gameId,
+        $postedOpening === '' ? null : $postedOpening,
+        $shownOpening === '' ? null : $shownOpening,
+        $shownPlayers,
+    )) {
+        $ratioConflict = true;
+        echo "<p class='warning'>" . _("Could not save the opening ratio. Review the current settings and try again.") . "</p>";
     } else {
         $delete_comment = !empty($_POST['delete_game_comment']);
         if (isset($_POST['gamecomment']) || $delete_comment) {
@@ -643,6 +656,7 @@ if (!empty($_POST['save'])) {
     }
 }
 $game_result = GameResult($gameId);
+$mixedRatio = GameMixedRatio($game_result);
 $place = ReservationInfo($game_result['reservation']);
 $home_playerlist = GamePlayers($gameId, $game_result['hometeam']);
 $away_playerlist = GamePlayers($gameId, $game_result['visitorteam']);
@@ -735,6 +749,23 @@ echo "<tr><td style='width: 40px' class='center'><input id='hstart' name='starti
 echo "<td>" . utf8entities($game_result['hometeamname']) . "</td></tr>";
 echo "<tr><td style='width: 40px' class='center'><input id='vstart' name='starting' type='radio' $voffence value='V' /></td>";
 echo "<td>" . utf8entities($game_result['visitorteamname']) . "</td></tr>";
+if ($mixedRatio !== null) {
+    $currentOpening = $mixedRatio['opening'] ?? '';
+    $keepPostedOpening = $repopulate && !$ratioConflict && $openingChanged
+        && in_array($postedOpening, ['', 'F', 'M'], true) && in_array($shownOpening, ['', 'F', 'M'], true);
+    $opening = $keepPostedOpening ? $postedOpening : $currentOpening;
+    $expectedOpening = $keepPostedOpening ? $shownOpening : $currentOpening;
+    $expectedPlayers = $keepPostedOpening ? $shownPlayers : $mixedRatio['players'];
+    echo "<tr><th colspan='2'><label for='mixed_ratio_opening'>" . _("Opening ratio") . "</label></th></tr>";
+    echo "<tr><td colspan='2'><input type='hidden' name='shown_mixed_ratio' value='" . utf8entities($expectedOpening) . "'/>"
+        . "<input type='hidden' name='shown_mixed_players' value='$expectedPlayers'/>"
+        . "<select id='mixed_ratio_opening' name='mixed_ratio_opening'>";
+    foreach (['' => _("Not specified"), 'F' => GameMixedRatioText($mixedRatio['players'], 'F'), 'M' => GameMixedRatioText($mixedRatio['players'], 'M')] as $value => $text) {
+        $selected = $opening === $value ? " selected='selected'" : "";
+        echo "<option value='$value'$selected>" . utf8entities($text) . "</option>";
+    }
+    echo "</select></td></tr>\n";
+}
 echo "</table>\n";
 
 if (!$hideTimeOnScoresheet) {
@@ -764,27 +795,7 @@ if (!$hideTimeOnScoresheet) {
     }
     echo "</tr>";
     echo "</table>";
-
-    //halftime
-    echo "<table cellspacing='0' width='100%' border='1'>\n";
-    echo "<tr><th>" . _("Halftime ended at") . "</th></tr>";
-    $halftimeDisplay = $repopulate
-        ? (string) ($_POST['halftime'] ?? "")
-        : ($game_result['halftime'] !== null ? SecToMin($game_result['halftime']) : "");
-    echo "<tr><td><input class='input' onkeyup=\"validTime(this);\"
-	maxlength='8' type='text' inputmode='decimal' pattern='[0-9.,:;]*' name='halftime' id='halftime' value='" . utf8entities($halftimeDisplay) . "'/></td></tr>";
-    echo "</table>\n";
 }
-
-//result
-echo "<table cellspacing='0' width='100%' border='1'>\n";
-if ($game_result['isongoing']) {
-    echo "<tr><th>" . _("Current score") . "</th></tr>";
-} else {
-    echo "<tr><th>" . _("Final score") . "</th></tr>";
-}
-echo "<tr><td>" . $game_result['homescore'] . " - " . $game_result['visitorscore'] . "</td></tr>";
-echo "</table>\n";
 
 if (!$hideTimeOnScoresheet && !empty($seasoninfo['spiritmode'])) {
     $homeSpiritTimeouts = $repopulate
@@ -818,6 +829,28 @@ if (!$hideTimeOnScoresheet && !empty($seasoninfo['spiritmode'])) {
     echo "</tr>\n";
     echo "</table>\n";
 }
+
+if (!$hideTimeOnScoresheet) {
+    //halftime
+    echo "<table cellspacing='0' width='100%' border='1'>\n";
+    echo "<tr><th>" . _("Halftime ended at") . "</th></tr>";
+    $halftimeDisplay = $repopulate
+        ? (string) ($_POST['halftime'] ?? "")
+        : ($game_result['halftime'] !== null ? SecToMin($game_result['halftime']) : "");
+    echo "<tr><td><input class='input' onkeyup=\"validTime(this);\"
+	maxlength='8' type='text' inputmode='decimal' pattern='[0-9.,:;]*' name='halftime' id='halftime' value='" . utf8entities($halftimeDisplay) . "'/></td></tr>";
+    echo "</table>\n";
+}
+
+//result
+echo "<table cellspacing='0' width='100%' border='1'>\n";
+if ($game_result['isongoing']) {
+    echo "<tr><th>" . _("Current score") . "</th></tr>";
+} else {
+    echo "<tr><th>" . _("Final score") . "</th></tr>";
+}
+echo "<tr><td>" . $game_result['homescore'] . " - " . $game_result['visitorscore'] . "</td></tr>";
+echo "</table>\n";
 
 //buttons
 echo "<table cellspacing='0' cellpadding='10' width='100%'>\n";
