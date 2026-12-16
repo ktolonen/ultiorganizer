@@ -40,6 +40,7 @@ Access uses the normal session and `UserAuthenticate()`, checked through `Spirit
 - Season and spirit admins choose from all teams in their spirit-enabled events; team admins from the teams they manage.
 - With one current event and one accessible team, the team's game list opens directly.
 - `team=<id>` is the submitting team, as in `SpiritEntryUrl()`. Team-scoped users see the opponent's score form; full-view users can switch between both submissions.
+- After a successful save, the Back button appears below the confirmation and above the score form.
 
 ## Gaps
 
