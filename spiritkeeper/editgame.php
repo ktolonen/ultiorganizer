@@ -96,12 +96,14 @@ if (!empty($_POST['save'])) {
     }
 }
 
+$backAction = "<div class='mobile-actions'><a href='" . SpiritkeeperTeamGamesUrl($responsibleTeamId, $season['season_id'], '') . "' data-role='button' data-ajax='false'>" . _("Back") . "</a></div>";
 $pageHtml .= "<section class='card'>";
 $pageHtml .= "<h2>" . utf8entities($game_result['hometeamname']) . " - " . utf8entities($game_result['visitorteamname']) . "</h2>";
 $pageHtml .= "<p class='mobile-meta'>" . utf8entities(SpiritkeeperGameTimeLabel($game_result)) . "</p>";
 $pageHtml .= "<p><strong>" . _("Score") . ":</strong> " . utf8entities(SpiritkeeperGameScoreLabel($game_result)) . "</p>";
 if ($saveSuccess) {
     $pageHtml .= "<div class='mobile-notice mobile-notice--success'><p>" . _("Spirit score saved.") . "</p></div>";
+    $pageHtml .= $backAction;
 }
 $pageHtml .= "<form action='" . SpiritkeeperEditGameUrl($gameId, $teamId) . "' method='post' data-ajax='false'>\n";
 
@@ -138,5 +140,7 @@ if ($hasFullSpiritView || $entryTeamId === 0) {
     $pageHtml .= "<div class='mobile-actions'><a href='" . SpiritkeeperEditGameUrl($gameId, $otherResponsibleTeamId) . "' data-role='button' data-ajax='false'>" . _("Spirit score for") . " " . utf8entities($otherRatedTeamName) . "</a></div>";
 }
 
-$pageHtml .= "<div class='mobile-actions'><a href='" . SpiritkeeperTeamGamesUrl($responsibleTeamId, $season['season_id'], '') . "' data-role='button' data-ajax='false'>" . _("Back") . "</a></div>";
+if (!$saveSuccess) {
+    $pageHtml .= $backAction;
+}
 $pageHtml .= "</section>";
