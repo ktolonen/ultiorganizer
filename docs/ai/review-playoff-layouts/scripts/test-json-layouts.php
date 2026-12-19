@@ -15,6 +15,30 @@ if (!str_starts_with(RenderPlayoffTemplate($base), "<!-- corresponding moves:\n1
     throw new RuntimeException('Movement data did not reach the pool-generation comment contract.');
 }
 
+$legacyFive = json_decode(
+    file_get_contents($root . '/cust/default/layouts/5_teams_2_rounds_top_seed_bye.json'),
+    true,
+    32,
+    JSON_THROW_ON_ERROR,
+);
+if (!str_starts_with(RenderPlayoffTemplate($legacyFive), "<!-- corresponding moves:\n1 5 3 2 4\n1 2 3 4 5\n-->")) {
+    throw new RuntimeException('The first-place-bye layout must route the bye to game 1.');
+}
+
+$archivedTeams = [
+    ['Rank' => '1', 'activerank' => '2'],
+    ['Rank' => '2', 'activerank' => '1'],
+    ['Rank' => '3', 'activerank' => '3'],
+    ['Rank' => '4', 'activerank' => '4'],
+    ['Rank' => '6', 'activerank' => '6'],
+];
+$expectedRanks = [1, 2, 3, 4, 6];
+if (PlayoffSlotsForDisplay($archivedTeams, [], 5) !== $expectedRanks
+    || PlayoffSlotsForDisplay(array_slice($archivedTeams, 0, 3), [['torank' => '6']], 5) !== $expectedRanks
+    || PlayoffPlacementRanksForDisplay($archivedTeams, 5) !== $expectedRanks) {
+    throw new RuntimeException('Archived playoff displays must retain a nonconsecutive fifth slot and rank.');
+}
+
 $mutations = [
     'HTML injection' => static function (&$data): void {
         $data['rows'][0][0]['text'] = '<script>alert(1)</script>';

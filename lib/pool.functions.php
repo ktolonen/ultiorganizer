@@ -1984,6 +1984,7 @@ function PoolAddTeam($poolId, $teamId, $rank, $updaterank = false, $checkrights 
     if ($bypassReadonlyAllowed || hasEditTeamsRight($poolInfo['series'])) {
 
         if ($updaterank) {
+            $placements = PoolSpecialRankings($poolId);
             $query = sprintf(
                 "INSERT IGNORE INTO uo_team_pool
                   (uo_team_pool.team, uo_team_pool.pool, uo_team_pool.rank, uo_team_pool.activerank)
@@ -1991,7 +1992,7 @@ function PoolAddTeam($poolId, $teamId, $rank, $updaterank = false, $checkrights 
                 (int) $teamId,
                 (int) $poolId,
                 (int) $rank,
-                (int) $rank,
+                (int) ($placements[$rank] ?? $rank),
             );
         } else {
             $query = sprintf(
@@ -2016,6 +2017,18 @@ function PoolAddTeam($poolId, $teamId, $rank, $updaterank = false, $checkrights 
     } else {
         die('PAT: Insufficient rights to edit pool teams');
     }
+}
+
+/**
+ * Maps playoff result positions to their final pool placements.
+ */
+function PoolSpecialRankings(int $poolId): array
+{
+    $rules = DBQueryToArray(sprintf(
+        "SELECT fromplacing, torank FROM uo_specialranking WHERE frompool=%d",
+        $poolId,
+    ));
+    return array_column($rules, 'torank', 'fromplacing');
 }
 
 /**
@@ -3284,4 +3297,95 @@ function PlayoffTemplate($teams, $rounds, $id = "")
     }
     $ret2 = "";
     return $ret2;
+}
+
+/**
+ * Returns the rounds to render, recovering an archived broken follower link
+ * when all saved movements lead to one playoff pool in the same division.
+ *
+ * @return non-empty-list<int|string>
+ */
+function PlayoffPoolsForDisplay(int $rootId): array
+{
+    $followers = PoolPlayoffFollowersArray($rootId);
+    if ($followers === []) {
+        return array_merge([$rootId], PoolFollowersArray($rootId));
+    }
+
+    $pools = [$rootId];
+    foreach ($followers as $id) {
+        if (PoolInfo($id)) {
+            $pools[] = $id;
+            continue;
+        }
+
+        $previous = PoolInfo(end($pools));
+        $destinations = array_unique(array_column(PoolMovingsFromPool($previous['pool_id']), 'topool'));
+        if (count($destinations) === 1) {
+            $next = PoolInfo(reset($destinations));
+            if ($next && (int) $next['type'] === 2 && $next['series'] === $previous['series']
+                && !in_array((int) $next['pool_id'], array_map('intval', $pools), true)) {
+                $pools[] = $next['pool_id'];
+            }
+        }
+        break;
+    }
+    return $pools;
+}
+
+/**
+ * Matches bracket positions to saved pool slots, including gaps in older draws.
+ */
+function PlayoffSlotsForDisplay(array $teams, array $moves, int $count): array
+{
+    $slots = array_unique(array_map('intval', array_merge(array_column($teams, 'Rank'), array_column($moves, 'torank'))));
+    $slots = array_filter($slots, static fn(int $rank): bool => $rank > 0);
+    if ($count === 0) {
+        return [];
+    }
+    if (count($slots) < $count) {
+        $missing = array_diff(range(1, $count), $slots);
+        $slots = array_merge($slots, array_slice($missing, 0, $count - count($slots)));
+    }
+    sort($slots);
+    return array_slice($slots, 0, $count);
+}
+
+/**
+ * Returns the saved ranks in display order for a complete placement pool.
+ * Incomplete pools and tied ranks keep the regular numbered cells.
+ */
+function PlayoffPlacementRanksForDisplay(array $teams, int $count): array
+{
+    $ranks = array_unique(array_map('intval', array_column($teams, 'activerank')));
+    if ($count === 0) {
+        return [];
+    }
+    if (count($ranks) !== $count || min($ranks) < 1) {
+        return range(1, $count);
+    }
+    sort($ranks);
+    return $ranks;
+}
+
+/**
+ * Resolve the drawing for a generated playoff without changing its stored moves.
+ */
+function PlayoffTemplateForPool(array $poolInfo, int $teams, array $roundPools): string
+{
+    $template = $poolInfo['playoff_template'];
+    $rounds = count($roundPools);
+    if ($teams === 5 && $rounds === 2 && (empty($template) || $template === '5_teams_2_rounds')) {
+        // Older five-team pools used the bye in the gold game with the same default template ID.
+        $moves = array_filter(
+            PoolMovingsToPool($roundPools[1]),
+            static fn($move) => (int) $move['frompool'] === (int) $poolInfo['pool_id'],
+        );
+        $sourcePlaces = array_map('intval', array_column($moves, 'fromplacing'));
+        if ($sourcePlaces === [1, 5, 3, 2, 4]) {
+            $template = '5_teams_2_rounds_top_seed_bye';
+        }
+    }
+
+    return PlayoffTemplate($teams, $rounds, $template);
 }

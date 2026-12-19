@@ -112,27 +112,16 @@ foreach ($allpools as $pool) {
         }
         echo "</table>\n";
     } elseif ($poolinfo['type'] == 2) {
-        $pools = [];
-        $pools[] = $poolinfo['pool_id'];
+        $pools = PlayoffPoolsForDisplay((int) $poolinfo['pool_id']);
 
-        //find out total rounds played
-        $followers = PoolPlayoffFollowersArray($poolinfo['pool_id']);
-        if (count($followers) == 0) {
-            $followers = PoolFollowersArray($poolinfo['pool_id']);
-        }
-        $pools = array_merge($pools, $followers);
-        $rounds = count($pools);
-
-        //find out total teams in pool
-        $teams = PoolTeams($poolinfo['pool_id']);
-        if (count($teams) == 0) {
-            $teams = PoolSchedulingTeams($poolinfo['pool_id']);
-        }
-        $totalteams = count($teams);
+        $totalteams = max(
+            count(PoolTeams($poolinfo['pool_id'])),
+            count(PoolSchedulingTeams($poolinfo['pool_id'])),
+        );
 
         $html = "<div style='width:95%'>";
 
-        $template = PlayoffTemplate($totalteams, $rounds, $poolinfo['playoff_template']);
+        $template = PlayoffTemplateForPool($poolinfo, $totalteams, $pools);
         if (empty($template)) {
             $template .= "<p>" . _("No playoff tree template found.") . "</p>\n";
         }
@@ -141,12 +130,9 @@ foreach ($allpools as $pool) {
         $round = 0;
         foreach ($pools as $poolId) {
             $pool = PoolInfo($poolId);
-            $pseudoteams = false;
-            $teams = PoolTeams($pool['pool_id'], "seed");
-            if (count($teams) == 0) {
-                $teams = PoolSchedulingTeams($pool['pool_id']);
-                $pseudoteams = true;
-            }
+            $roundTeams = PoolTeams($poolId, "seed");
+            $teams = array_column($roundTeams, null, 'Rank');
+            $moves = array_column(PoolMovingsToPool($poolId), null, 'torank');
 
             switch (count($pools) - $round) {
                 case 1:
@@ -164,62 +150,43 @@ foreach ($allpools as $pool) {
             }
             $html = str_replace("[round " . ($round + 1) . "]", $roundname, $html);
 
-            $winners = 0;
-            $losers = 0;
-            $games = 0;
-            for ($i = 1; $i <= $totalteams; $i++) {
-                $team = $teams[$i - 1] ?? ['name' => '', 'team_id' => -1, 'flagfile' => null];
-                $name = "";
-                if ($isInternational && !empty($team['flagfile'])) {
-                    $name .= "<img height='10' src='../images/flags/tiny/" . $team['flagfile'] . "' alt=''/> ";
-                }
-                $name .= $team['name'];
-                $movefrom = null;
-                if ($round > 0) {
-                    $movefrom = PoolGetMoveFrom($pool['pool_id'], $i);
-                    if (empty($movefrom)) {
-                        continue;
+            foreach (PlayoffSlotsForDisplay($roundTeams, $moves, $totalteams) as $index => $slot) {
+                $i = $index + 1;
+                $team = $teams[$slot] ?? null;
+                $move = $moves[$slot] ?? null;
+                $name = $team['name'] ?? $move['sname'] ?? "";
+                $flag = $team['flagfile'] ?? null;
+                $name = utf8entities($name);
+                if ($team === null && $round > 0 && $move !== null) {
+                    $fromTeam = PoolTeamFromStandings($move['frompool'], $move['fromplacing']);
+                    if (isset($fromTeam['team_id']) && TeamPoolGamesLeft($fromTeam['team_id'], $move['frompool']) === []) {
+                        $name = "<i>" . utf8entities($fromTeam['name']) . "</i>";
+                        $flag = $fromTeam['flagfile'];
                     }
                 }
-                if ($pseudoteams && $round > 0) {
-                    $realteam = PoolTeamFromStandings($movefrom['frompool'], $movefrom['fromplacing']);
-                    if ($realteam['team_id']) {
-                        $gamesleft = TeamPoolGamesLeft($realteam['team_id'], $movefrom['frompool']);
-
-                        if (count($gamesleft) == 0) {
-                            $name = "";
-                            if ($isInternational && !empty($realteam['flagfile'])) {
-                                $name .= "<img height='10' src='../images/flags/tiny/" . $realteam['flagfile'] . "' alt=''/> ";
-                            }
-                            $name .= "<i>" . utf8entities($realteam['name']) . "</i>";
-                        }
-                    }
+                if ($isInternational && !empty($flag)) {
+                    $name = "<img height='10' src='../images/flags/tiny/" . $flag . "' alt=''/> " . $name;
                 }
 
-                //teams
-                if ($round == 0) {
+                if ($round === 0) {
                     $html = str_replace("[team $i]", $name, $html);
-                } else {
-                    if ($movefrom['fromplacing'] % 2 == 1) {
-                        $winners++;
-                        $html = str_replace("[winner $round/$winners]", $name, $html);
-                    } else {
-                        $losers++;
-                        $html = str_replace("[loser $round/$losers]", $name, $html);
-                    }
+                } elseif ($move !== null) {
+                    $fromPlacing = (int) $move['fromplacing'];
+                    $sourceGame = intdiv($fromPlacing + 1, 2);
+                    $outcome = $fromPlacing % 2 === 1 ? 'winner' : 'loser';
+                    $html = str_replace("[$outcome $round/$sourceGame]", $name, $html);
                 }
 
-                //games printed after home team printed
-                if ($i % 2 == 1) {
-                    $games++;
+                if ($i % 2 === 1) {
                     $game = "&nbsp;";
-                    if (!$pseudoteams) {
-                        $results = GameHomeTeamResults($team['team_id'], $pool['pool_id']);
+                    if (isset($team['team_id'])) {
+                        $results = GameHomeTeamResults($team['team_id'], $poolId);
                         foreach ($results as $res) {
                             $game .= $res['homescore'] . "-" . $res['visitorscore'];
                         }
                     }
-                    $html = str_replace("[game " . ($round + 1) . "/$games]", $game, $html);
+                    $gameNumber = intdiv($i + 1, 2);
+                    $html = str_replace("[game " . ($round + 1) . "/$gameNumber]", $game, $html);
                 }
             }
             $round++;
@@ -227,9 +194,10 @@ foreach ($allpools as $pool) {
 
         //placements
         $html = str_replace("[placement]", _("Placement"), $html);
-        for ($i = 1; $i <= $totalteams; $i++) {
+        foreach (PlayoffPlacementRanksForDisplay($roundTeams, $totalteams) as $index => $rank) {
+            $i = $index + 1;
             $placement = PoolPlacementString($pool['pool_id'], $i);
-            $team = PoolTeamFromStandings($pool['pool_id'], $i);
+            $team = PoolTeamFromStandings($pool['pool_id'], $rank);
             $gamesleft = TeamPoolGamesLeft($team['team_id'], $pool['pool_id']);
 
             if (count($gamesleft) == 0) {

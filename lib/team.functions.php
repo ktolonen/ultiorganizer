@@ -549,6 +549,10 @@ function TeamMove($teamId, $frompool, $inplayofftree = false)
         }
     }
 
+    $rank = (int) $move['torank'];
+    $placements = PoolSpecialRankings($move['topool']);
+    $activeRank = (int) ($placements[$rank] ?? $rank);
+
     //evict the previous holder and take the slot as one unit, so a failure
     //cannot leave the pool one team short
     $previousExceptionMode = DBShouldThrowExceptions();
@@ -571,10 +575,10 @@ function TeamMove($teamId, $frompool, $inplayofftree = false)
 				ON DUPLICATE KEY UPDATE rank='%s', activerank='%s'",
             (int) $teamId,
             (int) $move['topool'],
-            (int) $move['torank'],
-            (int) $move['torank'],
-            (int) $move['torank'],
-            (int) $move['torank'],
+            $rank,
+            $activeRank,
+            $rank,
+            $activeRank,
         ));
         DBTransactionCommit();
     } catch (Throwable $e) {
@@ -638,9 +642,6 @@ function TeamMove($teamId, $frompool, $inplayofftree = false)
         DBQuery($query);
         DBQuery($query);
     }
-
-    // check if special ranking rules apply in the destination pool
-    CheckSpecialRanking($move['topool']);
 }
 
 function TeamPoolGamesAgainst($teamId1, $teamId2, $poolId)
