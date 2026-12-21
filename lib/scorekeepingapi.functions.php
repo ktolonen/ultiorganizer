@@ -1278,11 +1278,11 @@ function ScorekeeperUpdateMetadata($gameId, array $meta)
         $offence = $meta['starting_offence'] === null ? null : ($meta['starting_offence'] === 'home' ? 1 : 0);
         ScorekeeperMust(GameSetStartingTeam($gameId, $offence), 'starting offence');
     }
-    $stored = DBQueryToRowUncached(sprintf("SELECT halftime, official FROM uo_game WHERE game_id=%d", (int) $gameId));
+    $stored = DBQueryToRowUncached(sprintf("SELECT halftime, halftime_pending_goal, official FROM uo_game WHERE game_id=%d", (int) $gameId));
     if (array_key_exists('halftime', $meta)) {
         $storedHalftime = (int) ($stored['halftime'] ?? 0) > 0 ? (int) $stored['halftime'] : null;
         $wantedHalftime = $meta['halftime'] !== null && $meta['halftime'] > 0 ? $meta['halftime'] : null;
-        if ($storedHalftime !== $wantedHalftime) {
+        if ($storedHalftime !== $wantedHalftime || $stored['halftime_pending_goal'] !== null) {
             ScorekeeperMust(GameSetHalftime($gameId, $meta['halftime']), 'halftime');
         }
     }

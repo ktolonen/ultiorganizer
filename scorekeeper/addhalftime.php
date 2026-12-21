@@ -18,6 +18,7 @@ $timess = "";
 $lastGoal = $timerState['ongoing'] ? GameLastGoal($gameId) : null;
 $pool = $lastGoal ? PoolInfo($game_result['pool']) : null;
 $duration = (int) ($pool['halftime'] ?? 0) * 60;
+$pendingHalftime = $lastGoal && (int) ($game_result['halftime_pending_goal'] ?? 0) === (int) $lastGoal['num'];
 $canStartHalftime = $lastGoal && $lastGoal['time'] !== null && $duration > 0 && GameHalftimeSeconds($game_result) === null
     && (int) $lastGoal['homescore'] === (int) $game_result['homescore']
     && (int) $lastGoal['visitorscore'] === (int) $game_result['visitorscore'];
@@ -25,7 +26,7 @@ $canStartHalftime = $lastGoal && $lastGoal['time'] !== null && $duration > 0 && 
 if (isset($_POST['starthalftime']) && $canStartHalftime
     && (int) ($_POST['goalnum'] ?? 0) === (int) $lastGoal['num']
     && (int) ($_POST['goaltime'] ?? -1) === (int) $lastGoal['time']) {
-    GameSetHalftime($gameId, (int) $lastGoal['time'] + $duration);
+    GameSetHalftime($gameId, (int) $lastGoal['time'] + $duration, (int) $lastGoal['num']);
     header("location:?view=addscoresheet&game=" . $gameId);
     exit;
 }
@@ -53,7 +54,7 @@ if (isset($_POST['clear'])) {
     exit;
 }
 
-if (!empty($game_result['halftime']) && !isset($_GET['endnow'])) {
+if (!empty($game_result['halftime']) && !isset($_GET['endnow']) && !$pendingHalftime) {
     $time = explode(".", SecToMin($game_result['halftime']));
     $timemm = $time[0];
     $timess = $time[1];

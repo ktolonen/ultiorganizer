@@ -350,7 +350,8 @@ INSERT IGNORE INTO `uo_database` (`version`, `updated`) VALUES
 	(104, '2026-10-17 00:00:00'),
 	(105, '2026-11-01 00:00:00'),
 	(106, '2026-11-15 00:00:00'),
-	(107, '2026-11-29 00:00:00');
+	(107, '2026-11-29 00:00:00'),
+	(108, '2026-12-21 00:00:00');
 
 CREATE TABLE IF NOT EXISTS `uo_defense` (
   `game` int(10) NOT NULL,
@@ -432,6 +433,7 @@ CREATE TABLE IF NOT EXISTS `uo_game` (
   `time` datetime DEFAULT NULL,
   `valid` tinyint(1) NOT NULL,
   `halftime` int(10) DEFAULT NULL,
+  `halftime_pending_goal` smallint(5) DEFAULT NULL,
   `official` varchar(50) DEFAULT NULL,
   `respteam` int(10) DEFAULT NULL,
   `resppers` int(10) DEFAULT NULL,

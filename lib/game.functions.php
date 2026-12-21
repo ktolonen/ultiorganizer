@@ -2096,6 +2096,7 @@ function GameRemoveAllScores($gameId)
         $result = DBQuery($query);
         if ($removed > 0) {
             ScoresheetHistoryRecord($gameId, "goal", "clear", ['removed' => $removed]);
+            GameClearPendingHalftime($gameId);
         }
 
         return $result;
@@ -2161,6 +2162,7 @@ function GameRemoveScore($gameId, $num)
                 'home' => $removedGoal ? (!empty($removedGoal['ishomegoal']) ? 1 : 0) : null,
                 'callahan' => $removedGoal ? (!empty($removedGoal['iscallahan']) ? 1 : 0) : null,
             ]);
+            GameClearPendingHalftime($gameId, $num);
         }
 
         return $result;
@@ -2618,35 +2620,57 @@ function GameSetScoreSheetKeeper($gameId, $name)
 }
 
 
-function GameSetHalftime($gameId, $time)
+/** Clear a planned halftime when its triggering goal is removed. */
+function GameClearPendingHalftime($gameId, $goalNum = null)
+{
+    if (!hasEditGameEventsRight($gameId)) {
+        die('Insufficient rights to edit game');
+    }
+    $condition = $goalNum === null ? 'halftime_pending_goal IS NOT NULL' : sprintf('halftime_pending_goal=%d', (int) $goalNum);
+    $result = DBExecute(sprintf(
+        "UPDATE uo_game SET halftime=NULL, halftime_pending_goal=NULL WHERE game_id=%d AND %s",
+        (int) $gameId,
+        $condition,
+    ));
+    if (DBAffectedRows() > 0) {
+        ScoresheetHistoryRecord($gameId, "halftime", "update", ['time' => null]);
+    }
+    return $result;
+}
+
+function GameSetHalftime($gameId, $time, $pendingGoal = null)
 {
     if (hasEditGameEventsRight($gameId)) {
         // Read before snapshotting, for the reason GameSetScoreSheetKeeper()
         // gives. Compared as an integer, the way the change row records it.
         $stored = DBQueryToRow(sprintf(
-            "SELECT halftime FROM uo_game WHERE game_id=%d",
+            "SELECT halftime, halftime_pending_goal FROM uo_game WHERE game_id=%d",
             (int) $gameId,
         ));
         if (is_array($stored) && array_key_exists('halftime', $stored)) {
             $unchanged = isset($time)
                 ? $stored['halftime'] !== null && (int) $stored['halftime'] === (int) $time
                 : $stored['halftime'] === null;
-            if ($unchanged) {
+            $storedPending = $stored['halftime_pending_goal'] === null ? null : (int) $stored['halftime_pending_goal'];
+            if ($unchanged && $storedPending === $pendingGoal) {
                 return true;
             }
         }
 
         ScoresheetHistorySnapshotIfNeeded($gameId);
-        if (isset($time)) {
-            $query = sprintf("
-			UPDATE uo_game 
-			SET halftime='%s' 
-			WHERE game_id='%s'", DBEscapeString($time), DBEscapeString($gameId));
-        } else {
-            $query = sprintf("
-			UPDATE uo_game 
-			SET halftime=NULL 
-			WHERE game_id='%s'", DBEscapeString($gameId));
+        $query = sprintf(
+            "UPDATE uo_game SET halftime=%s, halftime_pending_goal=%s WHERE game_id=%d",
+            $time === null ? "NULL" : (int) $time,
+            $pendingGoal === null ? "NULL" : (int) $pendingGoal,
+            (int) $gameId,
+        );
+        if ($pendingGoal !== null) {
+            $query .= sprintf(
+                " AND (halftime IS NULL OR halftime=0) AND isongoing=1 AND timer_start IS NOT NULL
+                 AND (SELECT MAX(num) FROM uo_goal WHERE game=%d)=%d",
+                (int) $gameId,
+                (int) $pendingGoal,
+            );
         }
         $result = DBQuery($query);
         if (DBAffectedRows() > 0) {

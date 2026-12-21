@@ -251,7 +251,7 @@ if ($showClock && $timerState['ongoing'] && $lastscore && !ScorekeeperScoresheet
     $duration = (int) ($pool['halftime'] ?? 0) * 60;
     $recordedEnd = GameHalftimeSeconds($game_result);
     if ($recordedEnd !== null) {
-        if ($recordedEnd > $timerState['elapsed'] && (int) $lastscore['time'] < $recordedEnd) {
+        if ((int) ($game_result['halftime_pending_goal'] ?? 0) === (int) $lastscore['num']) {
             $halftimeEnd = $recordedEnd;
         }
     } elseif ($duration > 0) {
