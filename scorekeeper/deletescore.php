@@ -12,21 +12,8 @@ $scores = GameGoals($gameId);
 if (isset($_POST['delete'])) {
     if (count($scores) > 0) {
         $lastscore = $scores[count($scores) - 1];
-        $halftimeEnd = GameHalftimeSeconds($game_result);
-        $plannedHalftime = false;
-        if ($halftimeEnd !== null && !empty($game_result['isongoing'])) {
-            $timerState = GameTimerState($gameId);
-            $pool = PoolInfo($game_result['pool']);
-            $duration = (int) ($pool['halftime'] ?? 0) * 60;
-            $plannedHalftime = $timerState['ongoing'] && $duration > 0
-                && $halftimeEnd > $timerState['elapsed']
-                && $halftimeEnd === (int) $lastscore['time'] + $duration;
-        }
         GameRemoveScore($gameId, $lastscore['num']);
         GameSyncResultFromGoals($gameId, $lastscore['homescore'], $lastscore['visitorscore']);
-        if ($plannedHalftime) {
-            GameSetHalftime($gameId, null);
-        }
         header("location:?view=addscoresheet&game=" . $gameId);
     }
 }
