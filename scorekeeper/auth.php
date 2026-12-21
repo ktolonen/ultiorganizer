@@ -53,13 +53,14 @@ if (!function_exists('ScorekeeperClockScript')) {
      * script/scorekeeper.js. Every scorekeeper page that shows the clock uses
      * this so the drift-free timing rules live in one place.
      */
-    function ScorekeeperClockScript($timerState)
+    function ScorekeeperClockScript($timerState, $halftimeEnd = null)
     {
         $options = [
             "elapsed" => (int) $timerState['elapsed'],
             "ongoing" => (bool) $timerState['ongoing'],
             "paused" => (bool) $timerState['paused'],
             "pausedSuffix" => " (" . _("Paused") . ")",
+            "halftimeEnd" => $halftimeEnd,
         ];
 
         return "<script type='text/javascript'>\n"

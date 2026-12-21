@@ -18,6 +18,7 @@
   var paused = false;
   var ongoing = false;
   var pausedSuffix = "";
+  var halftimeEnd = null;
   var initialised = false;
   var tickInterval = null;
   var wakeLock = null;
@@ -74,6 +75,14 @@
       text += pausedSuffix;
     }
     clock.textContent = text;
+
+    if (halftimeEnd !== null) {
+      var halftime = document.getElementById("halftime-countdown");
+      if (halftime) {
+        var remaining = Math.max(0, halftimeEnd - elapsedSeconds());
+        halftime.textContent = pad(Math.floor(remaining / 60)) + ":" + pad(remaining % 60);
+      }
+    }
   }
 
   /*
@@ -128,6 +137,7 @@
     paused = !!settings.paused;
     ongoing = !!settings.ongoing;
     pausedSuffix = settings.pausedSuffix || "";
+    halftimeEnd = typeof settings.halftimeEnd === "number" ? settings.halftimeEnd : null;
     initialised = true;
 
     render();

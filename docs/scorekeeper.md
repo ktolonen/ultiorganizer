@@ -47,6 +47,8 @@ In `addscoresheet.php` the scorekeeper can start, pause and resume the clock, or
 
 Starting the clock, `GameSetResult()` and `GameClearResult()` reset the timer state.
 
+On the live **Scoresheet**, the first goal reaching the pool's halftime point target (or a lower recorded halftime cap) starts a countdown from the recorded goal time using the pool's halftime duration. Saving the goal late does not extend the break. The countdown is derived from the goals and game clock on each page load, so deleting the automatically detected goal removes it. The game clock continues running through halftime. At zero, open **Halftime ends** to record the second-half start time. If the pool's point target does not identify the correct goal, the **Halftime** form can start the break from the last recorded goal by saving its scheduled end time. Deleting that goal in Scorekeeper during the break clears the scheduled end time. The same halftime form allows correction or clearing of the stored end time.
+
 ### Shared clock module
 
 `addscoresheet.php`, `addresult.php`, `addtimeouts.php`, `addspirittimeouts.php`, `addhalftime.php` and `endgame.php` render the clock through helpers in `scorekeeper/auth.php`:
