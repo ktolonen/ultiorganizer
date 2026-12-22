@@ -47,7 +47,13 @@ In `addscoresheet.php` the scorekeeper can start, pause and resume the clock, or
 
 Starting the clock, `GameSetResult()` and `GameClearResult()` reset the timer state.
 
-On the live **Scoresheet**, the first goal reaching the pool's halftime point target (or a lower recorded halftime cap) starts a countdown from the recorded goal time using the pool's halftime duration. Saving the goal late does not extend the break. The countdown is derived from the goals and game clock on each page load, so deleting the automatically detected goal removes it. The game clock continues running through halftime. At zero, open **Halftime ends** to record the second-half start time. If the pool's point target does not identify the correct goal, the **Halftime** form can start the break from the last recorded goal by saving its scheduled end time and marking the goal with `uo_game.halftime_pending_goal`. The countdown and restart action remain available at zero until the end time is confirmed or another goal is recorded. Deleting the marked goal clears the scheduled end time. Confirming or clearing the stored end time also clears the pending marker.
+### Halftime
+
+On the live **Scoresheet**, the goal that first reaches the pool's halftime target or a lower recorded halftime cap starts the countdown. `GameHalftimeState()` adds the pool's halftime duration to the recorded goal time. The game clock keeps running, so saving the goal late or reloading the page preserves the remaining time.
+
+If the target is missing or incorrect, open **Halftime** and select **Start halftime from the last goal**. This choice lasts for the current Scorekeeper session and applies only to that goal. Another device can select the same goal independently. Deleting the goal or scoring the next point ends the countdown.
+
+At zero, **Halftime ends** stays available. Open it at the restart to prefill the current game time, adjust it if needed and save. Only the confirmed restart is stored in `uo_game.halftime` and shared through the scoresheet, history and API.
 
 ### Shared clock module
 

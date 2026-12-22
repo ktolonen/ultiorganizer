@@ -16,17 +16,15 @@ $timemm = "";
 $timess = "";
 
 $lastGoal = $timerState['ongoing'] ? GameLastGoal($gameId) : null;
-$pool = $lastGoal ? PoolInfo($game_result['pool']) : null;
-$duration = (int) ($pool['halftime'] ?? 0) * 60;
-$pendingHalftime = $lastGoal && (int) ($game_result['halftime_pending_goal'] ?? 0) === (int) $lastGoal['num'];
-$canStartHalftime = $lastGoal && $lastGoal['time'] !== null && $duration > 0 && GameHalftimeSeconds($game_result) === null
-    && (int) $lastGoal['homescore'] === (int) $game_result['homescore']
-    && (int) $lastGoal['visitorscore'] === (int) $game_result['visitorscore'];
+$halftime = $lastGoal
+    ? ScorekeeperHalftimeState($game_result, $lastGoal, GameCapEvent($gameId, 'half_cap'))
+    : null;
+$canStartHalftime = $halftime !== null && $halftime['end'] === null;
 
 if (isset($_POST['starthalftime']) && $canStartHalftime
     && (int) ($_POST['goalnum'] ?? 0) === (int) $lastGoal['num']
     && (int) ($_POST['goaltime'] ?? -1) === (int) $lastGoal['time']) {
-    GameSetHalftime($gameId, (int) $lastGoal['time'] + $duration, (int) $lastGoal['num']);
+    $_SESSION['scorekeeper_halftime_goal'][$gameId] = $halftime['goal'];
     header("location:?view=addscoresheet&game=" . $gameId);
     exit;
 }
@@ -43,18 +41,22 @@ if (isset($_POST['save'])) {
     }
     $htime = TimeToSec($timemm . "." . $timess);
     GameSetHalftime($gameId, $htime);
+    unset($_SESSION['scorekeeper_halftime_goal'][$gameId]);
 
     header("location:?view=addscoresheet&game=" . $gameId);
     exit;
 }
 
-if (isset($_POST['clear'])) {
-    GameSetHalftime($gameId, null);
+if (isset($_POST['clear']) || isset($_POST['cancelhalftime'])) {
+    if (isset($_POST['clear']) && GameHalftimeSeconds($game_result) !== null) {
+        GameSetHalftime($gameId, null);
+    }
+    unset($_SESSION['scorekeeper_halftime_goal'][$gameId]);
     header("location:?view=addscoresheet&game=" . $gameId);
     exit;
 }
 
-if (!empty($game_result['halftime']) && !isset($_GET['endnow']) && !$pendingHalftime) {
+if (!empty($game_result['halftime'])) {
     $time = explode(".", SecToMin($game_result['halftime']));
     $timemm = $time[0];
     $timess = $time[1];
@@ -67,12 +69,12 @@ $html .= "<div data-role='header'>\n";
 if ($showClock) {
     $html .= ScorekeeperClockHeader($timerState);
 }
-$heading = $canStartHalftime && !isset($_GET['endnow']) ? _("Halftime") : _("Halftime ends");
+$heading = $canStartHalftime ? _("Halftime") : _("Halftime ends");
 $html .= "<h1>" . $heading . ": " . utf8entities($game_result['hometeamname']) . " - " . utf8entities($game_result['visitorteamname']) . "</h1>\n";
 $html .= "</div><!-- /header -->\n\n";
 
 $html .= "<div data-role='content'>\n";
-if ($canStartHalftime && !isset($_GET['endnow'])) {
+if ($canStartHalftime) {
     $html .= "<form action='?view=addhalftime&amp;game=" . $gameId . "' method='post' data-ajax='false'>\n";
     $html .= "<p>" . _("Goal time") . " " . str_replace(".", ":", SecToMin($lastGoal['time'])) . " ("
         . (int) $lastGoal['homescore'] . " - " . (int) $lastGoal['visitorscore'] . ")</p>";
@@ -109,8 +111,9 @@ $html .= "</div>";
 $html .= "</div>";
 
 $html .= "<input type='submit' name='save' data-ajax='false' value='" . _("Save") . "'/>";
-if (GameHalftimeSeconds($game_result) !== null) {
-    $html .= "<input type='submit' name='clear' value='" . _("Clear") . "'/>";
+if (GameHalftimeSeconds($game_result) !== null || !empty($halftime['manual'])) {
+    $action = !empty($halftime['manual']) ? 'cancelhalftime' : 'clear';
+    $html .= "<input type='submit' name='$action' value='" . _("Clear") . "'/>";
 }
 $html .= "<a class='back-score-button' href='?view=addscoresheet&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("Back to scoresheet") . "</a>";
 $html .= "</form>";
