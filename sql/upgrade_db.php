@@ -1701,13 +1701,6 @@ function upgrade107()
     }
 }
 
-function upgrade108()
-{
-    if (!hasColumn('uo_game', 'halftime_pending_goal')) {
-        addColumn('uo_game', 'halftime_pending_goal', 'smallint(5) DEFAULT NULL AFTER `halftime`');
-    }
-}
-
 function upgradeGamePoolSeasonJoinSql($gameAlias, $poolAlias)
 {
     if (hasColumn('uo_game', 'pool')) {

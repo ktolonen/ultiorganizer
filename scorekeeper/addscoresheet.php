@@ -245,31 +245,8 @@ if (!$hideTimeOnScoresheet) {
 $showGoalForm = !$useGameClock || $timerState['ongoing'];
 $canShowTimedActions = !$hideTimeOnScoresheet && (!$useGameClock || $timerState['started']);
 
-$halftimeEnd = null;
-if ($showClock && $timerState['ongoing'] && $lastscore && !ScorekeeperScoresheetBehindResult($scores, $game_result)) {
-    $pool = PoolInfo($game_result['pool']);
-    $duration = (int) ($pool['halftime'] ?? 0) * 60;
-    $recordedEnd = GameHalftimeSeconds($game_result);
-    if ($recordedEnd !== null) {
-        if ((int) ($game_result['halftime_pending_goal'] ?? 0) === (int) $lastscore['num']) {
-            $halftimeEnd = $recordedEnd;
-        }
-    } elseif ($duration > 0) {
-        $target = (int) ($pool['halftimescore'] ?? 0);
-        foreach ($scores as $score) {
-            if ($halfCapEvent && (int) $score['time'] >= (int) $halfCapEvent['time']) {
-                $capTarget = (int) $halfCapEvent['info'];
-                $target = $target > 0 ? min($target, $capTarget) : $capTarget;
-            }
-            if ($target > 0 && max((int) $score['homescore'], (int) $score['visitorscore']) >= $target) {
-                if ($score['num'] === $lastscore['num'] && $score['time'] !== null) {
-                    $halftimeEnd = (int) $score['time'] + $duration;
-                }
-                break;
-            }
-        }
-    }
-}
+$halftime = $timerState['ongoing'] ? ScorekeeperHalftimeState($game_result, $lastscore, $halfCapEvent) : null;
+$halftimeEnd = $halftime['end'] ?? null;
 
 $html .= "<div data-role='header'>\n";
 if ($showClock) {
@@ -284,7 +261,7 @@ if ($halftimeEnd !== null) {
     $remaining = max(0, $halftimeEnd - $timerState['elapsed']);
     $html .= "<h2>" . _("Halftime") . " <span id='halftime-countdown'>"
         . sprintf("%02d:%02d", intdiv($remaining, 60), $remaining % 60) . "</span></h2>";
-    $html .= "<a href='?view=addhalftime&amp;game=" . $gameId . "&amp;endnow=1' data-role='button' data-ajax='false'>" . _("Halftime ends") . "</a>";
+    $html .= "<a href='?view=addhalftime&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("Halftime ends") . "</a>";
 }
 
 // The stored result can differ from the goals below: the Result page keeps

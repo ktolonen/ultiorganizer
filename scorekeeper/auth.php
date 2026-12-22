@@ -15,6 +15,25 @@ if (!function_exists('scorekeeperHasManualNoGameClock')) {
     }
 }
 
+if (!function_exists('ScorekeeperHalftimeState')) {
+    /** Keep a manual choice only while its goal is still the latest one. */
+    function ScorekeeperHalftimeState($game, $lastGoal, $halfCap)
+    {
+        $gameId = $game['game_id'];
+        $state = GameHalftimeState(
+            $game,
+            $lastGoal,
+            $lastGoal ? PoolInfo($game['pool']) : null,
+            $halfCap,
+            $_SESSION['scorekeeper_halftime_goal'][$gameId] ?? null,
+        );
+        if (empty($state['manual'])) {
+            unset($_SESSION['scorekeeper_halftime_goal'][$gameId]);
+        }
+        return $state;
+    }
+}
+
 if (!function_exists('ScorekeeperTimerStateDefaults')) {
     /**
      * Timer state shape used when the game clock is not in play, matching the
@@ -88,7 +107,7 @@ if (!function_exists('ScorekeeperHandleClockPost')) {
             exit;
         }
         if (isset($_POST['startgame'])) {
-            unset($_SESSION['scorekeeper_no_game_clock'][$gameId]);
+            unset($_SESSION['scorekeeper_no_game_clock'][$gameId], $_SESSION['scorekeeper_halftime_goal'][$gameId]);
             GameTimeStart($gameId);
         } elseif (isset($_POST['pausegame'])) {
             GameTimePause($gameId);
