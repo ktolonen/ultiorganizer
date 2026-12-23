@@ -27,6 +27,20 @@ if ($placements[9] !== 8 || $initial !== [7, 9] || $upset !== [9, 7]
     throw new RuntimeException('Recalculation, a tie or a correction displaced the final-round bye.');
 }
 
+$archivedTeams = [
+    ['Rank' => '1', 'activerank' => '2'],
+    ['Rank' => '2', 'activerank' => '1'],
+    ['Rank' => '3', 'activerank' => '3'],
+    ['Rank' => '4', 'activerank' => '4'],
+    ['Rank' => '6', 'activerank' => '6'],
+];
+$expectedRanks = [1, 2, 3, 4, 6];
+if (PlayoffSlotsForDisplay($archivedTeams, [], 5) !== $expectedRanks
+    || PlayoffSlotsForDisplay(array_slice($archivedTeams, 0, 3), [['torank' => '6']], 5) !== $expectedRanks
+    || PlayoffPlacementRanksForDisplay($archivedTeams, 5) !== $expectedRanks) {
+    throw new RuntimeException('Archived playoff displays must retain a nonconsecutive fifth slot and rank.');
+}
+
 $mutations = [
     'HTML injection' => static function (&$data): void {
         $data['rows'][0][0]['text'] = '<script>alert(1)</script>';

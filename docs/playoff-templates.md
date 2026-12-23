@@ -68,6 +68,11 @@ Templates live under `cust/<id>/layouts/` and are loaded through `PlayoffTemplat
 
 A pool's `uo_pool.playoff_template` overrides the derived `$id`, pointing one bracket at a tournament-specific layout.
 
+If an archived follower link points to a missing pool, the views can use the
+saved movements to recover a single next playoff pool in the same division.
+Older slot sequences with gaps are rendered in slot order while keeping their
+stored slot numbers and standings.
+
 ## File naming
 
 `N` is the number of teams in the master pool and `R` the number of rounds. `R` must match `GeneratePlayoffPools()`: start with `roundsToWin = (N + 1) / 2` and halve until below one, counting iterations (`N = 6` is hard-coded to `roundsToWin = 4`). The validator warns on a mismatch.
@@ -120,15 +125,16 @@ A valid block drives the `PoolAddMove(...)` calls and, from its last line, `AddS
 
 ## Rendering pipeline
 
-The flow for `?view=poolstatus` is:
+The pool page and all three embedded views call `PlayoffBracket()` to
+resolve the rounds, drawing, entrants, moves and final placement ranks.
+The display position determines the game cell. If the first team in a
+pair played as the visitor, both views reverse the score to match the
+drawing. `PlayoffEntrantToken()`
+uses the source placing to find the winner or loser cell even when the
+destination order changes. An odd last source is the bye.
 
-1. The page resolves the pool's followers (`PoolPlayoffFollowersArray($poolId)`) to determine how many rounds will be rendered.
-2. It calls `PlayoffTemplate($totalteams, $rounds, $poolinfo['playoff_template'])` to load the HTML.
-3. For each round, it walks the pool's teams in slot order. For each team it determines the team name, gathers the `[game R/G]` substitution from the team's actual game results in this pool, and runs `str_replace` on the template for `[round R]`, `[team N]`, `[game R/G]`, `[winner R/G]`, and `[loser R/G]` as appropriate.
-4. After the per-round loop it walks placement positions 1..N, calls `PoolTeamFromStandings(...)`, and substitutes `[placement P]`.
-5. Finally `[placement]` (the header) is replaced with the localised "Placement" string.
-
-The external entry points follow the same shape with minor differences such as no fallback "Game N" label in `ext/*`, and country-aware flag rendering in `ext/countrystatus.php`.
+The pool page adds links, game labels and a schedule. The external pages
+use `EmbeddedPlayoffTree()` for compact scores, flags and placements.
 
 ## Pool generation
 
@@ -136,14 +142,14 @@ The external entry points follow the same shape with minor differences such as n
 
 ## BYE handling
 
-With an odd team count, the last slot has no opponent. The renderer treats a team with no games in the pool (`TeamPoolGamesArray()`) as the bye team and carries it into the next round's winner token, such as `[winner 1/3]` in a 5-team bracket.
+With an odd team count, the last slot has no opponent. The saved move from the last result position identifies the bye in the next round, such as `[winner 1/3]` in a five-team bracket.
 
 Templates handle byes in two ways:
 
 - **Carry-over only.** Templates for 3, 5, and 7 teams place the bye team's `[team N]` token directly into a column or rely on `[winner 1/⌈N/2⌉]` substitution to label the round-2 slot. They contain no `BYE` literal and no `[game R/G]` for the bye pair.
 - **Visible BYE marker.** The 9-team template uses an explicit `BYE` literal in cells where the bye team's "opponent" would sit, and reserves slots in pool 2 and pool 3 for the bye carry-over. Cells that pair an actual team with `BYE` must not contain a `[game R/G]` token, because no game is generated for the pair and `str_replace` cannot fill the cell with a real score.
 
-The validator allows `[winner R/⌈N/2⌉]` to exist without a matching `[game R/⌈N/2⌉]` in odd-team templates: the renderer fills these via the bye-pseudo-winner branch rather than from a stored game.
+The validator allows `[winner R/⌈N/2⌉]` to exist without a matching `[game R/⌈N/2⌉]` in odd-team templates: the renderer uses the same source position rule as for game winners.
 
 ## Validator
 

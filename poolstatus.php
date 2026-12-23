@@ -506,56 +506,19 @@ function printPlayoffTree($seasoninfo, $poolinfo)
 {
 
     $ret = "";
-    $pools = [];
-    $pools[] = $poolinfo['pool_id'];
-
-    //find out total rounds played
-    $followers = PoolPlayoffFollowersArray($poolinfo['pool_id']);
-
-    if (count($followers) == 0) {
-        $followers = PoolFollowersArray($poolinfo['pool_id']);
-    }
-    $pools = array_merge($pools, $followers);
-    $rounds = count($pools);
-
-    //find out total teams in pool
-    $teams = PoolTeams($poolinfo['pool_id']);
-    $steams = PoolSchedulingTeams($poolinfo['pool_id']);
-    if (count($teams) < count($steams)) {
-        $teams = $steams;
-        $totalteams = count($steams);
-    } else {
-        $totalteams = count($teams);
-    }
-
-    global $include_prefix;
-
-    $template = PlayoffTemplate($totalteams, $rounds, $poolinfo['playoff_template']);
+    $bracket = PlayoffBracket($poolinfo);
+    $pools = array_column($bracket['rounds'], 'pool');
+    $template = $bracket['template'];
     if (empty($template)) {
         $ret .= "<p>" . _("No playoff tree template found.") . "</p>\n";
     }
     $notemplate = "";
 
-    $round = 0;
-    $previousRoundByeName = "";
-    foreach ($pools as $poolId) {
+    foreach ($bracket['rounds'] as $round => $data) {
+        $poolId = $data['pool'];
         $pool = PoolInfo($poolId);
-
-        //find out round name
-        switch (count($pools) - $round) {
-            case 1:
-                $roundname = U_("Finals");
-                break;
-            case 2:
-                $roundname = U_("Semifinals");
-                break;
-            case 3:
-                $roundname = U_("Quarterfinals");
-                break;
-            default:
-                $roundname = U_("Round") . " " . ($round + 1);
-                break;
-        }
+        $totalteams = count($data['slots']);
+        $roundname = $data['name'];
 
         if (empty($template)) {
             $notemplate .= "<h4>" . _("Round") . " " . ($round + 1) . "</h4>\n";
@@ -575,20 +538,13 @@ function printPlayoffTree($seasoninfo, $poolinfo)
             $template = str_replace("[round " . ($round + 1) . "]", $roundname, $template);
         }
 
-        $winners = 0;
-        $losers = 0;
-        $games = 0;
-        $byeName = "";
-        for ($i = 1; $i <= $totalteams; $i++) {
-
-            if (!isset($pool['pool_id'])) {
-                continue;
-            }
-            $team = PoolTeamFromInitialRank($pool['pool_id'], $i);
-            $movefrom = PoolGetMoveFrom($pool['pool_id'], $i);
+        foreach ($data['slots'] as $index => $slot) {
+            $i = $index + 1;
+            $team = $data['teams'][$slot] ?? null;
+            $movefrom = $data['moves'][$slot] ?? null;
             $frompool = $movefrom['frompool'] ?? null;
             $fromplacing = $movefrom['fromplacing'] ?? null;
-            $sname = [];
+            $schedulingId = null;
 
             $name = "";
             //find out team name
@@ -615,77 +571,37 @@ function printPlayoffTree($seasoninfo, $poolinfo)
                     }
                     $name .= "<i>" . utf8entities($realteam['name']) . "</i>";
                 } else {
-                    $sname = SchedulingNameByMoveTo($pool['pool_id'], $i);
-                    if (!empty($sname['name'])) {
-                        $name .= utf8entities(U_($sname['name']));
+                    $schedulingId = $movefrom['scheduling_id'] ?? null;
+                    if (!empty($movefrom['sname'])) {
+                        $name .= utf8entities(U_($movefrom['sname']));
                     } else {
                         $name .= "<i>" . _("???") . "</i>";
                     }
                 }
             }
 
-
-            if (isset($team['team_id'])) {
-                $gamesinpool = TeamPoolGamesArray($team['team_id'], $pool['pool_id']);
-                if (count($gamesinpool) == 0) { // that's the BYE team
-                    $byeName = $name; // save its name
-                    //$ret .= $round." ".$name." ".$pool['pool_id']." ".$team['team_id']."<br>";
-                }
-            }
-            //update team name to template
-            $theName = $name;
-            if ($round == 0) {
-                $template = str_replace("[team $i]", $name, $template);
-            } else {
-                if ($fromplacing === null) {
-                    $winners++;
-                    $template = str_replace("[winner $round/$winners]", $name, $template);
-                } elseif ($fromplacing == $totalteams && $totalteams % 2 == 1) { // Assuming the BYE team is always last in a pool
-                    $winners = ceil($fromplacing / 2);
-
-                    $template = str_replace("[winner $round/$winners]", $previousRoundByeName, $template);
-                    $theName = $previousRoundByeName;
-                } elseif ($fromplacing % 2 == 1) {
-                    $winners = ceil($fromplacing / 2);
-                    $template = str_replace("[winner $round/$winners]", $name, $template);
-                } else {
-                    $losers = ceil($fromplacing / 2);
-                    $template = str_replace("[loser $round/$losers]", $name, $template);
-                }
-            }
+            $token = PlayoffEntrantToken($round, $i, $fromplacing);
+            $template = str_replace($token, $name, $template);
             //update game results
             if ($i % 2 == 1) {
-                $games++;
+                $gameNumber = intdiv($i + 1, 2);
                 $game = "";
-                if (isset($team['team_id'])) {
-                    $results = GameHomeTeamResults($team['team_id'], $pool['pool_id']);
-                    $reverse = false;
-                    if (!$results) {
-                        $results = GameVisitorTeamResults($team['team_id'], $pool['pool_id']);
-                        $reverse = true;
-                    }
-                    foreach ($results as $res) {
-                        $resIsOngoing = !empty($res['isongoing']);
-                        if ($reverse) {
-                            $dummy = $res['homescore'];
-                            $res['homescore'] = $res['visitorscore'];
-                            $res['visitorscore'] = $dummy;
-                        }
-                        if ($res['scoresheet'] && !$resIsOngoing) {
-                            $game .= "<a href='?view=gameplay&amp;game=" . $res['game_id'] . "'>";
-                            $game .= $res['homescore'] . "-" . $res['visitorscore'] . "</a>"
-                              . (!empty($res['forfeit']) ? " <span class='forfeit-mark'>(" . _("forfeit") . ")</span>" : "")
-                              . " ";
-                        } elseif (GameHasStarted($res) > 0 && !$resIsOngoing) {
-                            $game .= $res['homescore'] . "-" . $res['visitorscore']
-                              . (!empty($res['forfeit']) ? " <span class='forfeit-mark'>(" . _("forfeit") . ")</span>" : "");
-                        } elseif (!empty($res['gamename'])) {
-                            $game .= "<span class='lowlight'>" . utf8entities(U_($res['gamename'])) . "</span>";
-                        }
+                foreach ($data['games'][$gameNumber] ?? [] as $res) {
+                    $resIsOngoing = !empty($res['isongoing']);
+                    if ($res['scoresheet'] && !$resIsOngoing) {
+                        $game .= "<a href='?view=gameplay&amp;game=" . $res['game_id'] . "'>";
+                        $game .= $res['homescore'] . "-" . $res['visitorscore'] . "</a>"
+                          . (!empty($res['forfeit']) ? " <span class='forfeit-mark'>(" . _("forfeit") . ")</span>" : "")
+                          . " ";
+                    } elseif (GameHasStarted($res) > 0 && !$resIsOngoing) {
+                        $game .= $res['homescore'] . "-" . $res['visitorscore']
+                          . (!empty($res['forfeit']) ? " <span class='forfeit-mark'>(" . _("forfeit") . ")</span>" : "");
+                    } elseif (!empty($res['gamename'])) {
+                        $game .= "<span class='lowlight'>" . utf8entities(U_($res['gamename'])) . "</span>";
                     }
                 }
-                if (empty($game) && isset($sname['scheduling_id'])) {
-                    $results = GameHomePseudoTeamResults($sname['scheduling_id'], $pool['pool_id']);
+                if (empty($game) && $schedulingId !== null) {
+                    $results = GameHomePseudoTeamResults($schedulingId, $pool['pool_id']);
                     foreach ($results as $res) {
                         if (!empty($res['gamename'])) {
                             $game .= "<span class='lowlight'>" . utf8entities(U_($res['gamename'])) . "</span>";
@@ -695,15 +611,11 @@ function printPlayoffTree($seasoninfo, $poolinfo)
 
                 if (empty($game)) {
                     //$game = "&nbsp;";
-                    $game .= "<span class='lowlight'>" . _("Game") . " " . $games . "</span>";
+                    $game .= "<span class='lowlight'>" . _("Game") . " " . $gameNumber . "</span>";
                 }
-                $template = str_replace("[game " . ($round + 1) . "/$games]", $game, $template);
+                $template = str_replace("[game " . ($round + 1) . "/$gameNumber]", $game, $template);
             }
         }
-        if ($totalteams % 2 == 1) {
-            $previousRoundByeName = $byeName; // save previous pool Bye name
-        }
-        $round++;
     }
 
     //placements
@@ -711,15 +623,13 @@ function printPlayoffTree($seasoninfo, $poolinfo)
     $notemplate .= "<table width='100%'>\n";
 
     $template = str_replace("[placement]", _("Placement"), $template);
-    $placementPoolId = $pool['pool_id'] ?? null;
-    $movedPlacings = $placementPoolId === null ? [] : PoolMovedPlacings($placementPoolId);
-    for ($i = 1; $i <= $totalteams; $i++) {
+    $placementPoolId = $bracket['placementPool'];
+    $movedPlacings = PoolMovedPlacings($placementPoolId);
+    foreach ($bracket['placements'] as $index => $rank) {
+        $i = $index + 1;
         $placementname = "";
-        if ($placementPoolId === null) {
-            continue;
-        }
         $gamesleft = -1;
-        $team = PoolTeamFromStandings($placementPoolId, $i);
+        $team = PoolTeamFromStandings($placementPoolId, $rank);
         $hasPlacedTeam = isset($team['team_id']);
         if ($hasPlacedTeam) {
             $gamesleft = count(TeamPoolGamesLeft($team['team_id'], $placementPoolId));
@@ -727,7 +637,7 @@ function printPlayoffTree($seasoninfo, $poolinfo)
         $teampart = "";
         $unknown = "";
 
-        if (!isset($movedPlacings[$i])) {
+        if (!isset($movedPlacings[$rank])) {
             $placement = PoolPlacementString($placementPoolId, $i);
             $placementname = "<b>" . U_($placement) . "</b> ";
             if ($gamesleft == 0 && $hasPlacedTeam) {
@@ -739,7 +649,7 @@ function printPlayoffTree($seasoninfo, $poolinfo)
                 $unknown = "<i>" . _("???") . "</i>";
             }
         } else {
-            $movetopool = PoolGetMoveToPool($placementPoolId, $i);
+            $movetopool = PoolGetMoveToPool($placementPoolId, $rank);
             $placementname .= "<a href='?view=poolstatus&amp;pool=" . $movetopool['topool'] . "'>&raquo; " . utf8entities(U_($movetopool['name'])) . "</a>&nbsp; ";
 
             if ($gamesleft == 0 && $hasPlacedTeam) {
