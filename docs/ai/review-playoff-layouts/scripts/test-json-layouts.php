@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once dirname(__DIR__, 4) . '/lib/pool.functions.php';
+require_once dirname(__DIR__, 4) . '/lib/standings.functions.php';
 
 $root = dirname(__DIR__, 4);
 $base = json_decode(file_get_contents($root . '/cust/default/layouts/4_teams_2_rounds.json'), true);
@@ -13,6 +13,18 @@ if (substr_count($html, '[placement 1]') !== 1 || !str_contains($html, '[game 2/
 $base['moves'] = [[1, 3, 2, 4], [1, 2, 3, 4]];
 if (!str_starts_with(RenderPlayoffTemplate($base), "<!-- corresponding moves:\n1 3 2 4\n1 2 3 4\n-->")) {
     throw new RuntimeException('Movement data did not reach the pool-generation comment contract.');
+}
+
+$nine = json_decode(file_get_contents($root . '/cust/default/layouts/9_teams_3_rounds.json'), true);
+$placements = array_flip(array_combine(range(1, 9), $nine['moves'][2]));
+$initial = PlayoffPairRanks(7, $placements, 0, 0, [7, 8]);
+$upset = PlayoffPairRanks(7, $placements, 0, 1, $initial);
+if ($placements[9] !== 8 || $initial !== [7, 9] || $upset !== [9, 7]
+    || PlayoffPairRanks(7, $placements, 0, 1, $upset) !== $upset
+    || PlayoffPairRanks(7, $placements, 1, 1, $upset) !== $upset
+    || PlayoffPairRanks(7, $placements, 1, 0, $upset) !== $initial
+    || PlayoffPairRanks(7, [], 0, 0, [8, 7]) !== [8, 7]) {
+    throw new RuntimeException('Recalculation, a tie or a correction displaced the final-round bye.');
 }
 
 $mutations = [

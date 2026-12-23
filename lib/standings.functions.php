@@ -35,13 +35,24 @@ function ResolvePoolStandings($poolId)
     }
 }
 
+/** Map a result once, preserving an established order when the pair is tied. */
+function PlayoffPairRanks(int $first, array $placements, int $wins1, int $wins2, array $current): array
+{
+    $winner = (int) ($placements[$first] ?? $first);
+    $loser = (int) ($placements[$first + 1] ?? $first + 1);
+    if ($wins1 === $wins2 && (!$placements || $current === [$loser, $winner])) {
+        return $current;
+    }
+    return $wins1 >= $wins2 ? [$winner, $loser] : [$loser, $winner];
+}
+
 function ResolvePlayoffPoolStandings($poolId)
 {
 
     //query pool teams
     $query = sprintf(
         "
-		SELECT j.team_id, js.rank
+		SELECT j.team_id, js.rank, js.activerank
 		FROM uo_team AS j INNER JOIN uo_team_pool AS js ON (j.team_id = js.team)
 		WHERE js.pool=%d
 		ORDER BY js.rank ASC",
@@ -69,6 +80,8 @@ function ResolvePlayoffPoolStandings($poolId)
     $slots = array_unique($slots);
     sort($slots);
 
+    $placements = PoolSpecialRankings($poolId);
+    $currentRanks = array_column($teams, 'activerank', 'team_id');
     for ($i = 0; $i + 1 < count($slots); $i = $i + 2) {
         //loop team in pairs, but also be aware if there is odd number of teams
         if (!isset($byRank[$slots[$i]]) || !isset($byRank[$slots[$i + 1]])) {
@@ -97,14 +110,19 @@ function ResolvePlayoffPoolStandings($poolId)
         );
         $games = DBQueryToRow($query);
 
-        if ($games['team1wins'] > $games['team2wins']) {
-            DBQuery("UPDATE uo_team_pool SET activerank=" . ($i + 1) . " WHERE pool=" . intval($poolId) . " AND team=$teamId1");
-            DBQuery("UPDATE uo_team_pool SET activerank=" . ($i + 2) . " WHERE pool=" . intval($poolId) . " AND team=$teamId2");
-        } elseif ($games['team1wins'] < $games['team2wins']) {
-            DBQuery("UPDATE uo_team_pool SET activerank=" . ($i + 1) . " WHERE pool=" . intval($poolId) . " AND team=$teamId2");
-            DBQuery("UPDATE uo_team_pool SET activerank=" . ($i + 2) . " WHERE pool=" . intval($poolId) . " AND team=$teamId1");
-        } else {
-            //keep current positions
+        $current = [(int) $currentRanks[$teamId1], (int) $currentRanks[$teamId2]];
+        $ranks = PlayoffPairRanks($i + 1, $placements, (int) $games['team1wins'], (int) $games['team2wins'], $current);
+        if ($ranks !== $current) {
+            DBQuery(sprintf(
+                "UPDATE uo_team_pool SET activerank=CASE team WHEN %d THEN %d ELSE %d END
+                WHERE pool=%d AND team IN (%d, %d)",
+                $teamId1,
+                $ranks[0],
+                $ranks[1],
+                (int) $poolId,
+                $teamId1,
+                $teamId2,
+            ));
         }
         //check if teams can be moved to next round
         $gamesleft1 = TeamPoolGamesLeft($teamId1, $poolId);
@@ -117,35 +135,17 @@ function ResolvePlayoffPoolStandings($poolId)
     // if odd number of teams
     if (count($slots) % 2 == 1 && isset($byRank[$slots[count($slots) - 1]])) {
         $byeTeamId = $byRank[$slots[count($slots) - 1]];
-        // set activerank to the last position in pool
-        DBQuery("UPDATE uo_team_pool SET activerank=" . count($slots) . " WHERE pool=" . intval($poolId) . " AND team=$byeTeamId");
+        $byeRank = (int) ($placements[count($slots)] ?? count($slots));
+        DBQuery("UPDATE uo_team_pool SET activerank=$byeRank WHERE pool=" . intval($poolId) . " AND team=$byeTeamId");
         // and attempt to move
         TeamMove($byeTeamId, $poolId, true);
-    }
-
-    //check if there are special ranking rules and apply them. A rule reads one
-    //activerank and writes another, so applying it to a standing it has already
-    //permuted moves that team again: only run it once every slot is filled.
-    if (count($byRank) == count($slots)) {
-        CheckSpecialRanking($poolId);
     }
 }
 
 function CheckSpecialRanking($poolId)
 {
-    //check if there are special ranking rules for this pool and apply them
-    $query = sprintf(
-        "		
-			SELECT team,pool,activerank as oldrank,torank as newrank
-			FROM uo_specialranking r 
-			LEFT JOIN uo_team_pool tp ON (tp.pool = r.frompool AND tp.activerank = r.fromplacing)
-			WHERE tp.pool='%s'",
-        (int) $poolId,
-    );
-    $specialranking = DBQueryToArray($query);
-    foreach ($specialranking as $row) {
-        //		print_r($row);
-        DBQuery("UPDATE uo_team_pool SET activerank=" . $row['newrank'] . " WHERE pool=" . intval($row['pool']) . " AND team=" . $row['team']);
+    if (PoolSpecialRankings($poolId) !== []) {
+        ResolvePlayoffPoolStandings($poolId);
     }
 }
 
