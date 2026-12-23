@@ -15,6 +15,60 @@ if (!str_starts_with(RenderPlayoffTemplate($base), "<!-- corresponding moves:\n1
     throw new RuntimeException('Movement data did not reach the pool-generation comment contract.');
 }
 
+$legacyFive = json_decode(
+    file_get_contents($root . '/cust/default/layouts/5_teams_2_rounds_top_seed_bye.json'),
+    true,
+    32,
+    JSON_THROW_ON_ERROR,
+);
+if (!str_starts_with(RenderPlayoffTemplate($legacyFive), "<!-- corresponding moves:\n1 5 3 2 4\n1 2 3 4 5\n-->")) {
+    throw new RuntimeException('The first-place-bye layout must route the bye to game 1.');
+}
+
+define('CUSTOMIZATIONS', 'default');
+$include_prefix = $root . '/';
+$standard = PlayoffTemplate(5, 2);
+$historic = RenderPlayoffTemplate($legacyFive);
+$layout = PlayoffLayout(5, 2, '', true);
+if ($standard === '' || $standard === $historic || $layout['html'] !== $standard
+    || $layout['variant'] !== $historic || $layout['moves'] !== $legacyFive['moves']
+    || PlayoffTemplate(5, 2, '5_teams_2_rounds_top_seed_bye') !== $historic) {
+    throw new RuntimeException('The historical drawing must not change default generation.');
+}
+
+// Finals were manually paired as 5 vs 1 and 2 vs 3, with slot 4 sitting out.
+$teams = [];
+foreach (range(1, 5) as $slot) {
+    $teams[$slot] = ['team_id' => 100 + $slot, 'activerank' => $slot];
+}
+$sourceSlots = [1 => 1, 3 => 2, 2 => 3, 4 => 4, 5 => 5];
+$fixtures = [
+    ['hometeam' => 105, 'visitorteam' => 101, 'homescore' => 14, 'visitorscore' => 15],
+    ['hometeam' => 102, 'visitorteam' => 103, 'homescore' => 15, 'visitorscore' => 7],
+];
+$resolve = static fn($games) => PlayoffFinalsFromFixtures($layout['moves'], $sourceSlots, $teams, $games);
+$draw = $resolve(array_reverse($fixtures));
+if ($draw['slots'] !== [1, 5, 2, 3, 4] || $draw['placements'] !== [1, 5, 2, 3, 4]
+    || $resolve([$fixtures[0]]) !== null || $resolve([$fixtures[0], $fixtures[0]]) !== null) {
+    throw new RuntimeException('Only a complete set of matching fixtures may override provisional ranks.');
+}
+$fixtures[0]['homescore'] = 16;
+if ($resolve($fixtures)['placements'] !== [5, 1, 2, 3, 4]) {
+    throw new RuntimeException('The home winner must place first even when drawn second.');
+}
+$fixtures[0]['hometeam'] = 104;
+if ($resolve($fixtures) !== null) {
+    throw new RuntimeException('An unrelated opponent must not select the historical draw.');
+}
+
+$tokens = [];
+foreach ($legacyFive['moves'][0] as $index => $source) {
+    $tokens[] = PlayoffEntrantToken(1, $index + 1, $source);
+}
+if ($tokens !== ['[winner 1/1]', '[winner 1/3]', '[winner 1/2]', '[loser 1/1]', '[loser 1/2]']) {
+    throw new RuntimeException('A reordered bye must not renumber other outcomes.');
+}
+
 $nine = json_decode(file_get_contents($root . '/cust/default/layouts/9_teams_3_rounds.json'), true);
 $placements = array_flip(array_combine(range(1, 9), $nine['moves'][2]));
 $initial = PlayoffPairRanks(7, $placements, 0, 0, [7, 8]);
