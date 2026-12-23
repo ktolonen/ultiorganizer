@@ -259,7 +259,7 @@ if ($roundId > 0) {
     $html .= "</tr>\n";
     foreach ($teams as $team) {
         $teamId = (int) $team['team_id'];
-        $current = isset($roundPoints[$teamId]) ? (int) $roundPoints[$teamId] : 0;
+        $current = isset($roundPoints[$teamId]) ? (int) $roundPoints[$teamId] : "";
         $total = isset($totals[$teamId]) ? (int) $totals[$teamId] : 0;
         $html .= "<tr>";
         $html .= "<td>" . utf8entities($team['name']) . "</td>";

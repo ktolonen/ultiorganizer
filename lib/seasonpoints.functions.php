@@ -62,7 +62,14 @@ function AddSeasonPointsRound($seasonId, $seriesId, $roundNo, $name)
         (int) $roundNo,
         DBEscapeString($name),
     );
-    return DBExecute($query);
+    try {
+        return DBExecute($query);
+    } catch (mysqli_sql_exception $e) {
+        if ($e->getCode() === 1062) {
+            return false;
+        }
+        throw $e;
+    }
 }
 
 /**
