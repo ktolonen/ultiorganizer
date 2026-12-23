@@ -59,9 +59,7 @@ For each pair, it counts wins from completed (`isongoing = 0`) non-tie games bet
 - If both have equal wins, current positions are kept. A final draw is accepted, so the result pages (`user/addresult`, Scorekeeper result and end game) warn when it is saved in a playoff or cross-match pool (`GameNeedsWinner()`).
 - When both teams have no remaining games in the pool, both are advanced via `TeamMove($teamId, $poolId, true)`.
 
-If the pool has an odd number of teams, the last team is given the highest (worst) `activerank` and is moved if eligible.
-
-After the pair-by-pair pass, `CheckSpecialRanking` applies any overrides from `uo_specialranking`.
+If the pool has an odd number of teams, the last slot is the bye. Its result position is the last one in the pool and it is moved if eligible. Special ranking overrides can map that result position to a different placement.
 
 ## Swiss draw pool (type 3)
 
@@ -100,7 +98,9 @@ An unresolved placeholder (a `uo_scheduling_name` moved in through `uo_moveteams
 
 ## Special ranking overrides
 
-`CheckSpecialRanking($poolId)` consults `uo_specialranking`, which maps a source `(frompool, fromplacing)` to a target rank in the current pool. Matching rows update `uo_team_pool.activerank` directly. This runs after the playoff resolver to allow tournament-specific overrides such as fixed re-seeding between phases.
+`PoolSpecialRankings($poolId)` reads the mapping from a playoff result position to its final placement in the pool. Team moves apply it to the incoming slot, and the playoff resolver applies it to each game result and bye when writing `uo_team_pool.activerank`. In the nine-team template, the final-round bye fills slot 9 and holds eighth place as soon as it advances.
+
+`CheckSpecialRanking($poolId)` recomputes playoff standings for pools with a placement mapping.
 
 ## Lookup helpers
 

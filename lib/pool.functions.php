@@ -1984,6 +1984,7 @@ function PoolAddTeam($poolId, $teamId, $rank, $updaterank = false, $checkrights 
     if ($bypassReadonlyAllowed || hasEditTeamsRight($poolInfo['series'])) {
 
         if ($updaterank) {
+            $placements = PoolSpecialRankings($poolId);
             $query = sprintf(
                 "INSERT IGNORE INTO uo_team_pool
                   (uo_team_pool.team, uo_team_pool.pool, uo_team_pool.rank, uo_team_pool.activerank)
@@ -1991,7 +1992,7 @@ function PoolAddTeam($poolId, $teamId, $rank, $updaterank = false, $checkrights 
                 (int) $teamId,
                 (int) $poolId,
                 (int) $rank,
-                (int) $rank,
+                (int) ($placements[$rank] ?? $rank),
             );
         } else {
             $query = sprintf(
@@ -2016,6 +2017,18 @@ function PoolAddTeam($poolId, $teamId, $rank, $updaterank = false, $checkrights 
     } else {
         die('PAT: Insufficient rights to edit pool teams');
     }
+}
+
+/**
+ * Maps playoff result positions to their final pool placements.
+ */
+function PoolSpecialRankings(int $poolId): array
+{
+    $rules = DBQueryToArray(sprintf(
+        "SELECT fromplacing, torank FROM uo_specialranking WHERE frompool=%d",
+        $poolId,
+    ));
+    return array_column($rules, 'torank', 'fromplacing');
 }
 
 /**
