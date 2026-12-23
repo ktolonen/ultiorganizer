@@ -152,7 +152,7 @@ Totals are assists + goals; Callahans are part of goals and appear only in their
 
 An alternative ranking independent of the pool resolvers. When a season sets `use_season_points`, admins enter an integer score per team per round, and `?view=teams&list=seasonpoints` (the `Points` tab) ranks by total, then the latest round's points, then team name, showing `total (r1 + r2 + ...)` when there are several rounds.
 
-`admin/seasonpoints.php` requires `isSeasonAdmin($season)`. After choosing the event and division, an admin adds rounds (`round_no` positive, `round_name` non-empty, number pre-filled as max + 1), deletes them, and enters points per team (integers 0-1000, empty = 0; the first invalid entry aborts the whole save). The page works without `use_season_points`, with a warning, so rounds can be prepared in advance.
+`admin/seasonpoints.php` requires `isSeasonAdmin($season)`. After choosing the event and division, an admin adds rounds (`round_no` positive and unique within the division, `round_name` non-empty, number pre-filled as max + 1), deletes them, and enters points per team (integers 0-1000, unsaved points initially appear as empty fields, empty = 0 on save; the first invalid entry aborts the whole save). The page works without `use_season_points`, with a warning, so rounds can be prepared in advance.
 
 Storage helpers in `lib/seasonpoints.functions.php`: `SeasonPointsRounds()`, `AddSeasonPointsRound()`, `DeleteSeasonPointsRound()`, `SeasonPointsRoundPoints()`, `SaveSeasonPointsRoundPoints()`, `SeasonPointsSeriesTotals()`.
 
