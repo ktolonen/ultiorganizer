@@ -3324,40 +3324,6 @@ function PlayoffLayout($teams, $rounds, $id, bool $includeVariant = false): arra
 }
 
 /**
- * Returns the rounds to render, recovering an archived broken follower link
- * when all saved movements lead to one playoff pool in the same division.
- *
- * @return non-empty-list<int|string>
- */
-function PlayoffPoolsForDisplay(int $rootId): array
-{
-    $followers = PoolPlayoffFollowersArray($rootId);
-    if ($followers === []) {
-        return array_merge([$rootId], PoolFollowersArray($rootId));
-    }
-
-    $pools = [$rootId];
-    foreach ($followers as $id) {
-        if (PoolInfo($id)) {
-            $pools[] = $id;
-            continue;
-        }
-
-        $previous = PoolInfo(end($pools));
-        $destinations = array_unique(array_column(PoolMovingsFromPool($previous['pool_id']), 'topool'));
-        if (count($destinations) === 1) {
-            $next = PoolInfo(reset($destinations));
-            if ($next && (int) $next['type'] === 2 && $next['series'] === $previous['series']
-                && !in_array((int) $next['pool_id'], array_map('intval', $pools), true)) {
-                $pools[] = $next['pool_id'];
-            }
-        }
-        break;
-    }
-    return $pools;
-}
-
-/**
  * Matches bracket positions to saved pool slots, including gaps in older draws.
  */
 function PlayoffSlotsForDisplay(array $teams, array $moves, int $count): array
@@ -3443,7 +3409,31 @@ function PlayoffFinalsFromFixtures(array $moves, array $sourceSlots, array $team
  */
 function PlayoffBracket(array $poolInfo): array
 {
-    $pools = PlayoffPoolsForDisplay((int) $poolInfo['pool_id']);
+    $rootId = (int) $poolInfo['pool_id'];
+    $pools = [$rootId];
+    $followers = PoolPlayoffFollowersArray($rootId);
+    if ($followers === []) {
+        $pools = array_merge($pools, PoolFollowersArray($rootId));
+    }
+    foreach ($followers as $id) {
+        if (PoolInfo($id)) {
+            $pools[] = $id;
+            continue;
+        }
+
+        // Archived follower links can be stale. Recover only an unambiguous next round.
+        $previous = PoolInfo(end($pools));
+        $destinations = array_unique(array_column(PoolMovingsFromPool($previous['pool_id']), 'topool'));
+        if (count($destinations) === 1) {
+            $next = PoolInfo(reset($destinations));
+            if ($next && (int) $next['type'] === 2 && $next['series'] === $previous['series']
+                && !in_array((int) $next['pool_id'], array_map('intval', $pools), true)) {
+                $pools[] = $next['pool_id'];
+            }
+        }
+        break;
+    }
+
     $rounds = [];
     $count = 0;
     $layout = [];
