@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 // Static validator for playoff bracket layouts.
 //
-// Scans cust/<id>/layouts/<N>_teams_<R>_rounds.{html,json} and checks the placeholder
+// Scans cust/<id>/layouts/<N>_teams_<R>_rounds[_variant].{html,json} and checks the placeholder
 // contract consumed by PlayoffTemplate() in lib/pool.functions.php and the
 // renderers in poolstatus.php / ext/poolstatus.php / ext/eventpools.php.
 //
@@ -18,6 +18,7 @@ declare(strict_types=1);
 //   -v|--verbose     Print informational notes alongside warnings/errors
 //   --help           Show this help
 
+const LAYOUT_FILENAME = '/(\d+)_teams_(\d+)_rounds(?:_[A-Za-z0-9][A-Za-z0-9_-]*)?\.(?:html|json)$/D';
 const WIDTH_TOLERANCE = 0.5; // percent
 
 function main(array $argv): int
@@ -55,7 +56,7 @@ function main(array $argv): int
 function printHelp(): void
 {
     $self = 'docs/ai/review-playoff-layouts/scripts/check-playoff-layouts.php';
-    echo "Static validator for cust/<id>/layouts/*_teams_*_rounds.{html,json} templates.\n\n";
+    echo "Static validator for cust/<id>/layouts/*_teams_*_rounds*.{html,json} templates.\n\n";
     echo "Usage:\n  php $self [options]\n\n";
     echo "Options:\n";
     echo "  --odd            Only validate odd-team templates\n";
@@ -117,7 +118,7 @@ function resolveFiles(string $repo, array $opts): array
             $files[] = $f;
         }
     } else {
-        foreach (glob("$repo/cust/*/layouts/*_teams_*_rounds.{html,json}", GLOB_BRACE) ?: [] as $f) {
+        foreach (glob("$repo/cust/*/layouts/*_teams_*_rounds*.{html,json}", GLOB_BRACE) ?: [] as $f) {
             $files[] = $f;
         }
     }
@@ -130,7 +131,7 @@ function resolveFiles(string $repo, array $opts): array
 
 function isOddFilename(string $f): bool
 {
-    if (preg_match('/(\d+)_teams_(\d+)_rounds\.(?:html|json)$/', $f, $m)) {
+    if (preg_match(LAYOUT_FILENAME, $f, $m)) {
         return ((int) $m[1]) % 2 === 1;
     }
     return false;
@@ -142,8 +143,8 @@ function validateFile(string $path): array
     $warnings = [];
     $info = [];
 
-    if (!preg_match('/(\d+)_teams_(\d+)_rounds\.(?:html|json)$/', $path, $m)) {
-        $errors[] = "Filename does not match <N>_teams_<R>_rounds.{html,json}";
+    if (!preg_match(LAYOUT_FILENAME, $path, $m)) {
+        $errors[] = "Filename does not match <N>_teams_<R>_rounds[_variant].{html,json}";
         return compactReport($errors, $warnings, $info);
     }
     $teams = (int) $m[1];
