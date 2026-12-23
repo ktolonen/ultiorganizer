@@ -3298,3 +3298,207 @@ function PlayoffTemplate($teams, $rounds, $id = "")
     $ret2 = "";
     return $ret2;
 }
+
+/**
+ * Returns the rounds to render, recovering an archived broken follower link
+ * when all saved movements lead to one playoff pool in the same division.
+ *
+ * @return non-empty-list<int|string>
+ */
+function PlayoffPoolsForDisplay(int $rootId): array
+{
+    $followers = PoolPlayoffFollowersArray($rootId);
+    if ($followers === []) {
+        return array_merge([$rootId], PoolFollowersArray($rootId));
+    }
+
+    $pools = [$rootId];
+    foreach ($followers as $id) {
+        if (PoolInfo($id)) {
+            $pools[] = $id;
+            continue;
+        }
+
+        $previous = PoolInfo(end($pools));
+        $destinations = array_unique(array_column(PoolMovingsFromPool($previous['pool_id']), 'topool'));
+        if (count($destinations) === 1) {
+            $next = PoolInfo(reset($destinations));
+            if ($next && (int) $next['type'] === 2 && $next['series'] === $previous['series']
+                && !in_array((int) $next['pool_id'], array_map('intval', $pools), true)) {
+                $pools[] = $next['pool_id'];
+            }
+        }
+        break;
+    }
+    return $pools;
+}
+
+/**
+ * Matches bracket positions to saved pool slots, including gaps in older draws.
+ */
+function PlayoffSlotsForDisplay(array $teams, array $moves, int $count): array
+{
+    $slots = array_unique(array_map('intval', array_merge(array_column($teams, 'Rank'), array_column($moves, 'torank'))));
+    $slots = array_filter($slots, static fn(int $rank): bool => $rank > 0);
+    if ($count === 0) {
+        return [];
+    }
+    if (count($slots) < $count) {
+        $missing = array_diff(range(1, $count), $slots);
+        $slots = array_merge($slots, array_slice($missing, 0, $count - count($slots)));
+    }
+    sort($slots);
+    return array_slice($slots, 0, $count);
+}
+
+/**
+ * Returns the saved ranks in display order for a complete placement pool.
+ * Incomplete pools and tied ranks keep the regular numbered cells.
+ */
+function PlayoffPlacementRanksForDisplay(array $teams, int $count): array
+{
+    $ranks = array_unique(array_map('intval', array_column($teams, 'activerank')));
+    if ($count === 0) {
+        return [];
+    }
+    if (count($ranks) !== $count || min($ranks) < 1) {
+        return range(1, $count);
+    }
+    sort($ranks);
+    return $ranks;
+}
+
+/**
+ * Build the same ordered bracket for the public and embedded views.
+ */
+function PlayoffBracket(array $poolInfo): array
+{
+    $pools = PlayoffPoolsForDisplay((int) $poolInfo['pool_id']);
+    $rounds = [];
+    $count = 0;
+    foreach ($pools as $round => $poolId) {
+        $teams = PoolTeams($poolId, 'seed');
+        $moves = PoolMovingsToPool($poolId);
+        if ($round === 0) {
+            $count = max(count($teams), count($moves));
+        }
+        $slots = PlayoffSlotsForDisplay($teams, $moves, $count);
+        $bySlot = array_column($teams, null, 'Rank');
+        $games = [];
+        for ($i = 0; $i + 1 < count($slots); $i += 2) {
+            $teamId = $bySlot[$slots[$i]]['team_id'] ?? null;
+            if (!$teamId) {
+                continue;
+            }
+
+            // The first team in the drawing can be the visitor in the fixture.
+            $results = GameHomeTeamResults($teamId, $poolId);
+            if (!$results) {
+                foreach (GameVisitorTeamResults($teamId, $poolId) as $result) {
+                    [$result['homescore'], $result['visitorscore']] = [$result['visitorscore'], $result['homescore']];
+                    $results[] = $result;
+                }
+            }
+            $games[intdiv($i, 2) + 1] = $results;
+        }
+        $rounds[] = [
+            'pool' => $poolId,
+            'name' => match (count($pools) - $round) {
+                1 => U_("Finals"),
+                2 => U_("Semifinals"),
+                3 => U_("Quarterfinals"),
+                default => U_("Round") . " " . ($round + 1),
+            },
+            'slots' => $slots,
+            'teams' => $bySlot,
+            'games' => $games,
+            'moves' => array_column($moves, null, 'torank'),
+        ];
+    }
+    return [
+        'template' => PlayoffTemplate($count, count($pools), $poolInfo['playoff_template']),
+        'rounds' => $rounds,
+        'placementPool' => end($pools),
+        'placements' => PlayoffPlacementRanksForDisplay($teams, $count),
+    ];
+}
+
+/** Number outcomes by their source game, regardless of the destination slot. */
+function PlayoffEntrantToken(int $round, int $position, ?int $source): string
+{
+    if ($round === 0) {
+        return "[team $position]";
+    }
+    if (!$source) {
+        return "[winner $round/$position]";
+    }
+    $game = intdiv($source + 1, 2);
+    $outcome = $source % 2 === 1 ? 'winner' : 'loser';
+    return "[$outcome $round/$game]";
+}
+
+/** Render the compact bracket used by the external pages. */
+function EmbeddedPlayoffTree(array $poolinfo, bool $isInternational, string $missing = ''): string
+{
+    $bracket = PlayoffBracket($poolinfo);
+    $html = $bracket['template'];
+    if ($html === '') {
+        return "<p>" . _("No playoff tree template found.") . "</p>\n";
+    }
+
+    foreach ($bracket['rounds'] as $round => $data) {
+        $poolId = $data['pool'];
+        $html = str_replace("[round " . ($round + 1) . "]", $data['name'], $html);
+        foreach ($data['slots'] as $index => $slot) {
+            $i = $index + 1;
+            $team = $data['teams'][$slot] ?? null;
+            $move = $data['moves'][$slot] ?? null;
+            $name = $team['name'] ?? $move['sname'] ?? $missing;
+            $flag = $team['flagfile'] ?? null;
+            $name = utf8entities($name);
+            if ($team === null && $round > 0 && $move !== null) {
+                $fromTeam = PoolTeamFromStandings($move['frompool'], $move['fromplacing']);
+                if (isset($fromTeam['team_id']) && TeamPoolGamesLeft($fromTeam['team_id'], $move['frompool']) === []) {
+                    $name = "<i>" . utf8entities($fromTeam['name']) . "</i>";
+                    $flag = $fromTeam['flagfile'];
+                }
+            }
+            if ($isInternational && !empty($flag)) {
+                $name = "<img height='10' src='../images/flags/tiny/" . $flag . "' alt=''/> " . $name;
+            }
+
+            $token = PlayoffEntrantToken($round, $i, $move['fromplacing'] ?? null);
+            $html = str_replace($token, $name, $html);
+
+            if ($i % 2 === 1) {
+                $game = "&nbsp;";
+                $gameNumber = intdiv($i + 1, 2);
+                foreach ($data['games'][$gameNumber] ?? [] as $res) {
+                    if ($res['homescore'] !== null && $res['visitorscore'] !== null) {
+                        $game .= $res['homescore'] . "-" . $res['visitorscore'];
+                    }
+                }
+                $html = str_replace("[game " . ($round + 1) . "/$gameNumber]", $game, $html);
+            }
+        }
+    }
+
+    $poolId = $bracket['placementPool'];
+    $html = str_replace("[placement]", _("Placement"), $html);
+    foreach ($bracket['placements'] as $index => $rank) {
+        $i = $index + 1;
+        $placement = PoolPlacementString($poolId, $i);
+        $team = PoolTeamFromStandings($poolId, $rank);
+        if (isset($team['team_id']) && TeamPoolGamesLeft($team['team_id'], $poolId) === []) {
+            $placementname = "";
+            if ($isInternational && !empty($team['flagfile'])) {
+                $placementname .= "<img height='10' src='../images/flags/tiny/" . $team['flagfile'] . "' alt=''/> ";
+            }
+            $placementname .= "<b>" . U_($placement) . "</b> " . utf8entities($team['name']);
+        } else {
+            $placementname = U_($placement);
+        }
+        $html = str_replace("[placement $i]", $placementname, $html);
+    }
+    return str_replace("<td", "<td class='pk_playoff_td1' ", $html);
+}
