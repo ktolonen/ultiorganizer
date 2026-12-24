@@ -33,6 +33,7 @@ Preferred wording for Ultiorganizer docs, specs, commit messages, review comment
 | Defence | Recorded defensive play/stat tracked through the defence sheet and defence stats. | Prefer `defence`, not `defense`, in new docs. |
 | Defence leaders | Ranked list of players by defensive stats for a team, pool, division, or event. | Counterpart of `Scoring leaders`. |
 | Scoring leaders | Ranked list of players by assists, goals, and totals for a game, team, pool, division, or event. | Do not call it `Scoreboard`; in English that means the game score shown on a screen, which is the `Score display`. |
+| Scoring pairs | Two teammates ranked by goals for which one assisted the other. | Count each goal once and combine both directions. |
 | Score display | Public full-screen app showing one game's live score at the field. | Lives under `scoredisplay/`. |
 | Scoresheet | Detailed game record combining roster, goals, timeouts, note, scorekeeper, and related metadata. | In Ultiorganizer this is a concept, not a single table. |
 | Gameplay | Replay or view of saved game goals and events. | Used by gameplay pages and API responses. |
@@ -93,6 +94,7 @@ Use these only when space is constrained, such as statistics tables, standings t
 | Total | `Tot.` | Default short form for total columns. |
 | Goals | `G` | Use only when the table context is clearly goal-based. |
 | Assists | `A` | Use only when the table context is clearly player stats. |
+| Assists from A to B | `A → B` | Player A assisted a goal by Player B. Reverse the arrow labels for assists from B to A. |
 | Callahans | `Call.` | Prefer this over a single-letter shorthand. |
 | Games played | `GP` | Prefer `GP` over `G` to avoid confusion with goals. |
 | Points | `Pts` | Count of points played, for example in the prescribed-ratio breakdown. |

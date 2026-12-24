@@ -25,6 +25,7 @@ $menutabs[_("Standings")] = "?view=statistics&list=teamstandings";
 $menutabs[_("Spirit Standings")] = "?view=statistics&list=spiritstandings";
 $menutabs[_("Scoring leaders")] = "?view=statistics&list=playerscoreboard";
 $menutabs[_("All-time scoring leaders")] = "?view=statistics&list=playerscoresall";
+$menutabs[_("All-time scoring pairs")] = "?view=statistics&list=playerpairsall";
 $html .= pageMenu($menutabs, "", false);
 
 if ($list == "teamstandings") {
@@ -228,6 +229,25 @@ if ($list == "teamstandings") {
                 $html .= "</tr>\n";
             }
             $html .= "</table>\n";
+        }
+    }
+} elseif ($list == "playerpairsall") {
+    $html .= "<h1>" . _("All-time scoring pairs") . "</h1>\n";
+    $pairs = ScoringPairsAllTime(100);
+    if (!$pairs) {
+        $html .= "<p>" . _("No scoring pairs are available") . "</p>";
+    } else {
+        $html .= "<h2>" . _("Overall") . "</h2>\n" . ScoringPairsTable($pairs);
+        $groups = [];
+        foreach (ScoringPairsAllTime(30, [], true) as $row) {
+            $groups[$row['season_type'] ?? ''][$row['series_type'] ?? ''][] = $row;
+        }
+        foreach ($groups as $eventType => $divisions) {
+            $html .= "<h2>" . utf8entities($eventType === '' ? _("Not specified") : U_($eventType)) . "</h2>\n";
+            foreach ($divisions as $divisionType => $rows) {
+                $html .= "<h3>" . utf8entities($divisionType === '' ? _("Not specified") : U_($divisionType)) . "</h3>\n";
+                $html .= ScoringPairsTable($rows);
+            }
         }
     }
 } elseif ($list == "spiritstandings") {

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 08:51+0200\n"
+"POT-Creation-Date: 2026-12-24 11:20+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: stm <stm2@sourceforge.net>\n"
 "Language-Team: Ultiorganizer\n"
@@ -28,8 +28,8 @@ msgid " (enter '0' if not live)"
 msgstr " (ingrese '0' si no está activo)"
 
 #: cust/default/pdfscoresheet.php:194 cust/default/pdfscoresheet.php:204
-#: cust/default/teamplayers.functions.php:22 cust/slkl/pdfscoresheet.php:158
-#: cust/slkl/pdfscoresheet.php:168 user/teamplayers.php:168
+#: cust/default/teamplayers.functions.php:22 cust/slkl/pdfscoresheet.php:161
+#: cust/slkl/pdfscoresheet.php:171 user/teamplayers.php:168
 msgid "#"
 msgstr "#"
 
@@ -68,7 +68,7 @@ msgstr "%d claves de traducción disponibles."
 msgid "%d&nbsp;min."
 msgstr "%d&nbsp;min."
 
-#: lib/game.functions.php:973 lib/scoresheethistory.functions.php:732
+#: lib/game.functions.php:973 lib/scoresheethistory.functions.php:733
 #: user/scoresheethistory.php:190
 #, php-format
 msgid "%s - new point cap %d"
@@ -79,8 +79,8 @@ msgstr "%s - nuevo límite de puntos %d"
 msgid "%s called at"
 msgstr "%s anunciado en"
 
-#: lib/scoresheethistory.functions.php:626
-#: lib/scoresheethistory.functions.php:724
+#: lib/scoresheethistory.functions.php:627
+#: lib/scoresheethistory.functions.php:725
 #, php-format
 msgid "%s removed"
 msgstr "%s eliminado"
@@ -133,7 +133,7 @@ msgstr "-> %d"
 msgid "..."
 msgstr "..."
 
-#: cust/default/pdfscoresheet.php:254 cust/slkl/pdfscoresheet.php:218
+#: cust/default/pdfscoresheet.php:254 cust/slkl/pdfscoresheet.php:221
 msgid "1. Mark the team captain with the letter C into the info grid."
 msgstr ""
 "1. Marca al capitán del equipo con la letra C en la cuadrícula de "
@@ -143,7 +143,7 @@ msgstr ""
 msgid "1st half"
 msgstr "1er tiempo"
 
-#: cust/default/pdfscoresheet.php:255 cust/slkl/pdfscoresheet.php:219
+#: cust/default/pdfscoresheet.php:255 cust/slkl/pdfscoresheet.php:222
 msgid "2. Mark the spirit captain with the letters SC into the info grid."
 msgstr ""
 "2. Marque al capitán de espíritu con las letras CE en la cuadrícula de "
@@ -153,7 +153,7 @@ msgstr ""
 msgid "2nd half"
 msgstr "2da mitad"
 
-#: cust/default/pdfscoresheet.php:256 cust/slkl/pdfscoresheet.php:220
+#: cust/default/pdfscoresheet.php:256 cust/slkl/pdfscoresheet.php:223
 msgid "3. Mark players who will play with an X in the Play column."
 msgstr ""
 "3. Marca los jugadores que participarán, con una X en la columna Jugar."
@@ -162,7 +162,7 @@ msgstr ""
 msgid "3rd party API settings"
 msgstr "Configuración de API de terceros"
 
-#: cust/default/pdfscoresheet.php:257 cust/slkl/pdfscoresheet.php:221
+#: cust/default/pdfscoresheet.php:257 cust/slkl/pdfscoresheet.php:224
 msgid "4. Add jersey numbers for players in the # column."
 msgstr "4. Agregue los números de camiseta de los jugadores en la columna #."
 
@@ -182,7 +182,7 @@ msgstr ""
 msgid "<b>more than once</b>, in this category"
 msgstr "<b>más de una vez</b>, en esta categoría"
 
-#: poolstatus.php:622 poolstatus.php:739 poolstatus.php:752
+#: poolstatus.php:578 poolstatus.php:649 poolstatus.php:662
 msgid "???"
 msgstr "???"
 
@@ -292,7 +292,7 @@ msgstr "Oficial de Acreditación"
 msgid "Accredited"
 msgstr "Autorizado"
 
-#: clubcard.php:91 playercard.php:133 teamcard.php:66 user/clubprofile.php:184
+#: clubcard.php:92 playercard.php:133 teamcard.php:66 user/clubprofile.php:184
 #: user/playerprofile.php:327 user/teamprofile.php:121
 msgid "Achievements"
 msgstr "Logros"
@@ -306,7 +306,7 @@ msgstr "Reconocer"
 msgid "Acknowledged"
 msgstr "Admitido"
 
-#: lib/scoresheethistory.functions.php:951
+#: lib/scoresheethistory.functions.php:952
 #, php-format
 msgid ""
 "Acknowledgement not restored for player %s: accreditation right missing for "
@@ -330,7 +330,7 @@ msgstr "Activo"
 #: admin/adduser.php:153 admin/clubs.php:55 admin/clubs.php:90
 #: admin/locations.php:73 admin/poolmoves.php:403 admin/seasonpools.php:309
 #: admin/seasons.php:175 admin/seasonseries.php:173 admin/seasonteams.php:260
-#: admin/serieformats.php:67 admin/timekeepertemplates.php:67
+#: admin/serieformats.php:68 admin/timekeepertemplates.php:68
 #: admin/translations.php:519 user/addextraemail.php:95 user/enrollteam.php:139
 #: user/teamplayers.php:275 user/userinfo.php:383 user/userinfo.php:521
 msgid "Add"
@@ -369,7 +369,7 @@ msgstr "Agregar enlaces"
 msgid "Add location"
 msgstr "Agregar ubicación"
 
-#: clubcard.php:232 gameplay.php:701 playercard.php:636 teamcard.php:853
+#: clubcard.php:243 gameplay.php:701 playercard.php:636 teamcard.php:858
 #: admin/editgame.php:150
 msgid "Add media"
 msgstr "Agregar medios"
@@ -453,7 +453,7 @@ msgid "Adding the user failed. Please contact the system administrator."
 msgstr ""
 "Error al agregar el usuario. Comuníquese con el administrador del sistema."
 
-#: scorekeeper/addscoresheet.php:468
+#: scorekeeper/addscoresheet.php:445
 msgid "Additional game data"
 msgstr "Datos adicionales del juego"
 
@@ -588,9 +588,13 @@ msgstr "Todos los equipos"
 msgid "All time"
 msgstr "Históricos"
 
-#: clubcard.php:197 statistics.php:27 statistics.php:134
+#: clubcard.php:195 clubcard.php:209 statistics.php:27 statistics.php:135
 msgid "All-time scoring leaders"
 msgstr "Líderes de anotación históricos"
+
+#: clubcard.php:196 clubcard.php:201 statistics.php:28 statistics.php:235
+msgid "All-time scoring pairs"
+msgstr "Parejas de anotación de todos los tiempos"
 
 #: admin/spiritsettings.php:78
 msgid ""
@@ -766,7 +770,7 @@ msgstr ""
 msgid "Are you sure you want to reset the visitor counter?"
 msgstr "¿Está seguro de que desea restablecer el contador de visitantes?"
 
-#: user/addscoresheet.php:840
+#: user/addscoresheet.php:873
 msgid "As a separator in the time field you can use "
 msgstr "Como separador en el campo de hora puedes utilizar "
 
@@ -799,7 +803,7 @@ msgstr ""
 #: gameplay.php:273 cust/bula/pdfscoresheet.php:595
 #: cust/default/pdfscoresheet.php:615 cust/gummis/pdfscoresheet.php:664
 #: cust/slkl/pdfscoresheet.php:596 cust/wfdf/pdfscoresheet.php:1234
-#: cust/windmill/pdfscoresheet.php:596 scorekeeper/addscoresheet.php:410
+#: cust/windmill/pdfscoresheet.php:596 scorekeeper/addscoresheet.php:387
 #: user/addscoresheet.php:904 user/scoresheethistory.php:585
 msgid "Assist"
 msgstr "Asistencia"
@@ -809,11 +813,19 @@ msgid "Assisting player not on the roster"
 msgstr "Jugador asistente no está en la lista de jugadores"
 
 #: gamecard.php:241 gamecard.php:247 gameplay.php:150 gameplay.php:171
-#: playerlist.php:36 poolstatus.php:161 poolstatus.php:187 seriesstatus.php:309
+#: playerlist.php:39 poolstatus.php:161 poolstatus.php:187 seriesstatus.php:309
 #: teamcard.php:124 teamcard.php:169 ext/poolscoreboard.php:41
 #: ext/teamscoreboard.php:56 lib/common.functions.php:1691
 msgid "Assists"
 msgstr "Asistencias"
+
+#: lib/common.functions.php:1700
+msgid "Assists from A to B"
+msgstr "Asistencias de A a B"
+
+#: lib/common.functions.php:1702
+msgid "Assists from B to A"
+msgstr "Asistencias de B a A"
 
 #: cust/wfdf/pdfscoresheet.php:1348
 msgid ""
@@ -839,7 +851,7 @@ msgstr "Acreditación Automática"
 msgid "Automatic final standings, not confirmed"
 msgstr "Clasificación final automática, no confirmada"
 
-#: teamcard.php:281 lib/common.functions.php:1702
+#: teamcard.php:286 lib/common.functions.php:1706
 msgid "Average"
 msgstr "Promedio"
 
@@ -854,14 +866,14 @@ msgstr "Promedio de todos los juegos"
 #: cust/default/pdfscoresheet.php:614 cust/default/pdfscoresheet.php:648
 #: cust/gummis/pdfscoresheet.php:548 cust/gummis/pdfscoresheet.php:579
 #: cust/gummis/pdfscoresheet.php:648 cust/gummis/pdfscoresheet.php:663
-#: cust/gummis/pdfscoresheet.php:694 cust/slkl/pdfscoresheet.php:452
-#: cust/slkl/pdfscoresheet.php:485 cust/slkl/pdfscoresheet.php:573
-#: cust/slkl/pdfscoresheet.php:590 cust/wfdf/pdfscoresheet.php:99
+#: cust/gummis/pdfscoresheet.php:694 cust/slkl/pdfscoresheet.php:455
+#: cust/slkl/pdfscoresheet.php:488 cust/slkl/pdfscoresheet.php:575
+#: cust/slkl/pdfscoresheet.php:595 cust/wfdf/pdfscoresheet.php:99
 #: cust/wfdf/pdfscoresheet.php:331 cust/wfdf/pdfscoresheet.php:439
 #: cust/windmill/pdfscoresheet.php:463 cust/windmill/pdfscoresheet.php:494
 #: cust/windmill/pdfscoresheet.php:577 cust/windmill/pdfscoresheet.php:595
 #: user/adddefensesheet.php:268 user/adddefensesheet.php:358
-#: user/addscoresheet.php:655
+#: user/addscoresheet.php:669
 msgid "Away"
 msgstr "Visitante"
 
@@ -870,14 +882,14 @@ msgid "Away spirit stoppages"
 msgstr "Pausas de espíritu visitante"
 
 #: cust/bula/pdfscoresheet.php:72 cust/default/pdfscoresheet.php:68
-#: cust/gummis/pdfscoresheet.php:70 cust/slkl/pdfscoresheet.php:68
-#: cust/windmill/pdfscoresheet.php:72 lib/scoresheethistory.functions.php:716
+#: cust/gummis/pdfscoresheet.php:70 cust/slkl/pdfscoresheet.php:69
+#: cust/windmill/pdfscoresheet.php:72 lib/scoresheethistory.functions.php:717
 #: plugins/playoff_designer.php:74 user/adddefensesheet.php:211
-#: user/addscoresheet.php:691
+#: user/addscoresheet.php:705
 msgid "Away team"
 msgstr "Equipo visitante"
 
-#: admin/editgame.php:231 lib/scoresheethistory.functions.php:641
+#: admin/editgame.php:231 lib/scoresheethistory.functions.php:642
 #: user/scoresheethistory.php:206
 msgid "Away team forfeited"
 msgstr "Equipo visitante forfeit"
@@ -887,7 +899,7 @@ msgid "BULA"
 msgstr "BULA"
 
 #: admin/addserieformats.php:158 admin/addtimekeepertemplate.php:152
-#: admin/select_teams.php:160 spiritkeeper/editgame.php:141
+#: admin/select_teams.php:160 spiritkeeper/editgame.php:99
 #: spiritkeeper/teamgames.php:127
 msgid "Back"
 msgstr "Volver"
@@ -912,7 +924,7 @@ msgid "Back to game list"
 msgstr "Volver a la lista de juegos"
 
 #: scorekeeper/addplayerlists.php:262 scorekeeper/addresult.php:163
-#: scorekeeper/addscoresheet.php:495 scorekeeper/gameplay.php:134
+#: scorekeeper/addscoresheet.php:472 scorekeeper/gameplay.php:134
 #: user/adddefensesheet.php:335 user/addscoresheet.php:876
 msgid "Back to game responsibilities"
 msgstr "Volver a las responsabilidades del juego"
@@ -922,7 +934,7 @@ msgid "Back to gameplay"
 msgstr "Volver al juego"
 
 #: scorekeeper/addcomment.php:48 scorekeeper/addfirstoffence.php:72
-#: scorekeeper/addhalftime.php:113 scorekeeper/addofficial.php:26
+#: scorekeeper/addhalftime.php:118 scorekeeper/addofficial.php:26
 #: scorekeeper/addplayerlists.php:260 scorekeeper/addscorecap.php:109
 #: scorekeeper/addspirittimeouts.php:179 scorekeeper/addtimeouts.php:163
 #: scorekeeper/deletescore.php:45
@@ -953,7 +965,7 @@ msgstr "Asociación de Amantes Ultimate de Playa"
 msgid "Blogger"
 msgstr "Blogger"
 
-#: admin/editgame.php:232 lib/scoresheethistory.functions.php:642
+#: admin/editgame.php:232 lib/scoresheethistory.functions.php:643
 #: user/scoresheethistory.php:207
 msgid "Both teams forfeited"
 msgstr "Ambos equipos forfeit"
@@ -962,7 +974,7 @@ msgstr "Ambos equipos forfeit"
 msgid "Bracket"
 msgstr "Llave"
 
-#: statistics.php:50 statistics.php:269 lib/pool.functions.php:303
+#: statistics.php:51 statistics.php:289 lib/pool.functions.php:303
 #: lib/standings.functions.php:953
 msgid "Bronze"
 msgstr "Bronce"
@@ -1040,7 +1052,7 @@ msgstr "Llamada o discusión"
 msgid "Callahan"
 msgstr "Callahan"
 
-#: statistics.php:162
+#: statistics.php:163
 msgid "Callahan TOP 20"
 msgstr "Callahan TOP 20"
 
@@ -1049,7 +1061,7 @@ msgid "Callahan defence"
 msgstr "Defensa Callahan"
 
 #: gameplay.php:307 playercard.php:608 lib/game.functions.php:820
-#: scorekeeper/addscoresheet.php:26 scorekeeper/addscoresheet.php:417
+#: scorekeeper/addscoresheet.php:26 scorekeeper/addscoresheet.php:394
 msgid "Callahan goal"
 msgstr "Gol de Callahan"
 
@@ -1061,7 +1073,7 @@ msgstr "Gol de Callahan"
 #: admin/select_userrole.php:51 admin/select_userrole.php:54
 #: admin/select_userrole.php:57 admin/select_userrole.php:60
 #: admin/translations.php:544 admin/translations.php:546
-#: scorekeeper/addscoresheet.php:464 user/adddefensesheet.php:319
+#: scorekeeper/addscoresheet.php:441 user/adddefensesheet.php:319
 #: user/addscoresheet.php:864 user/select_poolselector.php:26
 #: user/select_poolselector.php:29 user/select_poolselector.php:32
 #: user/select_poolselector.php:35 user/teamplayers.php:286
@@ -1073,11 +1085,11 @@ msgstr "Cancelar"
 msgid "Cancel and return to scoresheet"
 msgstr "Cancelar y volver a la hoja de anotación"
 
-#: lib/scoresheethistory.functions.php:721
+#: lib/scoresheethistory.functions.php:722
 msgid "Cap event"
 msgstr "Evento de cap"
 
-#: teamcard.php:53 lib/scoresheethistory.functions.php:596
+#: teamcard.php:53 lib/scoresheethistory.functions.php:597
 #: user/scoresheethistory.php:110 user/teamprofile.php:115
 msgid "Captain"
 msgstr "Capitán"
@@ -1092,13 +1104,13 @@ msgstr ""
 "ajustando los números de las camisetas si es necesario."
 
 #: cust/bula/pdfscoresheet.php:562 cust/default/pdfscoresheet.php:583
-#: cust/gummis/pdfscoresheet.php:636 cust/slkl/pdfscoresheet.php:557
+#: cust/gummis/pdfscoresheet.php:636 cust/slkl/pdfscoresheet.php:559
 #: cust/wfdf/pdfscoresheet.php:1155 cust/wfdf/pdfscoresheet.php:1189
 #: cust/windmill/pdfscoresheet.php:563
 msgid "Captains' signatures"
 msgstr "Firmas de los capitanes"
 
-#: teamcard.php:279 admin/addseasons.php:257 admin/eventviewer.php:141
+#: teamcard.php:284 admin/addseasons.php:257 admin/eventviewer.php:141
 msgid "Category"
 msgstr "Categoría"
 
@@ -1214,7 +1226,7 @@ msgstr ""
 "Elige si actualizar el evento existente o importar la instantánea como un "
 "evento nuevo."
 
-#: clubcard.php:57 user/clubprofile.php:171
+#: clubcard.php:58 user/clubprofile.php:171
 msgid "City"
 msgstr "Ciudad"
 
@@ -1226,7 +1238,7 @@ msgstr ""
 "Limpie los datos huérfanos estableciendo claves externas que aceptan valores "
 "en NULL o eliminando/reasignando filas secundarias."
 
-#: admin/dbequalize.php:239 scorekeeper/addhalftime.php:111
+#: admin/dbequalize.php:239 scorekeeper/addhalftime.php:116
 #: user/addresult.php:126
 msgid "Clear"
 msgstr "Borrar"
@@ -1271,7 +1283,7 @@ msgstr ""
 msgid "Client Library version"
 msgstr "Versión de la biblioteca del cliente"
 
-#: scorekeeper/addresult.php:105 scorekeeper/auth.php:170
+#: scorekeeper/addresult.php:105 scorekeeper/auth.php:190
 msgid "Clock not running"
 msgstr "El reloj no está corriendo"
 
@@ -1285,7 +1297,7 @@ msgstr "Cerrar"
 msgid "Club"
 msgstr "Club"
 
-#: clubcard.php:22 user/respteams.php:46
+#: clubcard.php:23 user/respteams.php:46
 msgid "Club card"
 msgstr "Ficha del club"
 
@@ -1293,11 +1305,11 @@ msgstr "Ficha del club"
 msgid "Club information"
 msgstr "Información del Club"
 
-#: clubcard.php:26 user/clubprofile.php:45
+#: clubcard.php:27 user/clubprofile.php:45
 msgid "Club not found"
 msgstr "Club no encontrado"
 
-#: clubcard.php:99
+#: clubcard.php:100
 msgid "Club pages"
 msgstr "Páginas del club"
 
@@ -1353,11 +1365,11 @@ msgid "Comment by %s at %s"
 msgstr "Comentario de %s en %s"
 
 #: scorekeeper/addcomment.php:21 spiritkeeper/editgame.php:87
-#: user/addscoresheet.php:523 user/addspirit.php:215
+#: user/addscoresheet.php:536 user/addspirit.php:215
 msgid "Comment not saved."
 msgstr "Comentario no guardado."
 
-#: gameplay.php:684 teamcard.php:324 teamcard.php:368
+#: gameplay.php:684 teamcard.php:329 teamcard.php:373
 msgid "Comments"
 msgstr "Comentarios"
 
@@ -1437,7 +1449,7 @@ msgstr ""
 msgid "Contact person"
 msgstr "Persona de contacto"
 
-#: clubcard.php:77 menufunctions.php:806 user/clubprofile.php:178
+#: clubcard.php:78 menufunctions.php:806 user/clubprofile.php:178
 #: user/contacts.php:6 user/contacts.php:18
 msgid "Contacts"
 msgstr "Contactos"
@@ -1492,7 +1504,7 @@ msgstr ""
 msgid "Correct the errors and try again"
 msgstr "Corrige los errores y vuelve a intentarlo"
 
-#: scorekeeper/addscoresheet.php:462
+#: scorekeeper/addscoresheet.php:439
 msgid "Correct the errors or save the goal with errors."
 msgstr "Corregir los errores o salvar el gol con errores."
 
@@ -1513,7 +1525,7 @@ msgstr ""
 msgid "Could not read import file."
 msgstr "No se pudo leer el archivo de importación."
 
-#: scorekeeper/addfirstoffence.php:20
+#: scorekeeper/addfirstoffence.php:20 user/addscoresheet.php:530
 msgid ""
 "Could not save the opening ratio. Review the current settings and try again."
 msgstr ""
@@ -1533,7 +1545,7 @@ msgstr ""
 msgid "Countries"
 msgstr "Países"
 
-#: clubcard.php:49 admin/addseasonteams.php:167 admin/seasonteams.php:178
+#: clubcard.php:50 admin/addseasonteams.php:167 admin/seasonteams.php:178
 #: admin/seriesseeding.php:51 user/clubprofile.php:168 user/enrollteam.php:82
 msgid "Country"
 msgstr "País"
@@ -1596,7 +1608,7 @@ msgid "Current image"
 msgstr "Imagen actual"
 
 #: scorekeeper/addscorecap.php:70 user/adddefensesheet.php:303
-#: user/addscoresheet.php:782
+#: user/addscoresheet.php:848
 msgid "Current score"
 msgstr "Puntuación actual"
 
@@ -1679,7 +1691,7 @@ msgstr "Configuración regional predeterminada"
 msgid "Default Timezone"
 msgstr "Zona horaria predeterminada"
 
-#: lib/scoresheethistory.functions.php:675 user/adddefensesheet.php:136
+#: lib/scoresheethistory.functions.php:676 user/adddefensesheet.php:136
 #: user/adddefensesheet.php:141 user/adddefensesheet.php:167
 #: user/adddefensesheet.php:176
 msgid "Defence"
@@ -1711,14 +1723,14 @@ msgid "Defence sheet saved"
 msgstr "Hoja de Defensa guardada"
 
 #: defensestatus.php:82 defensestatus.php:84 gameplay.php:718 gameplay.php:741
-#: teamcard.php:127 teamcard.php:432 teamcard.php:523
+#: teamcard.php:127 teamcard.php:437 teamcard.php:528
 #: cust/wfdf/pdfscoresheet.php:252 lib/common.functions.php:1696
-#: lib/scoresheethistory.functions.php:669 user/scoresheethistory.php:517
+#: lib/scoresheethistory.functions.php:670 user/scoresheethistory.php:517
 #: user/scoresheethistory.php:685
 msgid "Defences"
 msgstr "Defensas"
 
-#: lib/scoresheethistory.functions.php:664
+#: lib/scoresheethistory.functions.php:665
 #, php-format
 msgid "Defences removed: %d"
 msgstr "Defensas eliminadas: %d"
@@ -1733,8 +1745,8 @@ msgstr "Jugadas defensivas"
 msgid "Delete"
 msgstr "Borrar"
 
-#: scorekeeper/addcomment.php:39 spiritkeeper/editgame.php:117
-#: spiritkeeper/submitsotg.php:94 user/addscoresheet.php:711
+#: scorekeeper/addcomment.php:39 spiritkeeper/editgame.php:119
+#: spiritkeeper/submitsotg.php:94 user/addscoresheet.php:725
 #: user/addspirit.php:29
 msgid "Delete comment"
 msgstr "Eliminar comentario"
@@ -1761,7 +1773,7 @@ msgstr ""
 msgid "Delete events"
 msgstr "Eliminar eventos"
 
-#: scorekeeper/addscoresheet.php:324 scorekeeper/deletescore.php:33
+#: scorekeeper/addscoresheet.php:301 scorekeeper/deletescore.php:33
 msgid "Delete goal"
 msgstr "Eliminar gol"
 
@@ -1770,7 +1782,7 @@ msgstr "Eliminar gol"
 msgid "Delete image"
 msgstr "Eliminar imagen"
 
-#: scorekeeper/deletescore.php:22 user/addscoresheet.php:834
+#: scorekeeper/deletescore.php:22 user/addscoresheet.php:867
 msgid "Delete last goal"
 msgstr "Eliminar último gol"
 
@@ -1900,10 +1912,10 @@ msgstr "Descartar"
 msgid "Disqualified"
 msgstr "Descalificado"
 
-#: clubcard.php:147 clubcard.php:173 countrycard.php:32 countrycard.php:86
+#: clubcard.php:148 clubcard.php:172 countrycard.php:32 countrycard.php:86
 #: countrycard.php:94 games.php:257 playercard.php:255 playercard.php:334
-#: playercard.php:435 playercard.php:506 teamcard.php:200 teamcard.php:420
-#: teamcard.php:621 teamcard.php:820 teams.php:189 admin/accreditation.php:195
+#: playercard.php:435 playercard.php:506 teamcard.php:205 teamcard.php:425
+#: teamcard.php:626 teamcard.php:825 teams.php:189 admin/accreditation.php:195
 #: admin/accreditation.php:257 admin/addseasonpools.php:252
 #: admin/addseasonpools.php:270 admin/addseasonteams.php:174
 #: admin/dbequalize.php:210 admin/dbequalize.php:249 admin/dbequalize.php:290
@@ -1914,7 +1926,7 @@ msgstr "Descalificado"
 #: admin/spirit.php:541 admin/stats.php:138 admin/tdtools.php:24
 #: admin/tdtools.php:60 cust/bula/pdfscoresheet.php:73
 #: cust/default/pdfscoresheet.php:69 cust/gummis/pdfscoresheet.php:71
-#: cust/slkl/pdfscoresheet.php:69 cust/wfdf/pdfscoresheet.php:281
+#: cust/slkl/pdfscoresheet.php:70 cust/wfdf/pdfscoresheet.php:281
 #: cust/wfdf/pdfscoresheet.php:1604 cust/windmill/pdfscoresheet.php:73
 #: lib/search.functions.php:37 lib/search.functions.php:71
 #: lib/search.functions.php:79 lib/search.functions.php:113
@@ -2160,7 +2172,7 @@ msgstr "Insertar y exportar"
 msgid "Embedding Ultiorganizer into other pages"
 msgstr "Incrustar Ultiorganizer en otras páginas"
 
-#: scorekeeper/addscoresheet.php:312 scorekeeper/endgame.php:83
+#: scorekeeper/addscoresheet.php:289 scorekeeper/endgame.php:83
 msgid "End game"
 msgstr "Finalizar el juego"
 
@@ -2234,7 +2246,7 @@ msgstr ""
 "Ingrese la referencia del juego. # en la hoja de espíritu de papel para un "
 "enlace directo: "
 
-#: scorekeeper/addscoresheet.php:358 user/adddefensesheet.php:194
+#: scorekeeper/addscoresheet.php:335 user/adddefensesheet.php:194
 #: user/adddefensesheet.php:197 user/addscoresheet.php:673
 #: user/addscoresheet.php:676
 msgid "Enter the players for this game."
@@ -2256,14 +2268,14 @@ msgstr "Error: No se pudo guardar el resultado."
 msgid "Error: unknown event."
 msgstr "Error: evento desconocido."
 
-#: lib/game.functions.php:3102
+#: lib/game.functions.php:3143
 #, php-format
 msgid "Errors: %s."
 msgstr "Errores: %s."
 
-#: clubcard.php:173 countrycard.php:86 countrycard.php:94 menufunctions.php:681
-#: playercard.php:255 playercard.php:435 statistics.php:50 statistics.php:103
-#: statistics.php:269 teamcard.php:419 teamcard.php:620
+#: clubcard.php:172 countrycard.php:86 countrycard.php:94 menufunctions.php:681
+#: playercard.php:255 playercard.php:435 statistics.php:51 statistics.php:104
+#: statistics.php:289 teamcard.php:424 teamcard.php:625
 #: admin/accreditation.php:136 admin/addreservation.php:196
 #: admin/addseasons.php:246 admin/apitokens.php:134 admin/dbequalize.php:249
 #: admin/dbequalize.php:290 admin/dbequalize.php:310 admin/privacyplayer.php:86
@@ -2352,11 +2364,11 @@ msgstr "Responsable del evento"
 msgid "Event statistics"
 msgstr "Estadísticas del evento"
 
-#: lib/scoresheethistory.functions.php:794
+#: lib/scoresheethistory.functions.php:795
 msgid "Event statistics have already been computed."
 msgstr "Las estadísticas del evento ya se han calculado."
 
-#: statistics.php:81 statistics.php:292
+#: statistics.php:82 statistics.php:312
 msgid "Event statistics have not yet been computed"
 msgstr "Las estadísticas del evento aún no se han calculado"
 
@@ -2368,7 +2380,7 @@ msgstr "El evento a exportar no existe"
 msgid "Event to replace doesn't exist"
 msgstr "El evento a reemplazar no existe"
 
-#: playercard.php:334 playercard.php:506 teamcard.php:512 teamcard.php:709
+#: playercard.php:334 playercard.php:506 teamcard.php:517 teamcard.php:714
 msgid "Event type"
 msgstr "Tipo de evento"
 
@@ -2376,7 +2388,7 @@ msgstr "Tipo de evento"
 msgid "Event users"
 msgstr "Usuarios del evento"
 
-#: menufunctions.php:391 menufunctions.php:597 playerlist.php:34
+#: menufunctions.php:391 menufunctions.php:597 playerlist.php:37
 #: admin/seasons.php:11 admin/seasons.php:86 admin/seasonstats.php:23
 msgid "Events"
 msgstr "Eventos"
@@ -2490,7 +2502,7 @@ msgstr ""
 msgid "Female"
 msgstr "Femenino"
 
-#: scorekeeper/auth.php:246
+#: scorekeeper/auth.php:266
 msgid "Female-matching player pulls"
 msgstr "Saca una persona de la categoría femenina"
 
@@ -2500,13 +2512,13 @@ msgstr "Obtener coordenadas"
 
 #: games.php:258 cust/bula/pdfscoresheet.php:74 cust/default/pdfschedule.php:87
 #: cust/default/pdfschedule.php:215 cust/default/pdfscoresheet.php:70
-#: cust/gummis/pdfscoresheet.php:72 cust/slkl/pdfscoresheet.php:70
+#: cust/gummis/pdfscoresheet.php:72 cust/slkl/pdfscoresheet.php:71
 #: cust/wfdf/pdfschedule.php:178 cust/wfdf/pdfschedule.php:312
 #: cust/wfdf/pdfscoresheet.php:280 cust/windmill/pdfscoresheet.php:74
 #: lib/reservation.functions.php:30 lib/reservation.functions.php:36
 #: lib/search.functions.php:302 lib/search.functions.php:374
 #: lib/timetable.functions.php:574 user/adddefensesheet.php:213
-#: user/addscoresheet.php:693
+#: user/addscoresheet.php:707
 msgid "Field"
 msgstr "Campo"
 
@@ -2528,12 +2540,12 @@ msgid "Fields"
 msgstr "Campos"
 
 #: lib/club.functions.php:211 lib/player.functions.php:1186
-#: lib/season.functions.php:1596 lib/team.functions.php:1442
+#: lib/season.functions.php:1596 lib/team.functions.php:1443
 msgid "File is not supported image format"
 msgstr "El archivo no es un formato de imagen compatible"
 
 #: lib/club.functions.php:203 lib/player.functions.php:1178
-#: lib/season.functions.php:1591 lib/team.functions.php:1434
+#: lib/season.functions.php:1591 lib/team.functions.php:1435
 msgid "File is too large"
 msgstr "El archivo es demasiado grande"
 
@@ -2551,33 +2563,33 @@ msgstr "Complete la información de registro en los campos a continuación."
 
 #: scorekeeper/gameplay.php:72 user/adddefensesheet.php:325
 #: user/addscoresheet.php:13 user/addscoresheet.php:79
-#: user/addscoresheet.php:837
+#: user/addscoresheet.php:870
 msgid "Fill in the scoresheet"
 msgstr "Rellenar hoja de puntuación"
 
-#: cust/default/pdfscoresheet.php:253 cust/slkl/pdfscoresheet.php:217
+#: cust/default/pdfscoresheet.php:253 cust/slkl/pdfscoresheet.php:220
 msgid "Filling instructions:"
 msgstr "Instrucciones de llenado:"
 
-#: lib/scoresheethistory.functions.php:565 user/scoresheethistory.php:238
+#: lib/scoresheethistory.functions.php:566 user/scoresheethistory.php:238
 msgid "Final"
 msgstr "Final"
 
-#: scorekeeper/addresult.php:124 scorekeeper/addscoresheet.php:297
+#: scorekeeper/addresult.php:124 scorekeeper/addscoresheet.php:274
 #: scorekeeper/endgame.php:87
 msgid "Final result"
 msgstr "Resultado final"
 
-#: user/addresult.php:36 user/addscoresheet.php:623
+#: user/addresult.php:36 user/addscoresheet.php:636
 #, php-format
 msgid "Final result saved: %s - %s."
 msgstr "Resultado final guardado: %s - %s."
 
 #: cust/bula/pdfscoresheet.php:622 cust/default/pdfscoresheet.php:678
-#: cust/gummis/pdfscoresheet.php:721 cust/slkl/pdfscoresheet.php:619
+#: cust/gummis/pdfscoresheet.php:721 cust/slkl/pdfscoresheet.php:633
 #: cust/wfdf/pdfscoresheet.php:1079 cust/wfdf/pdfscoresheet.php:1188
 #: cust/wfdf/pdfscoresheet.php:1376 cust/windmill/pdfscoresheet.php:623
-#: user/adddefensesheet.php:305 user/addscoresheet.php:784
+#: user/adddefensesheet.php:305 user/addscoresheet.php:850
 msgid "Final score"
 msgstr "Puntuación final"
 
@@ -2619,12 +2631,12 @@ msgstr "Clasificación final borrada."
 msgid "Final standings saved."
 msgstr "Clasificación final guardada."
 
-#: cust/slkl/head.php:23 cust/slkl/pdfscoresheet.php:53
-#: cust/slkl/pdfscoresheet.php:129
+#: cust/slkl/head.php:23 cust/slkl/pdfscoresheet.php:54
+#: cust/slkl/pdfscoresheet.php:132
 msgid "Finnish Flying Disc Association"
 msgstr "Asociación Finlandesa de Disco Volador"
 
-#: statistics.php:103
+#: statistics.php:104
 msgid "First"
 msgstr "Primero"
 
@@ -2636,7 +2648,7 @@ msgstr "Primer nombre"
 
 #: cust/default/pdfscoresheet.php:524 cust/slkl/pdfscoresheet.php:502
 #: cust/wfdf/pdfscoresheet.php:401 scorekeeper/addfirstoffence.php:44
-#: scorekeeper/addscoresheet.php:479
+#: scorekeeper/addscoresheet.php:456
 msgid "First offence"
 msgstr "Inicia a la ofensiva"
 
@@ -2684,7 +2696,7 @@ msgstr ""
 "Para los nuevos jugadores agregados, se debe anotar la identificación de "
 "acreditación o la fecha de nacimiento."
 
-#: admin/editgame.php:240 lib/scoresheethistory.functions.php:645
+#: admin/editgame.php:240 lib/scoresheethistory.functions.php:646
 #: user/scoresheethistory.php:495
 msgid "Forfeit"
 msgstr "Forfeit"
@@ -2721,7 +2733,7 @@ msgstr "Faltas y Contacto Físico (nuestro)"
 msgid "Fouls and Body Contact (theirs)"
 msgstr "Faltas y Contacto Físico (de ellos)"
 
-#: clubcard.php:62
+#: clubcard.php:63
 msgid "Founded"
 msgstr "Fundado"
 
@@ -2774,21 +2786,21 @@ msgstr "Portada"
 msgid "Fullscreen"
 msgstr "Pantalla completa"
 
-#: teamcard.php:429 teamcard.php:520 teamcard.php:630 teamcard.php:717
+#: teamcard.php:434 teamcard.php:525 teamcard.php:635 teamcard.php:722
 msgid "GA Avg."
 msgstr "GC Avg."
 
-#: teamcard.php:427 teamcard.php:518 teamcard.php:628 teamcard.php:715
+#: teamcard.php:432 teamcard.php:523 teamcard.php:633 teamcard.php:720
 msgid "GF Avg."
 msgstr "GF Avg."
 
-#: gamecard.php:145 poolstatus.php:698 poolstatus.php:853
+#: gamecard.php:145 poolstatus.php:614 poolstatus.php:763
 #: admin/accreditation.php:96 admin/accreditation.php:117
 #: admin/accreditation.php:137 admin/editgame.php:29
 #: admin/scorekeepinglinks.php:127 admin/seasonscoresheethistory.php:54
 #: admin/spirit.php:366 admin/tdtools.php:90 cust/bula/pdfscoresheet.php:248
 #: cust/default/pdfscoresheet.php:287 cust/fpudd/pdfscoresheet.php:282
-#: cust/gummis/pdfscoresheet.php:273 cust/slkl/pdfscoresheet.php:251
+#: cust/gummis/pdfscoresheet.php:273 cust/slkl/pdfscoresheet.php:254
 #: cust/wfdf/pdfscoresheet.php:659 cust/wfdf/pdfscoresheet.php:1586
 #: cust/windmill/pdfscoresheet.php:249 lib/search.functions.php:865
 #: plugins/playoff_designer.php:68
@@ -2798,7 +2810,7 @@ msgstr "Juego"
 #: cust/bula/pdfscoresheet.php:70 cust/bula/pdfscoresheet.php:263
 #: cust/default/pdfscoresheet.php:66 cust/fpudd/pdfscoresheet.php:297
 #: cust/gummis/pdfscoresheet.php:68 cust/gummis/pdfscoresheet.php:283
-#: cust/slkl/pdfscoresheet.php:66 cust/wfdf/pdfscoresheet.php:283
+#: cust/slkl/pdfscoresheet.php:67 cust/wfdf/pdfscoresheet.php:283
 #: cust/wfdf/pdfscoresheet.php:674 cust/windmill/pdfscoresheet.php:70
 #: cust/windmill/pdfscoresheet.php:264
 msgid "Game #"
@@ -2838,8 +2850,8 @@ msgstr "Reconocimiento del juego"
 msgid "Game card"
 msgstr "Ficha de juego"
 
-#: lib/scoresheethistory.functions.php:617 scorekeeper/addscoresheet.php:337
-#: scorekeeper/auth.php:165 timekeeper/index.php:162 timekeeper/index.php:186
+#: lib/scoresheethistory.functions.php:617 scorekeeper/addscoresheet.php:314
+#: scorekeeper/auth.php:185 timekeeper/index.php:162 timekeeper/index.php:186
 #: user/scoresheethistory.php:504
 msgid "Game clock"
 msgstr "Reloj de juego"
@@ -2852,7 +2864,7 @@ msgstr "Límites del reloj de juego"
 msgid "Game events"
 msgstr "Eventos del juego"
 
-#: lib/scoresheethistory.functions.php:705
+#: lib/scoresheethistory.functions.php:706
 #, php-format
 msgid "Game events removed: %d"
 msgstr "Eventos del juego eliminados: %d"
@@ -2866,7 +2878,7 @@ msgstr ""
 msgid "Game has"
 msgstr "El juego tiene"
 
-#: gameplay.php:699 teamcard.php:812 lib/timetable.functions.php:693
+#: gameplay.php:699 teamcard.php:817 lib/timetable.functions.php:693
 msgid "Game history"
 msgstr "Historial del juego"
 
@@ -2901,12 +2913,12 @@ msgid "Game not started yet."
 msgstr "El juego aún no ha comenzado."
 
 #: gameplay.php:686 lib/scoresheethistory.functions.php:700
-#: scorekeeper/addcomment.php:28 scorekeeper/addscoresheet.php:481
+#: scorekeeper/addcomment.php:28 scorekeeper/addscoresheet.php:458
 #: user/addscoresheet.php:718
 msgid "Game note"
 msgstr "Nota del juego"
 
-#: lib/scoresheethistory.functions.php:696
+#: lib/scoresheethistory.functions.php:697
 msgid "Game note removed"
 msgstr "Nota del juego eliminada"
 
@@ -2915,7 +2927,7 @@ msgstr "Nota del juego eliminada"
 msgid "Game official"
 msgstr "Anotador del juego"
 
-#: scorekeeper/addresult.php:126 scorekeeper/addscoresheet.php:299
+#: scorekeeper/addresult.php:126 scorekeeper/addscoresheet.php:276
 #: user/addscoresheet.php:861
 msgid "Game ongoing"
 msgstr "Juego en curso"
@@ -2924,7 +2936,7 @@ msgstr "Juego en curso"
 msgid "Game ongoing, update scores"
 msgstr "Juego en curso, actualizar puntuaciones"
 
-#: user/addresult.php:52 user/addscoresheet.php:617
+#: user/addresult.php:52 user/addscoresheet.php:630
 #, php-format
 msgid "Game ongoing. Current score: %s - %s."
 msgstr "Juego en curso. Puntuación actual: %s - %s."
@@ -2959,7 +2971,7 @@ msgstr "Resultado del juego %s - ¡%s actualizado!"
 msgid "Game rounds"
 msgstr "Rondas de juego"
 
-#: user/addscoresheet.php:684 user/respgames.php:26
+#: user/addscoresheet.php:698 user/respgames.php:26
 msgid "Game scoresheet"
 msgstr "Hoja de puntuación del juego"
 
@@ -2985,9 +2997,9 @@ msgstr "Configuración de inicio del juego"
 msgid "Game statistics"
 msgstr "Estadísticas del juego"
 
-#: gameplay.php:34 gameplay.php:47 poolstatus.php:906
+#: gameplay.php:34 gameplay.php:47 poolstatus.php:816
 #: lib/timetable.functions.php:704 scorekeeper/gameplay.php:57
-#: user/addscoresheet.php:637 user/respgames.php:199
+#: user/addscoresheet.php:650 user/respgames.php:199
 msgid "Gameplay"
 msgstr "Juego"
 
@@ -2995,14 +3007,14 @@ msgstr "Juego"
 msgid "Gameplay summary"
 msgstr "Resumen del juego"
 
-#: clubcard.php:159 clubcard.php:188 countrycard.php:44 countrycard.php:71
+#: clubcard.php:160 clubcard.php:186 countrycard.php:44 countrycard.php:71
 #: defensestatus.php:76 defensestatus.php:78 gamecard.php:231 gamecard.php:237
 #: menufunctions.php:520 menufunctions.php:558 menufunctions.php:686
-#: menufunctions.php:709 playerlist.php:35 poolstatus.php:160
+#: menufunctions.php:709 playerlist.php:38 poolstatus.php:160
 #: poolstatus.php:186 poolstatus.php:237 poolstatus.php:253 poolstatus.php:298
 #: seriesstatus.php:308 seriesstatus.php:328 seriesstatus.php:350
 #: spiritstatus.php:109 spiritstatus.php:111 teamcard.php:123 teamcard.php:168
-#: teamcard.php:280 teams.php:127 teams.php:179 teams.php:400
+#: teamcard.php:285 teams.php:127 teams.php:179 teams.php:400
 #: admin/accreditation.php:195 admin/accreditation.php:257
 #: admin/addseasons.php:302 admin/editstanding.php:66 admin/poolgames.php:18
 #: admin/poolgames.php:22 admin/reservations.php:146 admin/seasonadmin.php:98
@@ -3084,12 +3096,12 @@ msgstr ""
 "Obtenga archivos codificados en UTF-8 separados por comas haciendo clic en "
 "los enlaces siguientes."
 
-#: teamcard.php:316 admin/spirit.php:49 admin/spirit.php:108
+#: teamcard.php:321 admin/spirit.php:49 admin/spirit.php:108
 #: admin/spirit.php:157 admin/spirit.php:285
 msgid "Given by"
 msgstr "Otorgado por"
 
-#: teamcard.php:360 admin/spirit.php:48 admin/spirit.php:107
+#: teamcard.php:365 admin/spirit.php:48 admin/spirit.php:107
 #: admin/spirit.php:156 admin/spirit.php:284 user/addspirit.php:248
 msgid "Given for"
 msgstr "Otorgado para"
@@ -3108,7 +3120,7 @@ msgstr "Ir arriba"
 
 #: gameplay.php:273 cust/bula/pdfscoresheet.php:596
 #: cust/default/pdfscoresheet.php:616 cust/gummis/pdfscoresheet.php:665
-#: cust/slkl/pdfscoresheet.php:592 cust/wfdf/pdfscoresheet.php:1235
+#: cust/slkl/pdfscoresheet.php:597 cust/wfdf/pdfscoresheet.php:1235
 #: cust/windmill/pdfscoresheet.php:597
 msgid "Goal"
 msgstr "Goal"
@@ -3117,12 +3129,12 @@ msgstr "Goal"
 msgid "Goal difference"
 msgstr "Diferencia de goles"
 
-#: scorekeeper/addhalftime.php:75 scorekeeper/addscoresheet.php:431
+#: scorekeeper/addhalftime.php:79 scorekeeper/addscoresheet.php:408
 msgid "Goal time"
 msgstr "Tiempo de gol"
 
 #: gamecard.php:251 gamecard.php:257 gameplay.php:150 gameplay.php:171
-#: gameplay.php:563 playerlist.php:37 poolstatus.php:161 poolstatus.php:187
+#: gameplay.php:563 playerlist.php:40 poolstatus.php:161 poolstatus.php:187
 #: poolstatus.php:302 seriesstatus.php:309 teamcard.php:125 teamcard.php:170
 #: ext/poolscoreboard.php:42 ext/teamscoreboard.php:57
 #: lib/common.functions.php:1689
@@ -3133,7 +3145,7 @@ msgstr "Goles"
 msgid "Goals against"
 msgstr "Goles en contra"
 
-#: teamcard.php:429 teamcard.php:520 teamcard.php:630 teamcard.php:717
+#: teamcard.php:434 teamcard.php:525 teamcard.php:635 teamcard.php:722
 msgid "Goals against avg."
 msgstr "Goles en contra avg."
 
@@ -3145,7 +3157,7 @@ msgstr "Los goles se registran sin tiempos."
 msgid "Goals for"
 msgstr "Goles a favor"
 
-#: teamcard.php:427 teamcard.php:518 teamcard.php:628 teamcard.php:715
+#: teamcard.php:432 teamcard.php:523 teamcard.php:633 teamcard.php:720
 msgid "Goals for avg."
 msgstr "Goles a favor avg."
 
@@ -3169,7 +3181,7 @@ msgstr "Los goles deben eliminarse antes de eliminar al equipo"
 msgid "Goals scored"
 msgstr "Goles marcados"
 
-#: statistics.php:50 statistics.php:269 lib/pool.functions.php:299
+#: statistics.php:51 statistics.php:289 lib/pool.functions.php:299
 #: lib/standings.functions.php:947
 msgid "Gold"
 msgstr "Oro"
@@ -3207,10 +3219,10 @@ msgstr "Gomitas"
 #: gameplay.php:293 admin/addseasonpools.php:410 admin/addserieformats.php:144
 #: lib/scoresheethistory.functions.php:627
 #: lib/scoresheethistory.functions.php:629 lib/timekeeper.functions.php:17
-#: lib/timekeeper.functions.php:37 scorekeeper/addscoresheet.php:285
-#: scorekeeper/addscoresheet.php:475 scorekeeper/endgame.php:109
-#: scorekeeper/gameplay.php:81 timekeeper/index.php:46
-#: user/addscoresheet.php:329
+#: lib/timekeeper.functions.php:37 scorekeeper/addhalftime.php:72
+#: scorekeeper/addscoresheet.php:262 scorekeeper/addscoresheet.php:452
+#: scorekeeper/endgame.php:109 scorekeeper/gameplay.php:81
+#: timekeeper/index.php:46 user/addscoresheet.php:329
 msgid "Halftime"
 msgstr "Medio tiempo"
 
@@ -3219,7 +3231,7 @@ msgid "Halftime at point"
 msgstr "Medio tiempo al gol"
 
 #: lib/game.functions.php:936 lib/timekeeper.functions.php:47
-#: scorekeeper/addscoresheet.php:476 timekeeper/index.php:65
+#: scorekeeper/addscoresheet.php:453 timekeeper/index.php:65
 #: user/scoresheethistory.php:486
 msgid "Halftime cap"
 msgstr "Límite del medio tiempo"
@@ -3228,22 +3240,22 @@ msgstr "Límite del medio tiempo"
 msgid "Halftime cap reached"
 msgstr "Se alcanzó el límite del medio tiempo"
 
-#: user/adddefensesheet.php:294 user/addscoresheet.php:770
+#: user/adddefensesheet.php:294 user/addscoresheet.php:836
 #: user/scoresheethistory.php:463
 msgid "Halftime ended at"
 msgstr "El medio tiempo terminó a las"
 
 #: cust/bula/pdfscoresheet.php:89 cust/gummis/pdfscoresheet.php:87
-#: cust/windmill/pdfscoresheet.php:89 scorekeeper/addhalftime.php:69
-#: scorekeeper/addscoresheet.php:287
+#: cust/windmill/pdfscoresheet.php:89 scorekeeper/addhalftime.php:72
+#: scorekeeper/addscoresheet.php:264
 msgid "Halftime ends"
 msgstr "Termina el medio tiempo"
 
-#: cust/default/pdfscoresheet.php:81 cust/slkl/pdfscoresheet.php:81
+#: cust/default/pdfscoresheet.php:81 cust/slkl/pdfscoresheet.php:85
 msgid "Halftime ends (time)"
 msgstr "Fin de medio tiempo"
 
-#: scorekeeper/addhalftime.php:83
+#: scorekeeper/addhalftime.php:87
 msgid "Halftime ends at"
 msgstr "El medio tiempo termina a las"
 
@@ -3308,12 +3320,12 @@ msgstr "Más alto que"
 msgid "Highlighted: the last change falls outside the scheduled day."
 msgstr "Resaltado: el último cambio está fuera del día programado."
 
-#: teamcard.php:282
+#: teamcard.php:287
 msgid "Historical avg"
 msgstr "Promedio histórico"
 
-#: clubcard.php:171 countrycard.php:84 playercard.php:250 playercard.php:430
-#: teamcard.php:412 teamcard.php:613
+#: clubcard.php:170 countrycard.php:84 playercard.php:250 playercard.php:430
+#: teamcard.php:417 teamcard.php:618
 msgid "History"
 msgstr "Histórico"
 
@@ -3324,18 +3336,18 @@ msgstr "Histórico"
 #: cust/default/pdfscoresheet.php:613 cust/default/pdfscoresheet.php:647
 #: cust/gummis/pdfscoresheet.php:538 cust/gummis/pdfscoresheet.php:568
 #: cust/gummis/pdfscoresheet.php:641 cust/gummis/pdfscoresheet.php:662
-#: cust/gummis/pdfscoresheet.php:693 cust/slkl/pdfscoresheet.php:441
-#: cust/slkl/pdfscoresheet.php:474 cust/slkl/pdfscoresheet.php:565
-#: cust/slkl/pdfscoresheet.php:589 cust/wfdf/pdfscoresheet.php:96
+#: cust/gummis/pdfscoresheet.php:693 cust/slkl/pdfscoresheet.php:444
+#: cust/slkl/pdfscoresheet.php:477 cust/slkl/pdfscoresheet.php:567
+#: cust/slkl/pdfscoresheet.php:594 cust/wfdf/pdfscoresheet.php:96
 #: cust/wfdf/pdfscoresheet.php:320 cust/wfdf/pdfscoresheet.php:428
 #: cust/windmill/pdfscoresheet.php:452 cust/windmill/pdfscoresheet.php:483
 #: cust/windmill/pdfscoresheet.php:569 cust/windmill/pdfscoresheet.php:594
 #: user/adddefensesheet.php:245 user/adddefensesheet.php:358
-#: user/addscoresheet.php:652
+#: user/addscoresheet.php:666
 msgid "Home"
 msgstr "Local"
 
-#: lib/scoresheethistory.functions.php:658
+#: lib/scoresheethistory.functions.php:659
 msgid "Home and away teams swapped"
 msgstr "Equipos local y visitante intercambiados"
 
@@ -3345,9 +3357,9 @@ msgstr "Pausas de espíritu local"
 
 #: admin/editgame.php:156 cust/bula/pdfscoresheet.php:71
 #: cust/default/pdfscoresheet.php:67 cust/gummis/pdfscoresheet.php:69
-#: cust/slkl/pdfscoresheet.php:67 cust/windmill/pdfscoresheet.php:71
-#: lib/scoresheethistory.functions.php:716 plugins/playoff_designer.php:73
-#: user/adddefensesheet.php:209 user/addscoresheet.php:689
+#: cust/slkl/pdfscoresheet.php:68 cust/windmill/pdfscoresheet.php:71
+#: lib/scoresheethistory.functions.php:717 plugins/playoff_designer.php:73
+#: user/adddefensesheet.php:209 user/addscoresheet.php:703
 msgid "Home team"
 msgstr "Equipo local"
 
@@ -3355,7 +3367,7 @@ msgstr "Equipo local"
 msgid "Home team assignment"
 msgstr "Asignación del equipo local"
 
-#: admin/editgame.php:230 lib/scoresheethistory.functions.php:640
+#: admin/editgame.php:230 lib/scoresheethistory.functions.php:641
 #: user/scoresheethistory.php:205
 msgid "Home team forfeited"
 msgstr "Equipo local forfeit"
@@ -3370,7 +3382,7 @@ msgstr ""
 msgid "Home team is game responsible"
 msgstr "El equipo local es responsable del juego"
 
-#: clubcard.php:67 menufunctions.php:286 menufunctions.php:292
+#: clubcard.php:68 menufunctions.php:286 menufunctions.php:292
 #: lib/url.functions.php:128
 msgid "Homepage"
 msgstr "Página principal"
@@ -3443,7 +3455,7 @@ msgstr ""
 
 #: lib/club.functions.php:234 lib/player.functions.php:1209
 #: lib/season.functions.php:1624 lib/season.functions.php:1628
-#: lib/team.functions.php:1466
+#: lib/team.functions.php:1467
 msgid "Image upload failed because the server could not process the image."
 msgstr ""
 "La carga de la imagen falló porque el servidor no pudo procesar la imagen."
@@ -3486,7 +3498,7 @@ msgstr ""
 msgid "In"
 msgstr "En"
 
-#: user/adddefensesheet.php:327 user/addscoresheet.php:839
+#: user/adddefensesheet.php:327 user/addscoresheet.php:872
 msgid ""
 "In addition to the Tab key, you can use the + key to move between fields and "
 "the Enter key to select a radio button."
@@ -3511,8 +3523,8 @@ msgstr "Cancha cubierta"
 #: cust/default/pdfscoresheet.php:195 cust/default/pdfscoresheet.php:205
 #: cust/default/pdfscoresheet.php:303 cust/fpudd/pdfscoresheet.php:298
 #: cust/gummis/pdfscoresheet.php:173 cust/gummis/pdfscoresheet.php:183
-#: cust/gummis/pdfscoresheet.php:284 cust/slkl/pdfscoresheet.php:159
-#: cust/slkl/pdfscoresheet.php:169 cust/slkl/pdfscoresheet.php:267
+#: cust/gummis/pdfscoresheet.php:284 cust/slkl/pdfscoresheet.php:162
+#: cust/slkl/pdfscoresheet.php:172 cust/slkl/pdfscoresheet.php:270
 #: cust/wfdf/pdfscoresheet.php:675 cust/windmill/pdfscoresheet.php:144
 #: cust/windmill/pdfscoresheet.php:154 cust/windmill/pdfscoresheet.php:265
 #: scorekeeper/addplayerlists.php:171 user/addplayerlists.php:304
@@ -3524,7 +3536,7 @@ msgstr "Info"
 msgid "Initial moves"
 msgstr "Movimientos iniciales"
 
-#: user/adddefensesheet.php:333 user/addscoresheet.php:841
+#: user/adddefensesheet.php:333 user/addscoresheet.php:874
 msgid "Input XX as the assist in Callahan goals"
 msgstr "Ingrese XX como asistencia en los goles de Callahan"
 
@@ -3687,7 +3699,7 @@ msgstr ""
 "Nombre de usuario o contraseña no válidos. Comuníquese con el administrador "
 "del sistema si necesita restablecer su contraseña."
 
-#: cust/default/pdfscoresheet.php:302 cust/slkl/pdfscoresheet.php:266
+#: cust/default/pdfscoresheet.php:302 cust/slkl/pdfscoresheet.php:269
 #: scorekeeper/addplayerlists.php:170 user/addplayerlists.php:304
 #: user/addplayerlists.php:383
 msgid "Jersey"
@@ -3698,7 +3710,7 @@ msgid "Jersey number"
 msgstr "Número de camiseta"
 
 #: cust/bula/pdfscoresheet.php:589 cust/default/pdfscoresheet.php:609
-#: cust/gummis/pdfscoresheet.php:658 cust/slkl/pdfscoresheet.php:585
+#: cust/gummis/pdfscoresheet.php:658 cust/slkl/pdfscoresheet.php:590
 #: cust/windmill/pdfscoresheet.php:590
 msgid "Jersey numbers"
 msgstr "Números de camiseta"
@@ -3739,7 +3751,7 @@ msgstr "Etiqueta"
 msgid "Language"
 msgstr "Idioma"
 
-#: user/addscoresheet.php:847
+#: user/addscoresheet.php:880
 #, php-format
 msgid "Last changed: %s"
 msgstr "Último cambio: %s"
@@ -3762,7 +3774,7 @@ msgstr "Apellido"
 msgid "Last used"
 msgstr "Último usado"
 
-#: clubcard.php:205 statistics.php:138 statistics.php:166 statistics.php:209
+#: clubcard.php:215 statistics.php:139 statistics.php:167 statistics.php:210
 msgid "Latest event / team"
 msgstr "Último evento / equipo"
 
@@ -3955,7 +3967,7 @@ msgstr "Longitud"
 msgid "Loser"
 msgstr "Perdedor"
 
-#: poolstatus.php:948
+#: poolstatus.php:858
 msgid "Losers continue in:"
 msgstr "Los perdedores continúan en:"
 
@@ -3996,7 +4008,7 @@ msgstr "Hacer regla de transferencia"
 msgid "Male"
 msgstr "Masculino"
 
-#: scorekeeper/auth.php:246
+#: scorekeeper/auth.php:266
 msgid "Male-matching player pulls"
 msgstr "Saca una persona de la categoría masculina"
 
@@ -4014,7 +4026,7 @@ msgstr ""
 msgid "Manage moves"
 msgstr "Gestionar movimientos"
 
-#: scorekeeper/addscoresheet.php:338
+#: scorekeeper/addscoresheet.php:315
 msgid "Manual time entry"
 msgstr "Entrada manual de tiempo"
 
@@ -4038,7 +4050,7 @@ msgstr "Acreditación masiva"
 msgid "Mass input"
 msgstr "Entrada masiva"
 
-#: lib/scoresheethistory.functions.php:702
+#: lib/scoresheethistory.functions.php:703
 msgid "Media added"
 msgstr "Medio añadido"
 
@@ -4046,7 +4058,7 @@ msgstr "Medio añadido"
 msgid "Media owner"
 msgstr "Propietario del medio"
 
-#: lib/scoresheethistory.functions.php:702
+#: lib/scoresheethistory.functions.php:703
 msgid "Media removed"
 msgstr "Medio eliminado"
 
@@ -4100,7 +4112,7 @@ msgid "Missing and duplicate shirt numbers"
 msgstr "Números de camiseta faltantes y duplicados"
 
 #: lib/club.functions.php:215 lib/player.functions.php:1190
-#: lib/season.functions.php:1600 lib/team.functions.php:1446
+#: lib/season.functions.php:1600 lib/team.functions.php:1447
 msgid "Missing image processing support on the server."
 msgstr "Falta soporte de procesamiento de imágenes en el servidor."
 
@@ -4231,9 +4243,9 @@ msgstr "Mutuo"
 msgid "NOTICE"
 msgstr "AVISO"
 
-#: clubcard.php:205 gameplay.php:150 gameplay.php:170 gameplay.php:718
-#: gameplay.php:740 playerlist.php:33 register.php:120 statistics.php:138
-#: statistics.php:166 statistics.php:209 teamcard.php:122 teamcard.php:167
+#: clubcard.php:215 gameplay.php:150 gameplay.php:170 gameplay.php:718
+#: gameplay.php:740 playerlist.php:36 register.php:120 statistics.php:139
+#: statistics.php:167 statistics.php:210 teamcard.php:122 teamcard.php:167
 #: admin/addlocations.php:147 admin/addseasonlinks.php:64
 #: admin/addseasonpools.php:214 admin/addseasonpools.php:247
 #: admin/addseasonpools.php:387 admin/addseasons.php:119
@@ -4255,8 +4267,8 @@ msgstr "AVISO"
 #: cust/default/pdfscoresheet.php:300 cust/fpudd/pdfscoresheet.php:193
 #: cust/fpudd/pdfscoresheet.php:295 cust/gummis/pdfscoresheet.php:171
 #: cust/gummis/pdfscoresheet.php:181 cust/gummis/pdfscoresheet.php:281
-#: cust/slkl/pdfscoresheet.php:156 cust/slkl/pdfscoresheet.php:166
-#: cust/slkl/pdfscoresheet.php:264 cust/wfdf/pdfscoresheet.php:672
+#: cust/slkl/pdfscoresheet.php:159 cust/slkl/pdfscoresheet.php:169
+#: cust/slkl/pdfscoresheet.php:267 cust/wfdf/pdfscoresheet.php:672
 #: cust/windmill/pdfscoresheet.php:142 cust/windmill/pdfscoresheet.php:152
 #: cust/windmill/pdfscoresheet.php:262 lib/search.functions.php:160
 #: lib/search.functions.php:226 lib/search.functions.php:629
@@ -4311,7 +4323,7 @@ msgstr "Nunca"
 msgid "New event added"
 msgstr "Nuevo evento agregado"
 
-#: scorekeeper/addscoresheet.php:374
+#: scorekeeper/addscoresheet.php:351
 msgid "New goal"
 msgstr "Nuevo gol"
 
@@ -4426,7 +4438,7 @@ msgstr "No se encontraron derechos de acceso del evento."
 msgid "No forfeit games found."
 msgstr "No se encontraron juegos forfait."
 
-#: scorekeeper/addscoresheet.php:333
+#: scorekeeper/addscoresheet.php:310
 msgid "No game clock"
 msgstr "Sin reloj de juego"
 
@@ -4478,7 +4490,7 @@ msgstr "No se han encontrado perfiles huérfanos"
 msgid "No played games found missing Spiritkeeper submissions!"
 msgstr "¡No se encontraron juegos jugados sin envíos de Spiritkeeper!"
 
-#: scorekeeper/addscoresheet.php:357 user/adddefensesheet.php:194
+#: scorekeeper/addscoresheet.php:334 user/adddefensesheet.php:194
 #: user/adddefensesheet.php:197
 #, php-format
 msgid "No players given for team %s."
@@ -4488,8 +4500,7 @@ msgstr "No se han proporcionado jugadores para el equipo %s."
 msgid "No players matched the search."
 msgstr "Ningún jugador coincidió con la búsqueda."
 
-#: poolstatus.php:535 ext/countrystatus.php:137 ext/eventpools.php:93
-#: ext/poolstatus.php:96
+#: poolstatus.php:513 lib/pool.functions.php:3538
 msgid "No playoff tree template found."
 msgstr "No se encontró ninguna plantilla de árbol de playoffs."
 
@@ -4524,6 +4535,10 @@ msgstr "No se ingresaron puntajes"
 #: admin/stats.php:38
 msgid "No scoresheet change history found."
 msgstr "No se encontró historial de cambios de la hoja de anotación."
+
+#: clubcard.php:206 statistics.php:238
+msgid "No scoring pairs are available"
+msgstr "No hay parejas de anotación disponibles"
 
 #: spiritstatus.php:131
 msgid "No spirit scores yet."
@@ -4571,7 +4586,7 @@ msgid "No tokens created."
 msgstr "No se crearon tokens."
 
 #: admin/editgame.php:229 lib/pool.functions.php:1409
-#: lib/scoresheethistory.functions.php:639 lib/translation.functions.php:119
+#: lib/scoresheethistory.functions.php:640 lib/translation.functions.php:119
 #: user/scoresheethistory.php:76 user/scoresheethistory.php:204
 #: user/scoresheethistory.php:544 user/scoresheethistory.php:732
 msgid "None"
@@ -4595,13 +4610,14 @@ msgid "Not named"
 msgstr "Sin nombre"
 
 #: user/adddefensesheet.php:167 user/adddefensesheet.php:176
-#: user/addscoresheet.php:419 user/addscoresheet.php:427
-#: user/addscoresheet.php:456 user/addscoresheet.php:464
+#: user/addscoresheet.php:424 user/addscoresheet.php:432
+#: user/addscoresheet.php:461 user/addscoresheet.php:469
 msgid "Not on the roster"
 msgstr "No en la lista de jugadores"
 
-#: lib/pool.functions.php:1402 scorekeeper/addfirstoffence.php:54
-#: scorekeeper/addfirstoffence.php:65
+#: statistics.php:246 statistics.php:248 lib/pool.functions.php:1402
+#: scorekeeper/addfirstoffence.php:54 scorekeeper/addfirstoffence.php:65
+#: user/addscoresheet.php:763
 msgid "Not specified"
 msgstr "Sin especificar"
 
@@ -4668,8 +4684,8 @@ msgstr ""
 msgid "One simple score"
 msgstr "Una puntuación sencilla"
 
-#: poolstatus.php:913 poolstatus.php:915 admin/seasongames.php:188
-#: lib/scoresheethistory.functions.php:564 lib/timetable.functions.php:711
+#: poolstatus.php:823 poolstatus.php:825 admin/seasongames.php:188
+#: lib/scoresheethistory.functions.php:565 lib/timetable.functions.php:711
 #: lib/timetable.functions.php:713 scoredisplay/index.php:84
 #: scorekeeper/respgames.php:214 user/scoresheethistory.php:235
 msgid "Ongoing"
@@ -4711,8 +4727,8 @@ msgstr "Abrir configuración de eventos"
 msgid "Open for enrollment"
 msgstr "Abierto para inscripciones"
 
-#: lib/scoresheethistory.functions.php:635 scorekeeper/addfirstoffence.php:63
-#: user/scoresheethistory.php:484
+#: lib/scoresheethistory.functions.php:636 scorekeeper/addfirstoffence.php:63
+#: user/addscoresheet.php:759 user/scoresheethistory.php:484
 msgid "Opening ratio"
 msgstr "Proporción inicial"
 
@@ -4731,14 +4747,14 @@ msgstr ""
 "Las notas de espíritu del oponente no se muestran en el flujo de tokens "
 "público."
 
-#: spiritkeeper/editgame.php:115 spiritkeeper/submitsotg.php:92
+#: spiritkeeper/editgame.php:117 spiritkeeper/submitsotg.php:92
 #: user/addspirit.php:27
 msgid "Optional - add context for the spirit score given (no blame)."
 msgstr ""
 "Opcional: agregue contexto para la puntuación de espíritu otorgada (sin "
 "culpar)."
 
-#: scorekeeper/addcomment.php:37 user/addscoresheet.php:708
+#: scorekeeper/addcomment.php:37 user/addscoresheet.php:722
 msgid "Optional - note unusual events or interruptions."
 msgstr "Opcional: observe eventos o interrupciones inusuales."
 
@@ -4780,6 +4796,10 @@ msgstr ""
 #: sql/upgrade_db.php:579
 msgid "Our Spirit compared to theirs"
 msgstr "Nuestro Espíritu comparado con el de ellos"
+
+#: statistics.php:240
+msgid "Overall"
+msgstr "Total"
 
 #: admin/reservations.php:147 lib/search.functions.php:784
 msgid "PDF"
@@ -4862,8 +4882,8 @@ msgstr "Las contraseñas no coinciden"
 msgid "Pause"
 msgstr "Pausar"
 
-#: lib/scoresheethistory.functions.php:612 scorekeeper/addresult.php:102
-#: scorekeeper/addspirittimeouts.php:104 scorekeeper/auth.php:177
+#: lib/scoresheethistory.functions.php:613 scorekeeper/addresult.php:102
+#: scorekeeper/addspirittimeouts.php:104 scorekeeper/auth.php:197
 msgid "Pause game clock"
 msgstr "Pausar el reloj del juego"
 
@@ -4875,7 +4895,7 @@ msgstr "Pausa el reloj del juego durante una pausa de espíritu."
 msgid "Pause the game clock for this spirit stoppage?"
 msgstr "¿Pausar el reloj del juego por esta pausa de espíritu?"
 
-#: scorekeeper/auth.php:202
+#: scorekeeper/auth.php:222
 msgid "Pause the game clock? Use this only for exceptional stoppages."
 msgstr ""
 "¿Pausar el reloj del juego? Utilice esto sólo para interrupciones "
@@ -4886,8 +4906,8 @@ msgstr ""
 msgid "Pause: %s&thinsp;min."
 msgstr "Pausa: %s&thinsp;min."
 
-#: scorekeeper/addresult.php:98 scorekeeper/auth.php:62
-#: scorekeeper/auth.php:167 user/scoresheethistory.php:223
+#: scorekeeper/addresult.php:98 scorekeeper/auth.php:81
+#: scorekeeper/auth.php:187 user/scoresheethistory.php:223
 msgid "Paused"
 msgstr "En pausa"
 
@@ -4899,7 +4919,7 @@ msgstr "Caché persistente"
 msgid "Photo"
 msgstr "Foto"
 
-#: clubcard.php:119 gameplay.php:377 playercard.php:162 teamcard.php:97
+#: clubcard.php:120 gameplay.php:377 playercard.php:162 teamcard.php:97
 msgid "Photos and Videos"
 msgstr "Fotos y Vídeos"
 
@@ -4911,10 +4931,9 @@ msgstr "Picasa"
 msgid "Place of birth"
 msgstr "Lugar de nacimiento"
 
-#: poolstatus.php:710 poolstatus.php:713 teams.php:325
+#: poolstatus.php:622 poolstatus.php:625 teams.php:325
 #: admin/finalstandings.php:162 admin/seasonpools.php:123
-#: ext/countrystatus.php:229 ext/eventpools.php:189 ext/poolstatus.php:187
-#: plugins/playoff_designer.php:72
+#: lib/pool.functions.php:3579 plugins/playoff_designer.php:72
 msgid "Placement"
 msgstr "Clasificación"
 
@@ -4925,8 +4944,8 @@ msgstr "Grupo de Clasificación"
 #: cust/bula/pdfscoresheet.php:262 cust/default/pdfscoresheet.php:193
 #: cust/default/pdfscoresheet.php:203 cust/default/pdfscoresheet.php:301
 #: cust/fpudd/pdfscoresheet.php:296 cust/gummis/pdfscoresheet.php:282
-#: cust/slkl/pdfscoresheet.php:157 cust/slkl/pdfscoresheet.php:167
-#: cust/slkl/pdfscoresheet.php:265 cust/wfdf/pdfscoresheet.php:673
+#: cust/slkl/pdfscoresheet.php:160 cust/slkl/pdfscoresheet.php:170
+#: cust/slkl/pdfscoresheet.php:268 cust/wfdf/pdfscoresheet.php:673
 #: cust/windmill/pdfscoresheet.php:263
 msgid "Play"
 msgstr "Jugar"
@@ -4947,29 +4966,29 @@ msgstr "Juegos jugados"
 #: admin/accreditation.php:195 admin/accreditation.php:257
 #: cust/default/pdfscoresheet.php:649 cust/gummis/pdfscoresheet.php:695
 #: cust/wfdf/pdfscoresheet.php:1270 ext/poolscoreboard.php:38
-#: ext/teamscoreboard.php:54 lib/scoresheethistory.functions.php:604
+#: ext/teamscoreboard.php:54 lib/scoresheethistory.functions.php:605
 #: user/adddefensesheet.php:359 user/scoresheethistory.php:651
 #: user/scoresheethistory.php:690
 msgid "Player"
 msgstr "Jugador"
 
-#: lib/scoresheethistory.functions.php:889
-#: lib/scoresheethistory.functions.php:912
-#: lib/scoresheethistory.functions.php:1013
+#: lib/scoresheethistory.functions.php:890
+#: lib/scoresheethistory.functions.php:913
+#: lib/scoresheethistory.functions.php:1014
 #, php-format
 msgid "Player %s could not be restored."
 msgstr "No se pudo restaurar al jugador %s."
 
-#: lib/scoresheethistory.functions.php:876
-#: lib/scoresheethistory.functions.php:906
-#: lib/scoresheethistory.functions.php:921
+#: lib/scoresheethistory.functions.php:877
+#: lib/scoresheethistory.functions.php:907
+#: lib/scoresheethistory.functions.php:922
 #, php-format
 msgid ""
 "Player %s could not be restored: jersey number %d is not unique on team %s."
 msgstr ""
 "No se pudo restaurar al jugador %s: el número %d no es único en el equipo %s."
 
-#: lib/scoresheethistory.functions.php:867
+#: lib/scoresheethistory.functions.php:868
 #, php-format
 msgid ""
 "Player %s now plays for %s, so their restored roster entry lists under that "
@@ -4977,6 +4996,14 @@ msgid ""
 msgstr ""
 "El jugador %s ahora juega en %s, por lo que su entrada restaurada aparece "
 "bajo ese equipo."
+
+#: lib/common.functions.php:1759
+msgid "Player A"
+msgstr "Jugador A"
+
+#: lib/common.functions.php:1759
+msgid "Player B"
+msgstr "Jugador B"
 
 #: admin/dbadmin.php:78
 msgid "Player anonymization"
@@ -5051,7 +5078,7 @@ msgstr "La búsqueda de jugadores falló. Inténtalo de nuevo."
 msgid "Player statistics"
 msgstr "Estadísticas del jugador"
 
-#: clubcard.php:157 clubcard.php:186 countrycard.php:42 countrycard.php:69
+#: clubcard.php:158 clubcard.php:184 countrycard.php:42 countrycard.php:69
 #: menufunctions.php:598 admin/seasonadmin.php:88 admin/seasongames.php:243
 #: admin/seasonstats.php:25 admin/seasonstats.php:39 admin/stats.php:136
 #: admin/tdtools.php:184 user/adddefensesheet.php:63
@@ -5074,7 +5101,7 @@ msgstr "Jugadores no acreditados"
 msgid "Players per side"
 msgstr "Jugadores por equipo"
 
-#: lib/scoresheethistory.functions.php:592
+#: lib/scoresheethistory.functions.php:593
 msgid "Players removed"
 msgstr "Jugadores eliminados"
 
@@ -5133,18 +5160,18 @@ msgstr "Por favor seleccione una división válida."
 msgid "Plugins"
 msgstr "Complementos"
 
-#: lib/scoresheethistory.functions.php:581
-#: lib/scoresheethistory.functions.php:586 user/addscoresheet.php:381
-#: user/addscoresheet.php:383 user/addscoresheet.php:393
-#: user/addscoresheet.php:398 user/addscoresheet.php:419
-#: user/addscoresheet.php:427 user/addscoresheet.php:429
-#: user/addscoresheet.php:433 user/addscoresheet.php:456
-#: user/addscoresheet.php:464 user/addscoresheet.php:466
-#: user/addscoresheet.php:470 user/scoresheethistory.php:584
+#: lib/scoresheethistory.functions.php:582
+#: lib/scoresheethistory.functions.php:587 user/addscoresheet.php:386
+#: user/addscoresheet.php:388 user/addscoresheet.php:398
+#: user/addscoresheet.php:403 user/addscoresheet.php:424
+#: user/addscoresheet.php:432 user/addscoresheet.php:434
+#: user/addscoresheet.php:438 user/addscoresheet.php:461
+#: user/addscoresheet.php:469 user/addscoresheet.php:471
+#: user/addscoresheet.php:475 user/scoresheethistory.php:584
 msgid "Point"
 msgstr "Punto"
 
-#: scorekeeper/auth.php:243
+#: scorekeeper/auth.php:263
 #, php-format
 msgid "Point %d"
 msgstr "Punto %d"
@@ -5169,7 +5196,7 @@ msgstr "Los puntos para %s deben ser 0-1000."
 msgid "Points must be between 0 and 1000."
 msgstr "Los puntos deben estar entre 0 y 1000."
 
-#: lib/scoresheethistory.functions.php:578
+#: lib/scoresheethistory.functions.php:579
 msgid "Points removed"
 msgstr "Puntos eliminados"
 
@@ -5189,8 +5216,8 @@ msgstr ""
 #: admin/spirit.php:153 admin/spirit.php:280 admin/spirit.php:335
 #: admin/spirit.php:520 admin/tdtools.php:92 cust/bula/pdfscoresheet.php:73
 #: cust/default/pdfscoresheet.php:69 cust/gummis/pdfscoresheet.php:71
-#: cust/slkl/pdfscoresheet.php:69 cust/wfdf/pdfscoresheet.php:1611
-#: cust/windmill/pdfscoresheet.php:73 lib/scoresheethistory.functions.php:653
+#: cust/slkl/pdfscoresheet.php:70 cust/wfdf/pdfscoresheet.php:1611
+#: cust/windmill/pdfscoresheet.php:73 lib/scoresheethistory.functions.php:654
 msgid "Pool"
 msgstr "Grupo"
 
@@ -5210,7 +5237,7 @@ msgstr "Juegos de grupo no completados:"
 msgid "Pool is completed:"
 msgstr "El Grupo está completo:"
 
-#: lib/scoresheethistory.functions.php:791
+#: lib/scoresheethistory.functions.php:792
 msgid "Pool is locked."
 msgstr "El Grupo está cerrada."
 
@@ -5241,7 +5268,7 @@ msgstr "Grupos aún no creados"
 msgid "Pos"
 msgstr "Pos"
 
-#: teamcard.php:421 teamcard.php:622 admin/seasonstandings.php:371
+#: teamcard.php:426 teamcard.php:627 admin/seasonstandings.php:371
 #: admin/seasonstandings.php:419
 msgid "Pos."
 msgstr "Pos."
@@ -5352,7 +5379,7 @@ msgstr "Perfil"
 msgid "Profile ID"
 msgstr "ID de perfil"
 
-#: clubcard.php:39 playercard.php:85 teamcard.php:43 user/clubprofile.php:239
+#: clubcard.php:40 playercard.php:85 teamcard.php:43 user/clubprofile.php:239
 #: user/playerprofile.php:385 user/teamprofile.php:179
 msgid "Profile image"
 msgstr "Imagen de perfil"
@@ -5423,7 +5450,7 @@ msgstr "Servidor de solo lectura"
 msgid "Read-only event"
 msgstr "Evento de solo lectura"
 
-#: spiritkeeper/editgame.php:130 user/addspirit.php:323
+#: spiritkeeper/editgame.php:132 user/addspirit.php:323
 msgid "Read-only spirit review"
 msgstr "Revisión de Espíritu de solo lectura"
 
@@ -5431,7 +5458,7 @@ msgstr "Revisión de Espíritu de solo lectura"
 msgid "Recalculate"
 msgstr "Recalcular"
 
-#: lib/scoresheethistory.functions.php:566
+#: lib/scoresheethistory.functions.php:567
 msgid "Recalculated"
 msgstr "Recalculado"
 
@@ -5495,7 +5522,7 @@ msgstr "El registro fue confirmado exitosamente"
 msgid "Rejected"
 msgstr "Rechazado"
 
-#: user/addscoresheet.php:517
+#: user/addscoresheet.php:522
 msgid "Reload the scoresheet"
 msgstr "Recargar la hoja de anotación"
 
@@ -5573,8 +5600,8 @@ msgstr "Reservas agregadas"
 msgid "Reset"
 msgstr "Reiniciar"
 
-#: lib/scoresheethistory.functions.php:614 scorekeeper/addresult.php:115
-#: scorekeeper/auth.php:186
+#: lib/scoresheethistory.functions.php:615 scorekeeper/addresult.php:115
+#: scorekeeper/auth.php:206
 msgid "Reset game clock"
 msgstr "Reiniciar el reloj del juego"
 
@@ -5607,15 +5634,15 @@ msgstr "Persona responsable"
 msgid "Responsible team"
 msgstr "Equipo responsable"
 
-#: scorekeeper/auth.php:149
+#: scorekeeper/auth.php:169
 msgid "Restart game clock"
 msgstr "Reiniciar el reloj del juego"
 
-#: scorekeeper/auth.php:203
+#: scorekeeper/auth.php:223
 msgid "Restart the game clock from 00:00?"
 msgstr "¿Reiniciar el reloj del juego desde las 00:00?"
 
-#: scorekeeper/addscoresheet.php:343
+#: scorekeeper/addscoresheet.php:320
 msgid "Restart the game clock to continue timed scoring."
 msgstr ""
 "Reinicie el reloj del juego para continuar con la puntuación cronometrada."
@@ -5629,7 +5656,7 @@ msgstr "Restaurar"
 msgid "Restore failed"
 msgstr "La restauración falló"
 
-#: lib/scoresheethistory.functions.php:780
+#: lib/scoresheethistory.functions.php:781
 msgid ""
 "Restore refused: the home and away teams have changed since this snapshot "
 "was taken."
@@ -5641,16 +5668,16 @@ msgstr ""
 msgid "Restore this version"
 msgstr "Restaurar esta versión"
 
-#: lib/scoresheethistory.functions.php:622 user/scoresheethistory.php:329
+#: lib/scoresheethistory.functions.php:623 user/scoresheethistory.php:329
 msgid "Restored"
 msgstr "Restaurado"
 
-#: gamecard.php:146 teamcard.php:819 admin/seasongames.php:242
+#: gamecard.php:146 teamcard.php:824 admin/seasongames.php:242
 #: admin/tdtools.php:91 admin/tdtools.php:183
-#: lib/scoresheethistory.functions.php:571 scorekeeper/addresult.php:85
+#: lib/scoresheethistory.functions.php:572 scorekeeper/addresult.php:85
 #: scorekeeper/respgames.php:220 user/adddefensesheet.php:62
 #: user/addplayerlists.php:276 user/addresult.php:14 user/addresult.php:28
-#: user/addresult.php:69 user/addscoresheet.php:276 user/addscoresheet.php:633
+#: user/addresult.php:69 user/addscoresheet.php:276 user/addscoresheet.php:646
 #: user/addspirit.php:224 user/respgames.php:24 user/respgames.php:205
 #: user/scorekeepinglink.php:44 user/scoresheethistory.php:357
 #: user/scoresheethistory.php:458
@@ -5661,7 +5688,7 @@ msgstr "Resultado"
 msgid "Result Feed"
 msgstr "Feed de resultados"
 
-#: lib/scoresheethistory.functions.php:560
+#: lib/scoresheethistory.functions.php:561
 msgid "Result cleared"
 msgstr "Resultado borrado"
 
@@ -5673,12 +5700,12 @@ msgstr ""
 "No se guardó el resultado. El marcador ha cambiado. Revisa el marcador "
 "actual e inténtalo de nuevo."
 
-#: lib/game.functions.php:3099
+#: lib/game.functions.php:3140
 #, php-format
 msgid "Results changed: %s."
 msgstr "Resultados cambiados: %s."
 
-#: lib/game.functions.php:3096
+#: lib/game.functions.php:3137
 #, php-format
 msgid "Results cleared: %s."
 msgstr "Resultados borrados: %s."
@@ -5687,8 +5714,8 @@ msgstr "Resultados borrados: %s."
 msgid "Resume"
 msgstr "Reanudar"
 
-#: lib/scoresheethistory.functions.php:613 scorekeeper/addresult.php:100
-#: scorekeeper/addspirittimeouts.php:102 scorekeeper/auth.php:174
+#: lib/scoresheethistory.functions.php:614 scorekeeper/addresult.php:100
+#: scorekeeper/addspirittimeouts.php:102 scorekeeper/auth.php:194
 msgid "Resume game clock"
 msgstr "Reanudar el reloj del juego"
 
@@ -5734,7 +5761,7 @@ msgstr "Revocado"
 msgid "Rights"
 msgstr "Derechos"
 
-#: clubcard.php:154 clubcard.php:183 countrycard.php:39 countrycard.php:66
+#: clubcard.php:155 clubcard.php:181 countrycard.php:39 countrycard.php:66
 #: playerlist.php:19 playerlist.php:25 playerlist.php:29 teams.php:121
 #: admin/seasonteams.php:181 admin/seasonteams.php:232
 #: cust/bula/pdfscoresheet.php:116 cust/bula/pdfscoresheet.php:237
@@ -5744,7 +5771,7 @@ msgstr "Derechos"
 #: cust/slkl/pdfscoresheet.php:243 cust/wfdf/pdfscoresheet.php:648
 #: cust/windmill/pdfscoresheet.php:117 cust/windmill/pdfscoresheet.php:238
 #: scorekeeper/addplayerlists.php:140 scorekeeper/addplayerlists.php:256
-#: scorekeeper/addplayerlists.php:258 scorekeeper/addscoresheet.php:482
+#: scorekeeper/addplayerlists.php:258 scorekeeper/addscoresheet.php:459
 #: scorekeeper/respgames.php:221 user/clubprofile.php:139 user/respteams.php:24
 #: user/teamplayers.php:11 user/teamplayers.php:142 user/teamprofile.php:98
 msgid "Roster"
@@ -5758,7 +5785,7 @@ msgstr "Derechos de acreditación de roster"
 msgid "Rosters"
 msgstr "Listas de Jugadores"
 
-#: poolstatus.php:561 admin/seasonpoints.php:194 admin/seasonpoints.php:237
+#: poolstatus.php:524 admin/seasonpoints.php:194 admin/seasonpoints.php:237
 #: plugins/playoff_designer.php:67
 msgid "Round"
 msgstr "Ronda"
@@ -5854,7 +5881,7 @@ msgstr "Ejecutar"
 msgid "Run SQL"
 msgstr "Ejecutar SQL"
 
-#: scorekeeper/addresult.php:98 scorekeeper/auth.php:167
+#: scorekeeper/addresult.php:98 scorekeeper/auth.php:187
 #: user/scoresheethistory.php:223
 msgid "Running"
 msgstr "Ejecutando"
@@ -5886,7 +5913,7 @@ msgstr "Sábado"
 #: admin/seriesseeding.php:74 admin/serieteams.php:190 admin/serverconf.php:444
 #: admin/translations.php:519 plugins/lisence_modifier.php:186
 #: scorekeeper/addcomment.php:42 scorekeeper/addfirstoffence.php:71
-#: scorekeeper/addhalftime.php:109 scorekeeper/addofficial.php:25
+#: scorekeeper/addhalftime.php:113 scorekeeper/addofficial.php:25
 #: scorekeeper/addplayerlists.php:253 scorekeeper/addscorecap.php:105
 #: scorekeeper/addspirittimeouts.php:178 scorekeeper/addtimeouts.php:162
 #: spiritkeeper/editgame.php:127 user/addmedialink.php:219
@@ -5913,7 +5940,7 @@ msgid "Save defences"
 msgstr "Guardar defensas"
 
 #: scorekeeper/addresult.php:150 scorekeeper/addresult.php:193
-#: scorekeeper/addscoresheet.php:303
+#: scorekeeper/addscoresheet.php:280
 msgid "Save final result"
 msgstr "Guardar resultado final"
 
@@ -5921,15 +5948,15 @@ msgstr "Guardar resultado final"
 msgid "Save final standings"
 msgstr "Guardar clasificación final"
 
-#: scorekeeper/addscoresheet.php:459
+#: scorekeeper/addscoresheet.php:436
 msgid "Save goal"
 msgstr "Guardar gol"
 
-#: scorekeeper/addscoresheet.php:463
+#: scorekeeper/addscoresheet.php:440
 msgid "Save goal with errors"
 msgstr "Guardar gol con errores"
 
-#: user/addscoresheet.php:830
+#: user/addscoresheet.php:863
 msgid "Save scores"
 msgstr "Guardar puntuaciones"
 
@@ -5937,7 +5964,7 @@ msgstr "Guardar puntuaciones"
 msgid "Save times"
 msgstr "Ahorra tiempos"
 
-#: lib/scoresheethistory.functions.php:619 user/scoresheethistory.php:738
+#: lib/scoresheethistory.functions.php:620 user/scoresheethistory.php:738
 msgid "Saved state"
 msgstr "Estado guardado"
 
@@ -5967,14 +5994,14 @@ msgstr ""
 "anotar con cualquier enlace de anotación válido para el token, hasta que se "
 "elimine el token."
 
-#: cust/default/pdfscoresheet.php:122 cust/slkl/pdfscoresheet.php:122
+#: cust/default/pdfscoresheet.php:122 cust/slkl/pdfscoresheet.php:125
 #: lib/scorekeeper.functions.php:301
 msgid "Scan to keep score in Scorekeeper."
 msgstr "Escanea para anotar en Scorekeeper."
 
 #: games.php:49 games.php:60 games.php:84 games.php:89 games.php:104
 #: games.php:111 games.php:116 games.php:122 poolstatus.php:357
-#: poolstatus.php:501 poolstatus.php:768 poolstatus.php:968
+#: poolstatus.php:501 poolstatus.php:678 poolstatus.php:878
 #: admin/addseasons.php:275
 msgid "Schedule"
 msgstr "Calendario"
@@ -6000,9 +6027,9 @@ msgid "Scheduled"
 msgstr "Programado"
 
 #: cust/bula/pdfscoresheet.php:75 cust/default/pdfscoresheet.php:71
-#: cust/gummis/pdfscoresheet.php:73 cust/slkl/pdfscoresheet.php:71
+#: cust/gummis/pdfscoresheet.php:73 cust/slkl/pdfscoresheet.php:72
 #: cust/windmill/pdfscoresheet.php:75 user/adddefensesheet.php:215
-#: user/addscoresheet.php:695
+#: user/addscoresheet.php:709
 msgid "Scheduled start date and time"
 msgstr "Fecha y hora de inicio programado"
 
@@ -6035,7 +6062,7 @@ msgid "Scope type"
 msgstr "Tipo de alcance"
 
 #: admin/spirit.php:337 cust/wfdf/pdfscoresheet.php:1228
-#: scorekeeper/addscoresheet.php:316 scorekeeper/addscoresheet.php:326
+#: scorekeeper/addscoresheet.php:293 scorekeeper/addscoresheet.php:303
 #: scorekeeper/deletescore.php:41 spiritkeeper/editgame.php:103
 #: spiritkeeper/teamgames.php:36 user/addscoresheet.php:908
 #: user/scoresheethistory.php:585
@@ -6050,7 +6077,7 @@ msgstr "Contador de puntuación"
 msgid "Score display"
 msgstr "Pantalla de marcador"
 
-#: lib/scoresheethistory.functions.php:631
+#: lib/scoresheethistory.functions.php:632
 msgid "Scorekeeper"
 msgstr "Anotador"
 
@@ -6058,7 +6085,7 @@ msgstr "Anotador"
 #: cust/slkl/pdfscoresheet.php:73 cust/wfdf/pdfscoresheet.php:352
 #: cust/wfdf/pdfscoresheet.php:451 cust/wfdf/pdfscoresheet.php:1412
 #: scorekeeper/addofficial.php:17 scorekeeper/addofficial.php:22
-#: scorekeeper/addscoresheet.php:480 scorekeeper/gameplay.php:127
+#: scorekeeper/addscoresheet.php:457 scorekeeper/gameplay.php:127
 #: user/adddefensesheet.php:217 user/addscoresheet.php:711
 #: user/scoresheethistory.php:523
 msgid "Scorekeeper(s)"
@@ -6096,7 +6123,7 @@ msgstr "Enlaces de anotación"
 msgid "Scorekeeping links work without logging in"
 msgstr "Los enlaces de anotación funcionan sin iniciar sesión"
 
-#: scorekeeper/addscoresheet.php:420 user/addscoresheet.php:904
+#: scorekeeper/addscoresheet.php:397 user/addscoresheet.php:904
 #: user/scoresheethistory.php:586
 msgid "Scorer"
 msgstr "Goleador"
@@ -6105,21 +6132,21 @@ msgstr "Goleador"
 msgid "Scorer and assist are the same player!"
 msgstr "¡El goleador y la asistencia son el mismo jugador!"
 
-#: user/addscoresheet.php:433 user/addscoresheet.php:470
+#: user/addscoresheet.php:438 user/addscoresheet.php:475
 msgid "Scorer and assist have the same number"
 msgstr "Goleador y asistencia tienen el mismo número"
 
 #: gameplay.php:273 admin/spirit.php:46 admin/spirit.php:105
 #: admin/spirit.php:154 admin/spirit.php:281 cust/bula/pdfscoresheet.php:598
 #: cust/default/pdfscoresheet.php:618 cust/gummis/pdfscoresheet.php:667
-#: cust/slkl/pdfscoresheet.php:594 cust/windmill/pdfscoresheet.php:599
+#: cust/slkl/pdfscoresheet.php:599 cust/windmill/pdfscoresheet.php:599
 msgid "Scores"
 msgstr "Puntajes"
 
 #: admin/reservations.php:158 admin/seasongames.php:244 admin/tdtools.php:185
 #: cust/default/pdfscoresheet.php:55 cust/slkl/pdfscoresheet.php:56
 #: cust/wfdf/pdfscoresheet.php:287 lib/search.functions.php:794
-#: scorekeeper/addscoresheet.php:278 scorekeeper/respgames.php:222
+#: scorekeeper/addscoresheet.php:255 scorekeeper/respgames.php:222
 #: user/adddefensesheet.php:64 user/addplayerlists.php:278
 #: user/addresult.php:71 user/addscoresheet.php:278 user/addspirit.php:226
 #: user/respgames.php:207 user/scorekeepinglink.php:46
@@ -6133,7 +6160,7 @@ msgid "Scoresheet filling instructions:"
 msgstr "Instrucciones para completar la hoja de anotación:"
 
 #: admin/seasonadmin.php:122 admin/seasonscoresheethistory.php:11
-#: user/addscoresheet.php:516 user/addscoresheet.php:846
+#: user/addscoresheet.php:521 user/addscoresheet.php:879
 #: user/scoresheethistory.php:299 user/scoresheethistory.php:313
 msgid "Scoresheet history"
 msgstr "Historial de la hoja de anotación"
@@ -6144,19 +6171,19 @@ msgstr ""
 "El historial de la hoja de anotación está desactivado; el uso anónimo no se "
 "cuenta."
 
-#: user/addscoresheet.php:512
+#: user/addscoresheet.php:517
 msgid "Scoresheet not saved. Correct the highlighted points and save again."
 msgstr ""
 "Hoja de anotación no guardada. Corrige los puntos resaltados y guarda de "
 "nuevo."
 
-#: user/addscoresheet.php:514
+#: user/addscoresheet.php:519
 msgid "Scoresheet not saved: the game has changed since this page was opened."
 msgstr ""
 "Hoja de anotación no guardada: el partido ha cambiado desde que se abrió "
 "esta página."
 
-#: user/addscoresheet.php:636
+#: user/addscoresheet.php:649
 msgid "Scoresheet saved"
 msgstr "Hoja de anotación guardada"
 
@@ -6164,20 +6191,24 @@ msgstr "Hoja de anotación guardada"
 msgid "Scoring and caps"
 msgstr "Puntuación y límites"
 
-#: clubcard.php:155 clubcard.php:184 countrycard.php:40 countrycard.php:67
+#: clubcard.php:156 clubcard.php:182 countrycard.php:40 countrycard.php:67
 #: gamecard.php:205 poolstatus.php:158 poolstatus.php:184 scorestatus.php:10
-#: scorestatus.php:47 seriesstatus.php:306 statistics.php:26 statistics.php:84
+#: scorestatus.php:47 seriesstatus.php:306 statistics.php:26 statistics.php:85
 #: teams.php:124 teams.php:147 scorekeeper/gameplay.php:131
 #: scorekeeper/gameplay.php:132 scorekeeper/scoreboard.php:12
 msgid "Scoring leaders"
 msgstr "Líderes de anotación"
+
+#: teamcard.php:199
+msgid "Scoring pairs"
+msgstr "Parejas de anotación"
 
 #: scorekeeper/addscoresheet.php:187 scorekeeper/addscoresheet.php:198
 msgid "Scoring player not on the roster."
 msgstr "Jugador goleador no incluido en la plantilla."
 
 #: cust/bula/pdfscoresheet.php:588 cust/default/pdfscoresheet.php:608
-#: cust/gummis/pdfscoresheet.php:657 cust/slkl/pdfscoresheet.php:584
+#: cust/gummis/pdfscoresheet.php:657 cust/slkl/pdfscoresheet.php:589
 #: cust/wfdf/pdfscoresheet.php:1225 cust/windmill/pdfscoresheet.php:589
 msgid "Scoring team"
 msgstr "Equipo goleador"
@@ -6229,7 +6260,7 @@ msgstr "Puntos de temporada"
 msgid "Season points are not enabled for this event."
 msgstr "Los puntos de temporada no están habilitados para este evento."
 
-#: statistics.php:104
+#: statistics.php:105
 msgid "Second"
 msgstr "Segundo"
 
@@ -6372,7 +6403,7 @@ msgstr "Seleccionar equipo"
 msgid "Select teams"
 msgstr "Seleccionar equipos"
 
-#: scorekeeper/addscoresheet.php:206 scorekeeper/addscoresheet.php:399
+#: scorekeeper/addscoresheet.php:206 scorekeeper/addscoresheet.php:376
 msgid "Select the team that scored."
 msgstr "Seleccione el equipo que marcó."
 
@@ -6437,12 +6468,12 @@ msgstr "Establecer como principal"
 msgid "Set default"
 msgstr "Establecer como predeterminada"
 
-#: lib/scoresheethistory.functions.php:607 scorekeeper/addresult.php:110
-#: scorekeeper/auth.php:134
+#: lib/scoresheethistory.functions.php:608 scorekeeper/addresult.php:110
+#: scorekeeper/auth.php:154
 msgid "Set game clock"
 msgstr "Estableces el reloj del juego"
 
-#: scorekeeper/auth.php:115
+#: scorekeeper/auth.php:135
 msgid "Set game clock to"
 msgstr "Establecer el reloj del juego en"
 
@@ -6605,7 +6636,7 @@ msgstr ""
 "Las señales proceden de la plantilla seleccionada. Puedes ajustar los "
 "límites de tiempo aquí."
 
-#: statistics.php:50 statistics.php:269 lib/pool.functions.php:301
+#: statistics.php:51 statistics.php:289 lib/pool.functions.php:301
 #: lib/standings.functions.php:950
 msgid "Silver"
 msgstr "Plata"
@@ -6659,7 +6690,7 @@ msgstr "Espíritu"
 msgid "Spirit Settings"
 msgstr "Configuración de Espíritu"
 
-#: statistics.php:25 statistics.php:234
+#: statistics.php:25 statistics.php:254
 msgid "Spirit Standings"
 msgstr "Posiciones de Espíritu"
 
@@ -6671,7 +6702,7 @@ msgstr "Administrador de Espíritu"
 msgid "Spirit admins"
 msgstr "Administradores de Espíritu"
 
-#: lib/scoresheethistory.functions.php:597 user/scoresheethistory.php:113
+#: lib/scoresheethistory.functions.php:598 user/scoresheethistory.php:113
 msgid "Spirit captain"
 msgstr "Capitán de espíritu"
 
@@ -6683,7 +6714,7 @@ msgstr "Comentarios de Espíritu visibles"
 msgid "Spirit mode"
 msgstr "Modo de Espíritu"
 
-#: spiritkeeper/editgame.php:113 spiritkeeper/submitsotg.php:91
+#: spiritkeeper/editgame.php:115 spiritkeeper/submitsotg.php:91
 msgid "Spirit note"
 msgstr "Nota de Espíritu"
 
@@ -6709,7 +6740,7 @@ msgstr ""
 #: gameplay.php:631 seriesstatus.php:211 seriesstatus.php:213
 #: admin/seasonadmin.php:47 admin/seasongames.php:246
 #: cust/bula/pdfscoresheet.php:529 cust/default/pdfscoresheet.php:550
-#: cust/gummis/pdfscoresheet.php:609 cust/slkl/pdfscoresheet.php:525
+#: cust/gummis/pdfscoresheet.php:609 cust/slkl/pdfscoresheet.php:528
 #: cust/wfdf/pdfscoresheet.php:1121 cust/windmill/pdfscoresheet.php:530
 #: sql/upgrade_db.php:560 user/adddefensesheet.php:68
 #: user/addplayerlists.php:282 user/addresult.php:75 user/addscoresheet.php:282
@@ -6722,7 +6753,7 @@ msgstr "Puntuación de espíritu"
 msgid "Spirit score average per category"
 msgstr "Promedio de puntuación de espíritu por categoría"
 
-#: teamcard.php:431 teamcard.php:522 teamcard.php:632 teamcard.php:719
+#: teamcard.php:436 teamcard.php:527 teamcard.php:637 teamcard.php:724
 #: admin/seasonstandings.php:379 admin/seasonstandings.php:431
 msgid "Spirit score avg."
 msgstr "Puntuación de espíritu avg."
@@ -6731,7 +6762,7 @@ msgstr "Puntuación de espíritu avg."
 msgid "Spirit score deleted. "
 msgstr "Puntuación de espíritu eliminada. "
 
-#: spiritkeeper/editgame.php:108 spiritkeeper/editgame.php:138
+#: spiritkeeper/editgame.php:110 spiritkeeper/editgame.php:140
 #: spiritkeeper/submitsotg.php:55
 msgid "Spirit score for"
 msgstr "Puntuación de espíritu para"
@@ -6766,7 +6797,7 @@ msgstr ""
 msgid "Spirit score received"
 msgstr "Puntuación de espíritu recibida"
 
-#: spiritkeeper/editgame.php:104
+#: spiritkeeper/editgame.php:105
 msgid "Spirit score saved."
 msgstr "Puntuación de espíritu guardada."
 
@@ -6775,7 +6806,7 @@ msgid "Spirit score submitted."
 msgstr "Puntuación de espíritu enviada."
 
 #: gameplay.php:647 menufunctions.php:531 menufunctions.php:545
-#: spiritstatus.php:45 teamcard.php:277 ext/export.php:52
+#: spiritstatus.php:45 teamcard.php:282 ext/export.php:52
 msgid "Spirit scores"
 msgstr "Puntuaciones de espíritu"
 
@@ -6783,11 +6814,11 @@ msgstr "Puntuaciones de espíritu"
 msgid "Spirit scores are not visible."
 msgstr "Las puntuaciones de espíritu no son visibles."
 
-#: teamcard.php:357
+#: teamcard.php:362
 msgid "Spirit scores given to the other teams:"
 msgstr "Puntajes de espíritu otorgados a los otros equipos:"
 
-#: teamcard.php:313
+#: teamcard.php:318
 msgid "Spirit scores received:"
 msgstr "Puntuaciones de espíritu recibidas:"
 
@@ -6818,7 +6849,7 @@ msgid "Spirit settings were not saved."
 msgstr "Las configuraciones espirituales no se guardaron."
 
 #: gameplay.php:74 ext/rss.php:151 ext/rss.php:195
-#: lib/scoresheethistory.functions.php:693 scorekeeper/endgame.php:26
+#: lib/scoresheethistory.functions.php:694 scorekeeper/endgame.php:26
 #: scorekeeper/gameplay.php:25
 msgid "Spirit stoppage"
 msgstr "Pausa de espíritu"
@@ -6826,7 +6857,7 @@ msgstr "Pausa de espíritu"
 #: cust/bula/pdfscoresheet.php:476 cust/default/pdfscoresheet.php:493
 #: cust/fpudd/pdfscoresheet.php:485 cust/gummis/pdfscoresheet.php:562
 #: cust/wfdf/pdfscoresheet.php:1006 cust/windmill/pdfscoresheet.php:477
-#: scorekeeper/addscoresheet.php:473 scorekeeper/addspirittimeouts.php:93
+#: scorekeeper/addscoresheet.php:450 scorekeeper/addspirittimeouts.php:93
 #: user/addscoresheet.php:336 user/addscoresheet.php:337
 #: user/addscoresheet.php:809 user/scoresheethistory.php:708
 msgid "Spirit stoppages"
@@ -6836,7 +6867,7 @@ msgstr "Pausas de espíritu"
 msgid "Spirit stoppages (min:sec)"
 msgstr "Pausa de espíritu (min:seg)"
 
-#: cust/slkl/pdfscoresheet.php:466
+#: cust/slkl/pdfscoresheet.php:469
 msgid "Spirit stoppages (time)"
 msgstr "Pausas de espíritu (tiempo)"
 
@@ -6844,8 +6875,8 @@ msgstr "Pausas de espíritu (tiempo)"
 msgid "Spirit stoppages recorded for this event."
 msgstr "Se registraron pausas de espíritu para este evento."
 
-#: lib/scoresheethistory.functions.php:687
-#: lib/scoresheethistory.functions.php:690
+#: lib/scoresheethistory.functions.php:688
+#: lib/scoresheethistory.functions.php:691
 #, php-format
 msgid "Spirit stoppages removed: %d"
 msgstr "Pausas de espíritu eliminadas: %d"
@@ -6883,11 +6914,11 @@ msgstr "Tabla de Posiciones"
 msgid "Start"
 msgstr "Iniciar"
 
-#: lib/scoresheethistory.functions.php:611 scorekeeper/auth.php:149
+#: lib/scoresheethistory.functions.php:612 scorekeeper/auth.php:169
 msgid "Start game clock"
 msgstr "Iniciar reloj de juego"
 
-#: scorekeeper/addhalftime.php:79
+#: scorekeeper/addhalftime.php:83
 msgid "Start halftime from the last goal"
 msgstr "Iniciar el medio tiempo desde el último gol"
 
@@ -6901,7 +6932,7 @@ msgstr "Inicio del juego"
 msgid "Start of point"
 msgstr "Inicio del punto"
 
-#: scorekeeper/addscoresheet.php:109 scorekeeper/addscoresheet.php:343
+#: scorekeeper/addscoresheet.php:109 scorekeeper/addscoresheet.php:320
 msgid "Start the game clock before adding goals."
 msgstr "Inicia el cronómetro del partido antes de sumar goles."
 
@@ -6910,11 +6941,11 @@ msgstr "Inicia el cronómetro del partido antes de sumar goles."
 msgid "Start time"
 msgstr "Hora de inicio"
 
-#: lib/scoresheethistory.functions.php:715
+#: lib/scoresheethistory.functions.php:716
 msgid "Starting offence"
 msgstr "Ofensiva inicial"
 
-#: lib/scoresheethistory.functions.php:710
+#: lib/scoresheethistory.functions.php:711
 msgid "Starting offence removed"
 msgstr "Ofensiva inicial eliminada"
 
@@ -6925,7 +6956,7 @@ msgstr "Grupo inicial"
 #: cust/bula/pdfscoresheet.php:506 cust/gummis/pdfscoresheet.php:590
 #: cust/wfdf/pdfscoresheet.php:1098 cust/windmill/pdfscoresheet.php:507
 #: scorekeeper/addfirstoffence.php:51 user/adddefensesheet.php:232
-#: user/addscoresheet.php:732 user/scoresheethistory.php:468
+#: user/addscoresheet.php:746 user/scoresheethistory.php:468
 msgid "Starting team on offence"
 msgstr "Equipo que inicia en ofensiva"
 
@@ -6953,8 +6984,8 @@ msgid "Stats refs"
 msgstr "Stats refs"
 
 #: admin/apitokens.php:166 admin/finalstandings.php:130
-#: admin/finalstandings.php:132 scorekeeper/addscoresheet.php:338
-#: scorekeeper/auth.php:168
+#: admin/finalstandings.php:132 scorekeeper/addscoresheet.php:315
+#: scorekeeper/auth.php:188
 msgid "Status"
 msgstr "Estado"
 
@@ -7014,7 +7045,7 @@ msgstr "Tablas"
 msgid "Tasks"
 msgstr "Tareas"
 
-#: clubcard.php:147 clubcard.php:173 countrycard.php:32 countrycard.php:86
+#: clubcard.php:148 clubcard.php:172 countrycard.php:32 countrycard.php:86
 #: countrycard.php:94 defensestatus.php:70 defensestatus.php:72
 #: gamecard.php:101 gamecard.php:221 gamecard.php:227 menufunctions.php:745
 #: menufunctions.php:767 playercard.php:78 playercard.php:255
@@ -7022,7 +7053,7 @@ msgstr "Tareas"
 #: poolstatus.php:253 poolstatus.php:297 poolstatus.php:379 scorestatus.php:73
 #: scorestatus.php:75 seriesstatus.php:143 seriesstatus.php:145
 #: seriesstatus.php:308 seriesstatus.php:328 seriesstatus.php:349
-#: spiritstatus.php:104 spiritstatus.php:106 teamcard.php:818
+#: spiritstatus.php:104 spiritstatus.php:106 teamcard.php:823
 #: admin/accreditation.php:96 admin/accreditation.php:117
 #: admin/accreditation.php:137 admin/accreditation.php:195
 #: admin/accreditation.php:257 admin/dbequalize.php:249
@@ -7041,7 +7072,7 @@ msgstr "Tareas"
 msgid "Team"
 msgstr "Equipo"
 
-#: statistics.php:31
+#: statistics.php:32
 msgid "Team Standings"
 msgstr "Clasificación del equipo"
 
@@ -7125,7 +7156,7 @@ msgstr "Equipo tomando tiempo fuera"
 #: admin/seasonscoresheethistory.php:56 admin/seasonseries.php:122
 #: admin/seasonstats.php:25 admin/seasonstats.php:39 admin/seasonteams.php:16
 #: admin/serieteams.php:29 admin/stats.php:135
-#: lib/scoresheethistory.functions.php:658 plugins/playoff_designer.php:226
+#: lib/scoresheethistory.functions.php:659 plugins/playoff_designer.php:226
 msgid "Teams"
 msgstr "Equipos"
 
@@ -7299,7 +7330,7 @@ msgstr ""
 "La puntuación de espíritu del oponente está disponible, pero no es visible a "
 "través de esta página."
 
-#: user/addscoresheet.php:628
+#: user/addscoresheet.php:641
 #, php-format
 msgid ""
 "The scoresheet ends at %s - %s, but the final result is %s - %s. Correct the "
@@ -7401,7 +7432,7 @@ msgstr ""
 "calendario para detectar conflictos entre juegos consecutivos en diferentes "
 "campos."
 
-#: statistics.php:104
+#: statistics.php:105
 msgid "Third"
 msgstr "Tercero"
 
@@ -7510,11 +7541,11 @@ msgstr "Jueves"
 #: admin/seasonadmin.php:49 cust/bula/pdfscoresheet.php:597
 #: cust/default/pdfscoresheet.php:617 cust/default/pdfscoresheet.php:653
 #: cust/gummis/pdfscoresheet.php:666 cust/gummis/pdfscoresheet.php:699
-#: cust/slkl/pdfscoresheet.php:593 cust/wfdf/pdfscoresheet.php:279
+#: cust/slkl/pdfscoresheet.php:598 cust/wfdf/pdfscoresheet.php:279
 #: cust/wfdf/pdfscoresheet.php:1227 cust/wfdf/pdfscoresheet.php:1275
 #: cust/windmill/pdfscoresheet.php:598 user/adddefensesheet.php:184
 #: user/adddefensesheet.php:365 user/addmedialink.php:173
-#: user/addmedialink.php:191 user/addscoresheet.php:873
+#: user/addmedialink.php:191 user/addscoresheet.php:906
 #: user/scoresheethistory.php:398 user/scoresheethistory.php:584
 #: user/scoresheethistory.php:689
 msgid "Time"
@@ -7534,7 +7565,7 @@ msgstr "El tiempo no puede ser igual ni anterior al punto anterior."
 
 #: admin/addseasonpools.php:418 admin/addserieformats.php:130
 #: admin/serieformats.php:40 lib/game.functions.php:939
-#: lib/timekeeper.functions.php:48 scorekeeper/addscoresheet.php:477
+#: lib/timekeeper.functions.php:48 scorekeeper/addscoresheet.php:454
 #: timekeeper/index.php:66 user/scoresheethistory.php:486
 msgid "Time cap"
 msgstr "Límite de tiempo"
@@ -7573,7 +7604,7 @@ msgid "Timekeeper templates"
 msgstr "Plantillas de Timekeeper"
 
 #: gameplay.php:72 ext/rss.php:149 ext/rss.php:193
-#: lib/scoresheethistory.functions.php:684 lib/timekeeper.functions.php:14
+#: lib/scoresheethistory.functions.php:685 lib/timekeeper.functions.php:14
 #: lib/timekeeper.functions.php:35 timekeeper/index.php:44
 msgid "Timeout"
 msgstr "Tiempo fuera"
@@ -7600,7 +7631,7 @@ msgstr "Fin del tiempo fuera"
 #: cust/fpudd/pdfscoresheet.php:454 cust/gummis/pdfscoresheet.php:533
 #: cust/wfdf/pdfscoresheet.php:932 cust/wfdf/pdfscoresheet.php:952
 #: cust/wfdf/pdfscoresheet.php:1002 cust/windmill/pdfscoresheet.php:446
-#: scorekeeper/addscoresheet.php:471 scorekeeper/addtimeouts.php:86
+#: scorekeeper/addscoresheet.php:448 scorekeeper/addtimeouts.php:86
 #: user/adddefensesheet.php:243 user/addscoresheet.php:334
 #: user/addscoresheet.php:774 user/scoresheethistory.php:708
 msgid "Timeouts"
@@ -7610,7 +7641,7 @@ msgstr "Tiempos fuera"
 msgid "Timeouts (min:sec)"
 msgstr "Tiempos fuera (min:seg)"
 
-#: cust/slkl/pdfscoresheet.php:433
+#: cust/slkl/pdfscoresheet.php:436
 msgid "Timeouts (time)"
 msgstr "Tiempos fuera (tiempo)"
 
@@ -7618,8 +7649,8 @@ msgstr "Tiempos fuera (tiempo)"
 msgid "Timeouts in overtime"
 msgstr "Tiempos fuera en tiempo extra"
 
-#: lib/scoresheethistory.functions.php:678
-#: lib/scoresheethistory.functions.php:681
+#: lib/scoresheethistory.functions.php:679
+#: lib/scoresheethistory.functions.php:682
 #, php-format
 msgid "Timeouts removed: %d"
 msgstr "Tiempos fuera eliminados: %d"
@@ -7723,15 +7754,15 @@ msgid "Tomorrow"
 msgstr "Mañana"
 
 #: gamecard.php:261 gamecard.php:266 gameplay.php:151 gameplay.php:172
-#: playerlist.php:38 poolstatus.php:161 poolstatus.php:187 seriesstatus.php:309
+#: poolstatus.php:161 poolstatus.php:187 seriesstatus.php:309
 #: seriesstatus.php:356 spiritstatus.php:124 spiritstatus.php:126
 #: teamcard.php:126 teams.php:406 ext/poolscoreboard.php:43
 #: ext/teamscoreboard.php:58
 msgid "Tot."
 msgstr "Tot."
 
-#: playercard.php:402 playercard.php:564 teamcard.php:171 teamcard.php:271
-#: teamcard.php:322 teamcard.php:366 teamcard.php:588 teamcard.php:779
+#: playercard.php:402 playercard.php:564 teamcard.php:171 teamcard.php:276
+#: teamcard.php:327 teamcard.php:371 teamcard.php:593 teamcard.php:784
 #: admin/spirit.php:47 admin/spirit.php:106 admin/spirit.php:155
 #: admin/spirit.php:238 admin/spirit.php:282 admin/spirit.php:342
 #: cust/slkl/mass-accreditation.php:86 lib/common.functions.php:1698
@@ -7751,7 +7782,7 @@ msgstr "Defensas totales"
 msgid "Total number of players:"
 msgstr "Número total de jugadores:"
 
-#: admin/seasonpoints.php:258 lib/game.functions.php:3475
+#: admin/seasonpoints.php:258 lib/game.functions.php:3516
 msgid "Total points"
 msgstr "Puntos totales"
 
@@ -8016,7 +8047,7 @@ msgstr "Actualizado"
 msgid "Upload"
 msgstr "Subir"
 
-#: scorekeeper/addscoresheet.php:339
+#: scorekeeper/addscoresheet.php:316
 msgid "Use game clock"
 msgstr "Usar el reloj del juego"
 
@@ -8217,7 +8248,7 @@ msgstr ""
 "convertir a InnoDB/utf8mb4 para obtener confiabilidad, rendimiento y "
 "preparación para el futuro."
 
-#: ext/eventpools.php:130
+#: ext/eventpools.php:72
 msgid "Warning: missing team"
 msgstr "Advertencia: falta equipo"
 
@@ -8287,9 +8318,9 @@ msgid "Who started on offence?"
 msgstr "¿Quién empezó en la ofensiva?"
 
 #: gamecard.php:105 playercard.php:209 playercard.php:259 playercard.php:337
-#: playercard.php:436 playercard.php:507 seriesstatus.php:205
-#: seriesstatus.php:207 teamcard.php:425 teamcard.php:516 teamcard.php:626
-#: teamcard.php:713
+#: playercard.php:436 playercard.php:507 playerlist.php:45 seriesstatus.php:205
+#: seriesstatus.php:207 teamcard.php:430 teamcard.php:521 teamcard.php:631
+#: teamcard.php:718
 msgid "Win-%"
 msgstr "Ganadas-%"
 
@@ -8307,7 +8338,7 @@ msgstr "El ganador es <span style='font-weight:bold'>%s</span>."
 msgid "Winner: %s"
 msgstr "Ganador: %s"
 
-#: poolstatus.php:929
+#: poolstatus.php:839
 msgid "Winners continue in:"
 msgstr "Los ganadores continúan en:"
 
@@ -8338,8 +8369,8 @@ msgstr "Federación Mundial de Disco Volador"
 #: admin/seasonmoves.php:175 admin/seasonpools.php:270 admin/seasons.php:166
 #: admin/seasonseries.php:130 admin/seasonstandings.php:407
 #: admin/seasonstandings.php:464 admin/seasonteams.php:237
-#: admin/serieformats.php:63 admin/serverconf.php:411
-#: admin/timekeepertemplates.php:61 lib/search.functions.php:800
+#: admin/serieformats.php:64 admin/serverconf.php:411
+#: admin/timekeepertemplates.php:62 lib/search.functions.php:800
 #: plugins/simulate_games.php:303
 msgid "X"
 msgstr "X"
@@ -8373,7 +8404,7 @@ msgstr ""
 msgid "You can keep score for %s."
 msgstr "Puedes anotar %s."
 
-#: user/adddefensesheet.php:334 user/addscoresheet.php:842
+#: user/adddefensesheet.php:334 user/addscoresheet.php:875
 msgid "You can save the scoresheet at any time while entering it"
 msgstr ""
 "Puedes guardar la hoja de puntuación en cualquier momento mientras la "
@@ -8391,7 +8422,7 @@ msgstr "Has cerrado sesión"
 msgid "You have not submitted a spirit score for this game yet."
 msgstr "Aún no has enviado una puntuación de espíritu para este juego."
 
-#: user/addscoresheet.php:515
+#: user/addscoresheet.php:520
 msgid ""
 "Your entries are kept below. Save again to overwrite the other changes, or "
 "reload to discard yours."
@@ -8420,11 +8451,11 @@ msgstr "todo"
 msgid "and"
 msgstr "y"
 
-#: user/addscoresheet.php:419 user/addscoresheet.php:456
+#: user/addscoresheet.php:424 user/addscoresheet.php:461
 msgid "assisting player's number"
 msgstr "número del jugador que hizo la asistencia"
 
-#: user/addscoresheet.php:636
+#: user/addscoresheet.php:649
 msgid "at"
 msgstr "en"
 
@@ -8465,7 +8496,7 @@ msgstr "cambiar la clasificación final del grupo"
 msgid "change initial pool ranking"
 msgstr "cambiar la clasificación inicial del grupo"
 
-#: user/addscoresheet.php:840
+#: user/addscoresheet.php:873
 msgid "characters"
 msgstr "caracteres"
 
@@ -8536,12 +8567,12 @@ msgstr "eventos"
 msgid "for game"
 msgstr "para juego"
 
-#: gamecard.php:167 gameplay.php:129 poolstatus.php:677 poolstatus.php:681
-#: poolstatus.php:899 admin/seasongames.php:232 lib/timetable.functions.php:642
+#: gamecard.php:167 gameplay.php:129 poolstatus.php:594 poolstatus.php:598
+#: poolstatus.php:809 admin/seasongames.php:232 lib/timetable.functions.php:642
 msgid "forfeit"
 msgstr "forfeit"
 
-#: clubcard.php:131 gameplay.php:394 playercard.php:173 teamcard.php:108
+#: clubcard.php:132 gameplay.php:394 playercard.php:173 teamcard.php:108
 msgid "from"
 msgstr "de"
 
@@ -8585,7 +8616,7 @@ msgstr "goles"
 msgid "has an invalid jersey number"
 msgstr "tiene un número de camiseta no válido"
 
-#: user/addscoresheet.php:659 user/addscoresheet.php:662
+#: user/addscoresheet.php:673 user/addscoresheet.php:676
 msgid "has no played players for this game."
 msgstr "no hay jugadores que hayan jugado para este juego."
 
@@ -8618,10 +8649,10 @@ msgstr "legado, no aplicado"
 msgid "matches"
 msgstr "partidos"
 
-#: scorekeeper/addhalftime.php:83 scorekeeper/addscorecap.php:83
-#: scorekeeper/addscoresheet.php:431 scorekeeper/addspirittimeouts.php:116
+#: scorekeeper/addhalftime.php:87 scorekeeper/addscorecap.php:83
+#: scorekeeper/addscoresheet.php:408 scorekeeper/addspirittimeouts.php:116
 #: scorekeeper/addspirittimeouts.php:147 scorekeeper/addtimeouts.php:100
-#: scorekeeper/addtimeouts.php:131 scorekeeper/auth.php:115
+#: scorekeeper/addtimeouts.php:131 scorekeeper/auth.php:135
 msgid "min"
 msgstr "min"
 
@@ -8778,11 +8809,11 @@ msgstr "mismo numero"
 msgid "save ranking"
 msgstr "guardar ranking"
 
-#: user/addscoresheet.php:427 user/addscoresheet.php:464
+#: user/addscoresheet.php:432 user/addscoresheet.php:469
 msgid "scorer's number"
 msgstr "número del goleador"
 
-#: user/addscoresheet.php:429 user/addscoresheet.php:466
+#: user/addscoresheet.php:434 user/addscoresheet.php:471
 msgid "scorer's number is missing"
 msgstr "falta el número del goleador"
 
@@ -8794,10 +8825,10 @@ msgstr "puntuaciones ocultas"
 msgid "scores visible"
 msgstr "puntuaciones visibles"
 
-#: scorekeeper/addhalftime.php:83 scorekeeper/addscorecap.php:83
-#: scorekeeper/addscoresheet.php:431 scorekeeper/addspirittimeouts.php:116
+#: scorekeeper/addhalftime.php:87 scorekeeper/addscorecap.php:83
+#: scorekeeper/addscoresheet.php:408 scorekeeper/addspirittimeouts.php:116
 #: scorekeeper/addspirittimeouts.php:147 scorekeeper/addtimeouts.php:100
-#: scorekeeper/addtimeouts.php:131 scorekeeper/auth.php:115
+#: scorekeeper/addtimeouts.php:131 scorekeeper/auth.php:135
 msgid "sec"
 msgstr "seg"
 
@@ -8831,20 +8862,20 @@ msgstr "grupo actual del equipo"
 msgid "team pool placement"
 msgstr "asignación del equipo al grupo"
 
-#: user/adddefensesheet.php:136 user/addscoresheet.php:393
+#: user/adddefensesheet.php:136 user/addscoresheet.php:398
 msgid "time cannot be the same as halftime ending"
 msgstr "El tiempo no puede ser el mismo que el final del medio tiempo"
 
-#: user/adddefensesheet.php:141 user/addscoresheet.php:398
+#: user/adddefensesheet.php:141 user/addscoresheet.php:403
 msgid "time cannot be the same or earlier than the previous point"
 msgstr "el tiempo no puede ser el mismo o anterior al punto anterior"
 
-#: user/addscoresheet.php:381
+#: user/addscoresheet.php:386
 msgid "time is missing"
 msgstr "falta el tiempo"
 
-#: user/addscoresheet.php:324 user/addscoresheet.php:345
-#: user/addscoresheet.php:383
+#: user/addscoresheet.php:329 user/addscoresheet.php:350
+#: user/addscoresheet.php:388
 msgid "time is not in a valid format"
 msgstr "el tiempo no tiene un formato válido"
 
@@ -8860,7 +8891,7 @@ msgstr "tiempos fuera"
 msgid "turnover"
 msgstr "cambio de posición"
 
-#: lib/data.functions.php:564 lib/scoresheethistory.functions.php:635
+#: lib/data.functions.php:564 lib/scoresheethistory.functions.php:636
 msgid "unknown"
 msgstr "desconocido"
 

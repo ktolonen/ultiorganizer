@@ -91,6 +91,14 @@ The lock is taken only by the API. The desktop sheet and Scorekeeper do not take
 
 `scorekeeper/gameplay.php` shows a compact sequential replay of the same data and link to team scoring leaders.
 
+### Scoring pairs
+
+A pair earns one goal whenever one player assists the other. Each table lists the teammate who assisted more of those goals as Player A and the teammate who scored more as Player B. If the counts are equal, the lower player ID comes first. For example, four assists from Player A to Player B and three in the other direction give the pair seven goals. A goal counts only when both players participated for the scoring team in a completed game. Callahans and goals with a missing assist or scorer are excluded.
+
+The team card lists the top 10 scoring pairs for the selected event below the roster, including players without profiles.
+
+All-time rankings use player profiles and calculated player statistics from events the viewer can access. The Statistics page shows the top 100 overall and the top 30 for each combination of event type and division type. The club card shows the top 100 across the teams in its history, which excludes the currently selected event.
+
 ## Hidden times
 
 When `uo_season.hide_time_on_scoresheet` is on, the entry pages take no point times, timeouts or spirit stoppages (the flows store increasing synthetic times instead), and the replay views hide times. The point sequence is still kept.

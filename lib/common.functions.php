@@ -1696,6 +1696,10 @@ function ColumnAbbr($key)
             return ['abbr' => 'D', 'label' => _("Defences")];
         case 'total':
             return ['abbr' => 'Tot.', 'label' => _("Total")];
+        case 'pair_a_to_b':
+            return ['abbr' => 'A &#8594; B', 'label' => _("Assists from A to B")];
+        case 'pair_b_to_a':
+            return ['abbr' => 'B &#8594; A', 'label' => _("Assists from B to A")];
             // Generic per-game-average marker; combine with a stat letter for the
             // header (e.g. "A Avg.") and explain it once in the legend.
         case 'avg':
@@ -1745,6 +1749,35 @@ function ColumnLegend(array $keys)
         }
     }
     return TableLegend($pairs);
+}
+
+/** Render scoring-pair rows using profile links when a profile is available. */
+function ScoringPairsTable(array $rows)
+{
+    $html = "<table class='statistics-table' border='1' width='100%'>";
+    $html .= ColumnLegend(['pair_a_to_b', 'pair_b_to_a', 'total']);
+    $html .= "<tr><th>#</th><th>" . _("Player A") . "</th><th>" . _("Player B") . "</th>";
+    $html .= ColumnAbbrCell('pair_a_to_b') . ColumnAbbrCell('pair_b_to_a') . ColumnAbbrCell('total');
+    $html .= "</tr>\n";
+    foreach ($rows as $index => $row) {
+        $html .= "<tr><td>" . ($index + 1) . ".</td>";
+        foreach (['a', 'b'] as $side) {
+            $profileKey = $side . '_profile';
+            $profileId = array_key_exists($profileKey, $row) ? $row[$profileKey] : $row[$side . '_id'];
+            $name = utf8entities($row[$side . '_name']);
+            $html .= "<td>";
+            if (!empty($profileId)) {
+                $html .= "<a href='?view=playercard&amp;profile=" . (int) $profileId . "'>" . $name . "</a>";
+            } else {
+                $html .= $name;
+            }
+            $html .= "</td>";
+        }
+        $html .= "<td class='center'>" . (int) $row['a_to_b'] . "</td>";
+        $html .= "<td class='center'>" . (int) $row['b_to_a'] . "</td>";
+        $html .= "<td class='center'>" . (int) $row['total'] . "</td></tr>\n";
+    }
+    return $html . "</table>\n";
 }
 
 /**

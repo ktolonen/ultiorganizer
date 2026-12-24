@@ -10,10 +10,11 @@ include_once 'lib/country.functions.php';
 include_once 'lib/url.functions.php';
 
 $html = "";
-$clubId = iget("club");
+$clubId = intval(iget("club"));
 $profile = ClubInfo($clubId);
 
 $sort = "";
+$list = iget("list") ?: "playerscoresall";
 
 if (iget("sort")) {
     $sort = iget("sort");
@@ -165,15 +166,12 @@ if ($teams) {
 $teams = array_values(array_filter(ClubTeamsHistory($clubId), function ($team) {
     return CanAccessSeason($team['season']);
 }));
-$sqlClubTeams = "";
 if (count($teams)) {
-    $sqlClubTeams .= "(";
     $html .= "<h2>" . _("History") . ":</h2>\n";
     $html .= "<table style='white-space: nowrap;' border='0' cellspacing='0' cellpadding='2' width='90%'>\n";
     $html .= "<tr><th>" . _("Event") . "</th><th>" . _("Team") . "</th><th>" . _("Division") . "</th><th colspan='3'></th></tr>\n";
 
     foreach ($teams as $team) {
-        $sqlClubTeams .= $team['team_id'];
         $html .= "<tr>\n";
         $html .= "<td style='width:20%'>" . utf8entities(U_(SeasonName($team['season']))) . "</td>";
         $html .= "<td style='width:30%'><a href='?view=teamcard&amp;team=" . $team['team_id'] . "'>" . utf8entities($team['name']) . "</a></td>";
@@ -188,45 +186,58 @@ if (count($teams)) {
         $html .=  "<td style='width:10%'><a href='?view=games&amp;team=" . $team['team_id'] . "'>" . _("Games") . "</a></td>";
 
         $html .= "</tr>\n";
-        $sqlClubTeams .= ",";
     }
-    $sqlClubTeams .= "0) ";
     $html .= "</table>\n";
-}
-if (!empty($sqlClubTeams)) {
-    $html .= "<h2>" . _("All-time scoring leaders") . ":</h2>\n";
-    $viewUrl = "?view=clubcard&club=" . $clubId . "&amp;";
-    // create sql part for IN condition by imploding comma after each id
 
-    $scores = ScoreboardAllTime(1000, "", "", $sqlClubTeams, $sort);
+    $leadersUrl = "?view=clubcard&club=$clubId&list=playerscoresall#all-time-statistics";
+    $pairsUrl = "?view=clubcard&club=$clubId&list=playerpairsall#all-time-statistics";
+    $menutabs = [
+        _("All-time scoring leaders") => $leadersUrl,
+        _("All-time scoring pairs") => $pairsUrl,
+    ];
+    $html .= "<div id='all-time-statistics'>" . pageMenu($menutabs, $list === 'playerpairsall' ? $pairsUrl : $leadersUrl, false) . "</div>";
+    $teamIds = array_map('intval', array_column($teams, 'team_id'));
+    if ($list === 'playerpairsall') {
+        $html .= "<h2>" . _("All-time scoring pairs") . ":</h2>\n";
+        $pairs = ScoringPairsAllTime(100, $teamIds);
+        if ($pairs) {
+            $html .= ScoringPairsTable($pairs);
+        } else {
+            $html .= "<p>" . _("No scoring pairs are available") . "</p>";
+        }
+    } else {
+        $html .= "<h2>" . _("All-time scoring leaders") . ":</h2>\n";
+        $viewUrl = "?view=clubcard&club=" . $clubId . "&amp;";
+        $scores = ScoreboardAllTime(1000, "", "", "(" . implode(",", $teamIds) . ")", $sort);
 
-    $html .= "<table border='1' width='100%'>";
-    $html .= ColumnLegend(['games', 'assists', 'goals', 'total', 'callahans']);
-    $html .= "<tr><th>#</th><th>" . _("Name") . "</th><th>" . _("Latest event / team") . "</th>";
-    $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=games'>" . ColumnAbbrLabel('games') . "</a></th>";
-    $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=pass'>" . ColumnAbbrLabel('assists') . "</a></th>";
-    $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=goal'>" . ColumnAbbrLabel('goals') . "</a></th>";
-    $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=total'>" . ColumnAbbrLabel('total') . "</a></th>";
-    $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=callahan'>" . ColumnAbbrLabel('callahans') . "</a></th></tr>\n";
-    $i = 1;
-    foreach ($scores as $row) {
-        $html .= "<tr>\n";
-        $html .= "<td>" . $i++ . ".</td>";
-        $html .= "<td>";
-        $html .= "<a href='?view=playercard&amp;profile=" . $row['profile_id'] . "'>";
-        $player = PlayerProfile($row['profile_id']);
-        $html .= utf8entities($player['firstname'] . " " . $player['lastname']) . "</a>";
-        $html .= "</td>";
-        $html .= "<td>" . utf8entities(SeriesSeasonName($row['last_series'])) . " / " . utf8entities(TeamName($row['last_team'])) . "</td>";
-        $html .= "<td class='center'>" . $row['gamestotal'] . "</td>";
-        $html .= "<td class='center'>" . $row['passestotal'] . "</td>";
-        $html .= "<td class='center'>" . $row['goalstotal'] . "</td>";
-        $html .= "<td class='center'>" . $row['total'] . "</td>";
-        $html .= "<td class='center'>" . $row['callahanstotal'] . "</td>";
-        $html .= "</tr>\n";
+        $html .= "<table border='1' width='100%'>";
+        $html .= ColumnLegend(['games', 'assists', 'goals', 'total', 'callahans']);
+        $html .= "<tr><th>#</th><th>" . _("Name") . "</th><th>" . _("Latest event / team") . "</th>";
+        $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=games'>" . ColumnAbbrLabel('games') . "</a></th>";
+        $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=pass'>" . ColumnAbbrLabel('assists') . "</a></th>";
+        $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=goal'>" . ColumnAbbrLabel('goals') . "</a></th>";
+        $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=total'>" . ColumnAbbrLabel('total') . "</a></th>";
+        $html .= "<th class='center'><a class='thsort' href='" . $viewUrl . "sort=callahan'>" . ColumnAbbrLabel('callahans') . "</a></th></tr>\n";
+        $i = 1;
+        foreach ($scores as $row) {
+            $html .= "<tr>\n";
+            $html .= "<td>" . $i++ . ".</td>";
+            $html .= "<td>";
+            $html .= "<a href='?view=playercard&amp;profile=" . $row['profile_id'] . "'>";
+            $player = PlayerProfile($row['profile_id']);
+            $html .= utf8entities($player['firstname'] . " " . $player['lastname']) . "</a>";
+            $html .= "</td>";
+            $html .= "<td>" . utf8entities(SeriesSeasonName($row['last_series'])) . " / " . utf8entities(TeamName($row['last_team'])) . "</td>";
+            $html .= "<td class='center'>" . $row['gamestotal'] . "</td>";
+            $html .= "<td class='center'>" . $row['passestotal'] . "</td>";
+            $html .= "<td class='center'>" . $row['goalstotal'] . "</td>";
+            $html .= "<td class='center'>" . $row['total'] . "</td>";
+            $html .= "<td class='center'>" . $row['callahanstotal'] . "</td>";
+            $html .= "</tr>\n";
+        }
+
+        $html .= "</table>\n";
     }
-
-    $html .= "</table>\n";
 }
 if ($_SESSION['uid'] != 'anonymous') {
     $html .= "<div style='float:left;'><hr/><a href='?view=user/addmedialink&amp;club=$clubId'>" . _("Add media") . "</a></div>";

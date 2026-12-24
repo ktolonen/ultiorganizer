@@ -206,6 +206,97 @@ function AlltimeScoreboard($season, $seriestype)
     return DBQueryToArray($query);
 }
 
+/** Count each assisted goal once, grouped by the two profiles or event roster entries. */
+function ScoringPairCountsSql(array $teamIds, bool $byType, bool $roster): string
+{
+    $id = $roster ? 'player_id' : 'profile_id';
+    $players = $roster ? 'uo_player' : 'uo_player_stats';
+    $types = $byType ? ', se.type AS season_type, ser.type AS series_type' : '';
+    $query = "SELECT LEAST(a.$id, b.$id) AS a_id, GREATEST(a.$id, b.$id) AS b_id,
+            SUM(a.$id < b.$id) AS a_to_b, SUM(a.$id > b.$id) AS b_to_a, COUNT(*) AS total$types
+        FROM uo_goal goal
+        INNER JOIN uo_game g ON g.game_id = goal.game
+        INNER JOIN $players a ON a.player_id = goal.assist
+        INNER JOIN $players b ON b.player_id = goal.scorer AND b.team = a.team
+        INNER JOIN uo_team t ON t.team_id = a.team
+        INNER JOIN uo_series ser ON ser.series_id = t.series
+        INNER JOIN uo_season se ON se.season_id = ser.season
+        INNER JOIN uo_played pa ON pa.game = goal.game AND pa.player = goal.assist
+        INNER JOIN uo_played pb ON pb.game = goal.game AND pb.player = goal.scorer
+        WHERE g.isongoing = 0 AND goal.iscallahan = 0 AND a.$id <> b.$id
+        AND a.team = IF(goal.ishomegoal, g.hometeam, g.visitorteam)
+        AND ser.season IN (" . AccessibleSeasonIdListSql() . ")
+        AND EXISTS (SELECT 1 FROM uo_game_pool gp
+            INNER JOIN uo_pool pool ON pool.pool_id = gp.pool
+            WHERE gp.game = g.game_id AND gp.timetable = 1 AND pool.series = ser.series_id)";
+
+    if ($roster) {
+        $query .= " AND (a.profile_id IS NULL OR b.profile_id IS NULL OR a.profile_id <> b.profile_id)";
+    } else {
+        $query .= " AND a.profile_id > 0 AND b.profile_id > 0
+            AND a.season = ser.season AND b.season = ser.season";
+    }
+    if ($teamIds) {
+        $query .= " AND a.team IN (" . implode(',', array_map('intval', $teamIds)) . ")";
+    }
+    return $query . " GROUP BY a_id, b_id" . ($byType ? ", se.type, ser.type" : "");
+}
+
+/** Put the more frequent assister first, retaining ID order when the counts are tied. */
+function ScoringPairByAssists(array $pair): array
+{
+    if ($pair['b_to_a'] > $pair['a_to_b']) {
+        [$pair['a_to_b'], $pair['b_to_a']] = [$pair['b_to_a'], $pair['a_to_b']];
+        [$pair['a_id'], $pair['b_id']] = [$pair['b_id'], $pair['a_id']];
+        [$pair['a_name'], $pair['b_name']] = [$pair['b_name'], $pair['a_name']];
+        if (array_key_exists('a_profile', $pair)) {
+            [$pair['a_profile'], $pair['b_profile']] = [$pair['b_profile'], $pair['a_profile']];
+        }
+    }
+    return $pair;
+}
+
+/** Rank profile pairs across the selected teams, optionally within each event and division type. */
+function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = false): array
+{
+    if ($limit < 1) {
+        return [];
+    }
+    $counts = ScoringPairCountsSql($teamIds, $byType, false);
+    $order = "total DESC, a_id, b_id";
+    if ($byType) {
+        $ranked = "SELECT counts.*, ROW_NUMBER() OVER (
+            PARTITION BY season_type, series_type ORDER BY $order) AS pair_rank
+            FROM ($counts) counts";
+        $selection = "WHERE pairs.pair_rank <= $limit ORDER BY season_type, series_type, pair_rank";
+    } else {
+        $ranked = "$counts ORDER BY $order LIMIT $limit";
+        $selection = "ORDER BY $order";
+    }
+    $rows = DBQueryToArray("SELECT pairs.*,
+            COALESCE(NULLIF(TRIM(CONCAT_WS(' ', a.firstname, a.lastname)), ''), CONCAT('#', a.profile_id)) AS a_name,
+            COALESCE(NULLIF(TRIM(CONCAT_WS(' ', b.firstname, b.lastname)), ''), CONCAT('#', b.profile_id)) AS b_name
+        FROM ($ranked) pairs
+        INNER JOIN uo_player_profile a ON a.profile_id = pairs.a_id
+        INNER JOIN uo_player_profile b ON b.profile_id = pairs.b_id
+        $selection");
+    return array_map('ScoringPairByAssists', $rows);
+}
+
+/** Include event roster players even when they have no profile or archived statistics. */
+function TeamScoringPairs(int $teamId): array
+{
+    $counts = ScoringPairCountsSql([$teamId], false, true);
+    $rows = DBQueryToArray("SELECT pairs.*, a.profile_id AS a_profile, b.profile_id AS b_profile,
+            TRIM(CONCAT_WS(' ', a.firstname, a.lastname)) AS a_name,
+            TRIM(CONCAT_WS(' ', b.firstname, b.lastname)) AS b_name
+        FROM ($counts) pairs
+        INNER JOIN uo_player a ON a.player_id = pairs.a_id
+        INNER JOIN uo_player b ON b.player_id = pairs.b_id
+        ORDER BY total DESC, a_id, b_id");
+    return array_map('ScoringPairByAssists', $rows);
+}
+
 function ScoreboardAllTime($limit, $seasontype = "", $seriestype = "", $club = "", $sorting = "")
 {
 
