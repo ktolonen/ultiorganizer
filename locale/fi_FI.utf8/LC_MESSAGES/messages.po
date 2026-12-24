@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 08:51+0200\n"
+"POT-Creation-Date: 2026-12-24 11:20+0200\n"
 "PO-Revision-Date: \n"
 "Last-Translator: stm <stm2@sourceforge.net>\n"
 "Language-Team: Ultiorganizer\n"
@@ -25,8 +25,8 @@ msgid " (enter '0' if not live)"
 msgstr " (syötä '0', jos ei ole live)"
 
 #: cust/default/pdfscoresheet.php:194 cust/default/pdfscoresheet.php:204
-#: cust/default/teamplayers.functions.php:22 cust/slkl/pdfscoresheet.php:158
-#: cust/slkl/pdfscoresheet.php:168 user/teamplayers.php:168
+#: cust/default/teamplayers.functions.php:22 cust/slkl/pdfscoresheet.php:161
+#: cust/slkl/pdfscoresheet.php:171 user/teamplayers.php:168
 msgid "#"
 msgstr "#"
 
@@ -65,7 +65,7 @@ msgstr "%d käännösavainta saatavilla."
 msgid "%d&nbsp;min."
 msgstr "%d&nbsp;min."
 
-#: lib/game.functions.php:973 lib/scoresheethistory.functions.php:732
+#: lib/game.functions.php:973 lib/scoresheethistory.functions.php:733
 #: user/scoresheethistory.php:190
 #, php-format
 msgid "%s - new point cap %d"
@@ -76,8 +76,8 @@ msgstr "%s - uusi pistekatto %d"
 msgid "%s called at"
 msgstr "%s ilmoitettu ajassa"
 
-#: lib/scoresheethistory.functions.php:626
-#: lib/scoresheethistory.functions.php:724
+#: lib/scoresheethistory.functions.php:627
+#: lib/scoresheethistory.functions.php:725
 #, php-format
 msgid "%s removed"
 msgstr "%s poistettu"
@@ -130,7 +130,7 @@ msgstr "-> %d"
 msgid "..."
 msgstr "..."
 
-#: cust/default/pdfscoresheet.php:254 cust/slkl/pdfscoresheet.php:218
+#: cust/default/pdfscoresheet.php:254 cust/slkl/pdfscoresheet.php:221
 msgid "1. Mark the team captain with the letter C into the info grid."
 msgstr "1. Merkitse joukkueen kapteeni kirjaimella C tietoruutuun."
 
@@ -138,7 +138,7 @@ msgstr "1. Merkitse joukkueen kapteeni kirjaimella C tietoruutuun."
 msgid "1st half"
 msgstr "1. puoliaika"
 
-#: cust/default/pdfscoresheet.php:255 cust/slkl/pdfscoresheet.php:219
+#: cust/default/pdfscoresheet.php:255 cust/slkl/pdfscoresheet.php:222
 msgid "2. Mark the spirit captain with the letters SC into the info grid."
 msgstr "2. Merkitse spiritkapteeni kirjaimilla SC tietoruutuun."
 
@@ -146,7 +146,7 @@ msgstr "2. Merkitse spiritkapteeni kirjaimilla SC tietoruutuun."
 msgid "2nd half"
 msgstr "2. puoliaika"
 
-#: cust/default/pdfscoresheet.php:256 cust/slkl/pdfscoresheet.php:220
+#: cust/default/pdfscoresheet.php:256 cust/slkl/pdfscoresheet.php:223
 msgid "3. Mark players who will play with an X in the Play column."
 msgstr "3. Merkitse pelaavat pelaajat X:llä Play-sarakkeeseen."
 
@@ -154,7 +154,7 @@ msgstr "3. Merkitse pelaavat pelaajat X:llä Play-sarakkeeseen."
 msgid "3rd party API settings"
 msgstr "Ulkopuolisten palvelujen asennukset"
 
-#: cust/default/pdfscoresheet.php:257 cust/slkl/pdfscoresheet.php:221
+#: cust/default/pdfscoresheet.php:257 cust/slkl/pdfscoresheet.php:224
 msgid "4. Add jersey numbers for players in the # column."
 msgstr "4. Lisää pelaajien pelinumerot #-sarakkeeseen."
 
@@ -174,7 +174,7 @@ msgstr ""
 msgid "<b>more than once</b>, in this category"
 msgstr "<b>useammin kuin kerran</b> tässä kategoriassa"
 
-#: poolstatus.php:622 poolstatus.php:739 poolstatus.php:752
+#: poolstatus.php:578 poolstatus.php:649 poolstatus.php:662
 msgid "???"
 msgstr "???"
 
@@ -281,7 +281,7 @@ msgstr "Akkreditointi vastaava"
 msgid "Accredited"
 msgstr "Akkreditoitu"
 
-#: clubcard.php:91 playercard.php:133 teamcard.php:66 user/clubprofile.php:184
+#: clubcard.php:92 playercard.php:133 teamcard.php:66 user/clubprofile.php:184
 #: user/playerprofile.php:327 user/teamprofile.php:121
 msgid "Achievements"
 msgstr "Saavutukset"
@@ -295,7 +295,7 @@ msgstr "Kuittaa"
 msgid "Acknowledged"
 msgstr "Kuitattu"
 
-#: lib/scoresheethistory.functions.php:951
+#: lib/scoresheethistory.functions.php:952
 #, php-format
 msgid ""
 "Acknowledgement not restored for player %s: accreditation right missing for "
@@ -319,7 +319,7 @@ msgstr "Aktiivinen"
 #: admin/adduser.php:153 admin/clubs.php:55 admin/clubs.php:90
 #: admin/locations.php:73 admin/poolmoves.php:403 admin/seasonpools.php:309
 #: admin/seasons.php:175 admin/seasonseries.php:173 admin/seasonteams.php:260
-#: admin/serieformats.php:67 admin/timekeepertemplates.php:67
+#: admin/serieformats.php:68 admin/timekeepertemplates.php:68
 #: admin/translations.php:519 user/addextraemail.php:95 user/enrollteam.php:139
 #: user/teamplayers.php:275 user/userinfo.php:383 user/userinfo.php:521
 msgid "Add"
@@ -358,7 +358,7 @@ msgstr "Lisää linkki"
 msgid "Add location"
 msgstr "Lisää pelipaikka"
 
-#: clubcard.php:232 gameplay.php:701 playercard.php:636 teamcard.php:853
+#: clubcard.php:243 gameplay.php:701 playercard.php:636 teamcard.php:858
 #: admin/editgame.php:150
 msgid "Add media"
 msgstr "Lisää media"
@@ -441,7 +441,7 @@ msgstr ""
 msgid "Adding the user failed. Please contact the system administrator."
 msgstr "Käyttäjän lisääminen epäonnistui. Ota yhteyttä järjestelmänvalvojaan."
 
-#: scorekeeper/addscoresheet.php:468
+#: scorekeeper/addscoresheet.php:445
 msgid "Additional game data"
 msgstr "Lisätiedot"
 
@@ -574,9 +574,13 @@ msgstr "Kaikki joukkueet"
 msgid "All time"
 msgstr "Yhteenveto"
 
-#: clubcard.php:197 statistics.php:27 statistics.php:134
+#: clubcard.php:195 clubcard.php:209 statistics.php:27 statistics.php:135
 msgid "All-time scoring leaders"
 msgstr "Kaikkienaikojen pistepörssi"
+
+#: clubcard.php:196 clubcard.php:201 statistics.php:28 statistics.php:235
+msgid "All-time scoring pairs"
+msgstr "Kaikkien aikojen tutkaparit"
 
 #: admin/spiritsettings.php:78
 msgid ""
@@ -748,7 +752,7 @@ msgstr "Haluatko varmasti poistaa sivunlatauslaskurit?"
 msgid "Are you sure you want to reset the visitor counter?"
 msgstr "Haluatko varmasti nollata kävijälaskurin?"
 
-#: user/addscoresheet.php:840
+#: user/addscoresheet.php:873
 msgid "As a separator in the time field you can use "
 msgstr "Aikakentän erottimena voit käyttää "
 
@@ -779,7 +783,7 @@ msgstr ""
 #: gameplay.php:273 cust/bula/pdfscoresheet.php:595
 #: cust/default/pdfscoresheet.php:615 cust/gummis/pdfscoresheet.php:664
 #: cust/slkl/pdfscoresheet.php:596 cust/wfdf/pdfscoresheet.php:1234
-#: cust/windmill/pdfscoresheet.php:596 scorekeeper/addscoresheet.php:410
+#: cust/windmill/pdfscoresheet.php:596 scorekeeper/addscoresheet.php:387
 #: user/addscoresheet.php:904 user/scoresheethistory.php:585
 msgid "Assist"
 msgstr "Syöttäjä"
@@ -789,11 +793,19 @@ msgid "Assisting player not on the roster"
 msgstr "Maalin syöttäjä ei ole pelaajalistalla"
 
 #: gamecard.php:241 gamecard.php:247 gameplay.php:150 gameplay.php:171
-#: playerlist.php:36 poolstatus.php:161 poolstatus.php:187 seriesstatus.php:309
+#: playerlist.php:39 poolstatus.php:161 poolstatus.php:187 seriesstatus.php:309
 #: teamcard.php:124 teamcard.php:169 ext/poolscoreboard.php:41
 #: ext/teamscoreboard.php:56 lib/common.functions.php:1691
 msgid "Assists"
 msgstr "Syötöt"
+
+#: lib/common.functions.php:1700
+msgid "Assists from A to B"
+msgstr "Syötöt pelaajalta A pelaajalle B"
+
+#: lib/common.functions.php:1702
+msgid "Assists from B to A"
+msgstr "Syötöt pelaajalta B pelaajalle A"
 
 #: cust/wfdf/pdfscoresheet.php:1348
 msgid ""
@@ -819,7 +831,7 @@ msgstr "Automaattinen akkreditointi"
 msgid "Automatic final standings, not confirmed"
 msgstr "Automaattiset lopulliset sijoitukset, ei vahvistettu"
 
-#: teamcard.php:281 lib/common.functions.php:1702
+#: teamcard.php:286 lib/common.functions.php:1706
 msgid "Average"
 msgstr "Keskiarvo"
 
@@ -834,14 +846,14 @@ msgstr "Kaikkien pelien keskiarvo"
 #: cust/default/pdfscoresheet.php:614 cust/default/pdfscoresheet.php:648
 #: cust/gummis/pdfscoresheet.php:548 cust/gummis/pdfscoresheet.php:579
 #: cust/gummis/pdfscoresheet.php:648 cust/gummis/pdfscoresheet.php:663
-#: cust/gummis/pdfscoresheet.php:694 cust/slkl/pdfscoresheet.php:452
-#: cust/slkl/pdfscoresheet.php:485 cust/slkl/pdfscoresheet.php:573
-#: cust/slkl/pdfscoresheet.php:590 cust/wfdf/pdfscoresheet.php:99
+#: cust/gummis/pdfscoresheet.php:694 cust/slkl/pdfscoresheet.php:455
+#: cust/slkl/pdfscoresheet.php:488 cust/slkl/pdfscoresheet.php:575
+#: cust/slkl/pdfscoresheet.php:595 cust/wfdf/pdfscoresheet.php:99
 #: cust/wfdf/pdfscoresheet.php:331 cust/wfdf/pdfscoresheet.php:439
 #: cust/windmill/pdfscoresheet.php:463 cust/windmill/pdfscoresheet.php:494
 #: cust/windmill/pdfscoresheet.php:577 cust/windmill/pdfscoresheet.php:595
 #: user/adddefensesheet.php:268 user/adddefensesheet.php:358
-#: user/addscoresheet.php:655
+#: user/addscoresheet.php:669
 msgid "Away"
 msgstr "Vieras"
 
@@ -850,14 +862,14 @@ msgid "Away spirit stoppages"
 msgstr "Vierasjoukkueen spirit-keskeytykset"
 
 #: cust/bula/pdfscoresheet.php:72 cust/default/pdfscoresheet.php:68
-#: cust/gummis/pdfscoresheet.php:70 cust/slkl/pdfscoresheet.php:68
-#: cust/windmill/pdfscoresheet.php:72 lib/scoresheethistory.functions.php:716
+#: cust/gummis/pdfscoresheet.php:70 cust/slkl/pdfscoresheet.php:69
+#: cust/windmill/pdfscoresheet.php:72 lib/scoresheethistory.functions.php:717
 #: plugins/playoff_designer.php:74 user/adddefensesheet.php:211
-#: user/addscoresheet.php:691
+#: user/addscoresheet.php:705
 msgid "Away team"
 msgstr "Vierasjoukkue"
 
-#: admin/editgame.php:231 lib/scoresheethistory.functions.php:641
+#: admin/editgame.php:231 lib/scoresheethistory.functions.php:642
 #: user/scoresheethistory.php:206
 msgid "Away team forfeited"
 msgstr "Vierasjoukkue luovutti"
@@ -867,7 +879,7 @@ msgid "BULA"
 msgstr "BULA"
 
 #: admin/addserieformats.php:158 admin/addtimekeepertemplate.php:152
-#: admin/select_teams.php:160 spiritkeeper/editgame.php:141
+#: admin/select_teams.php:160 spiritkeeper/editgame.php:99
 #: spiritkeeper/teamgames.php:127
 msgid "Back"
 msgstr "Takaisin"
@@ -892,7 +904,7 @@ msgid "Back to game list"
 msgstr "Takaisin pelilistaan"
 
 #: scorekeeper/addplayerlists.php:262 scorekeeper/addresult.php:163
-#: scorekeeper/addscoresheet.php:495 scorekeeper/gameplay.php:134
+#: scorekeeper/addscoresheet.php:472 scorekeeper/gameplay.php:134
 #: user/adddefensesheet.php:335 user/addscoresheet.php:876
 msgid "Back to game responsibilities"
 msgstr "Takaisin vastuupeleihin"
@@ -902,7 +914,7 @@ msgid "Back to gameplay"
 msgstr "Takaisin pelin kulkuun"
 
 #: scorekeeper/addcomment.php:48 scorekeeper/addfirstoffence.php:72
-#: scorekeeper/addhalftime.php:113 scorekeeper/addofficial.php:26
+#: scorekeeper/addhalftime.php:118 scorekeeper/addofficial.php:26
 #: scorekeeper/addplayerlists.php:260 scorekeeper/addscorecap.php:109
 #: scorekeeper/addspirittimeouts.php:179 scorekeeper/addtimeouts.php:163
 #: scorekeeper/deletescore.php:45
@@ -933,7 +945,7 @@ msgstr "Beach Ultimate Lovers Association"
 msgid "Blogger"
 msgstr "Blogger"
 
-#: admin/editgame.php:232 lib/scoresheethistory.functions.php:642
+#: admin/editgame.php:232 lib/scoresheethistory.functions.php:643
 #: user/scoresheethistory.php:207
 msgid "Both teams forfeited"
 msgstr "Molemmat joukkueet luovuttivat"
@@ -942,7 +954,7 @@ msgstr "Molemmat joukkueet luovuttivat"
 msgid "Bracket"
 msgstr "Kaavio"
 
-#: statistics.php:50 statistics.php:269 lib/pool.functions.php:303
+#: statistics.php:51 statistics.php:289 lib/pool.functions.php:303
 #: lib/standings.functions.php:953
 msgid "Bronze"
 msgstr "Pronssi"
@@ -1018,7 +1030,7 @@ msgstr "Rikehuuto tai keskustelu"
 msgid "Callahan"
 msgstr "Callahan"
 
-#: statistics.php:162
+#: statistics.php:163
 msgid "Callahan TOP 20"
 msgstr "Callahan TOP 20"
 
@@ -1027,7 +1039,7 @@ msgid "Callahan defence"
 msgstr "Callahan-puolustus"
 
 #: gameplay.php:307 playercard.php:608 lib/game.functions.php:820
-#: scorekeeper/addscoresheet.php:26 scorekeeper/addscoresheet.php:417
+#: scorekeeper/addscoresheet.php:26 scorekeeper/addscoresheet.php:394
 msgid "Callahan goal"
 msgstr "Callahan-maali"
 
@@ -1039,7 +1051,7 @@ msgstr "Callahan-maali"
 #: admin/select_userrole.php:51 admin/select_userrole.php:54
 #: admin/select_userrole.php:57 admin/select_userrole.php:60
 #: admin/translations.php:544 admin/translations.php:546
-#: scorekeeper/addscoresheet.php:464 user/adddefensesheet.php:319
+#: scorekeeper/addscoresheet.php:441 user/adddefensesheet.php:319
 #: user/addscoresheet.php:864 user/select_poolselector.php:26
 #: user/select_poolselector.php:29 user/select_poolselector.php:32
 #: user/select_poolselector.php:35 user/teamplayers.php:286
@@ -1051,11 +1063,11 @@ msgstr "Peruuta"
 msgid "Cancel and return to scoresheet"
 msgstr "Peruuta ja palaa pöytäkirjaan"
 
-#: lib/scoresheethistory.functions.php:721
+#: lib/scoresheethistory.functions.php:722
 msgid "Cap event"
 msgstr "Cap-tapahtuma"
 
-#: teamcard.php:53 lib/scoresheethistory.functions.php:596
+#: teamcard.php:53 lib/scoresheethistory.functions.php:597
 #: user/scoresheethistory.php:110 user/teamprofile.php:115
 msgid "Captain"
 msgstr "Kapteeni"
@@ -1070,13 +1082,13 @@ msgstr ""
 "yliviivataan ja tarvittaessa pelinumerot korjataan."
 
 #: cust/bula/pdfscoresheet.php:562 cust/default/pdfscoresheet.php:583
-#: cust/gummis/pdfscoresheet.php:636 cust/slkl/pdfscoresheet.php:557
+#: cust/gummis/pdfscoresheet.php:636 cust/slkl/pdfscoresheet.php:559
 #: cust/wfdf/pdfscoresheet.php:1155 cust/wfdf/pdfscoresheet.php:1189
 #: cust/windmill/pdfscoresheet.php:563
 msgid "Captains' signatures"
 msgstr "Kapteenien allekirjoitukset"
 
-#: teamcard.php:279 admin/addseasons.php:257 admin/eventviewer.php:141
+#: teamcard.php:284 admin/addseasons.php:257 admin/eventviewer.php:141
 msgid "Category"
 msgstr "Kategoria"
 
@@ -1191,7 +1203,7 @@ msgstr ""
 "Valitse, päivitetäänkö olemassa oleva tapahtuma vai tuodaanko tilannevedos "
 "uutena tapahtumana."
 
-#: clubcard.php:57 user/clubprofile.php:171
+#: clubcard.php:58 user/clubprofile.php:171
 msgid "City"
 msgstr "Kaupunki"
 
@@ -1203,7 +1215,7 @@ msgstr ""
 "Siivoa orvot rivit asettamalla tyhjät vierasavaimet arvoon NULL tai poista/"
 "siirrä alirivit toiseen kohteeseen."
 
-#: admin/dbequalize.php:239 scorekeeper/addhalftime.php:111
+#: admin/dbequalize.php:239 scorekeeper/addhalftime.php:116
 #: user/addresult.php:126
 msgid "Clear"
 msgstr "Tyhjennä"
@@ -1247,7 +1259,7 @@ msgstr ""
 msgid "Client Library version"
 msgstr "Client Library version"
 
-#: scorekeeper/addresult.php:105 scorekeeper/auth.php:170
+#: scorekeeper/addresult.php:105 scorekeeper/auth.php:190
 msgid "Clock not running"
 msgstr "Kello ei käy"
 
@@ -1261,7 +1273,7 @@ msgstr "Sulje"
 msgid "Club"
 msgstr "Seura"
 
-#: clubcard.php:22 user/respteams.php:46
+#: clubcard.php:23 user/respteams.php:46
 msgid "Club card"
 msgstr "Seuraprofiili"
 
@@ -1269,11 +1281,11 @@ msgstr "Seuraprofiili"
 msgid "Club information"
 msgstr "Seuran tiedot"
 
-#: clubcard.php:26 user/clubprofile.php:45
+#: clubcard.php:27 user/clubprofile.php:45
 msgid "Club not found"
 msgstr "Seuraa ei löydy"
 
-#: clubcard.php:99
+#: clubcard.php:100
 msgid "Club pages"
 msgstr "Seuran sivut"
 
@@ -1329,11 +1341,11 @@ msgid "Comment by %s at %s"
 msgstr "Kommentoinut %s (%s)"
 
 #: scorekeeper/addcomment.php:21 spiritkeeper/editgame.php:87
-#: user/addscoresheet.php:523 user/addspirit.php:215
+#: user/addscoresheet.php:536 user/addspirit.php:215
 msgid "Comment not saved."
 msgstr "Kommenttia ei tallennettu."
 
-#: gameplay.php:684 teamcard.php:324 teamcard.php:368
+#: gameplay.php:684 teamcard.php:329 teamcard.php:373
 msgid "Comments"
 msgstr "Kommentit"
 
@@ -1407,7 +1419,7 @@ msgstr "Tilannevedoksessa on ristiriitaisia pelaajaprofiilien tunnisteita."
 msgid "Contact person"
 msgstr "Yhteyshenkilö"
 
-#: clubcard.php:77 menufunctions.php:806 user/clubprofile.php:178
+#: clubcard.php:78 menufunctions.php:806 user/clubprofile.php:178
 #: user/contacts.php:6 user/contacts.php:18
 msgid "Contacts"
 msgstr "Yhteystiedot"
@@ -1462,7 +1474,7 @@ msgstr ""
 msgid "Correct the errors and try again"
 msgstr "Korjaa virheet ja yritä uudelleen"
 
-#: scorekeeper/addscoresheet.php:462
+#: scorekeeper/addscoresheet.php:439
 msgid "Correct the errors or save the goal with errors."
 msgstr "Korjaa virheet tai tallenna maali virheineen."
 
@@ -1483,7 +1495,7 @@ msgstr ""
 msgid "Could not read import file."
 msgstr "Tuontitiedostoa ei voitu lukea."
 
-#: scorekeeper/addfirstoffence.php:20
+#: scorekeeper/addfirstoffence.php:20 user/addscoresheet.php:530
 msgid ""
 "Could not save the opening ratio. Review the current settings and try again."
 msgstr ""
@@ -1503,7 +1515,7 @@ msgstr ""
 msgid "Countries"
 msgstr "Maat"
 
-#: clubcard.php:49 admin/addseasonteams.php:167 admin/seasonteams.php:178
+#: clubcard.php:50 admin/addseasonteams.php:167 admin/seasonteams.php:178
 #: admin/seriesseeding.php:51 user/clubprofile.php:168 user/enrollteam.php:82
 msgid "Country"
 msgstr "Kotimaa"
@@ -1566,7 +1578,7 @@ msgid "Current image"
 msgstr "Nykyinen kuva"
 
 #: scorekeeper/addscorecap.php:70 user/adddefensesheet.php:303
-#: user/addscoresheet.php:782
+#: user/addscoresheet.php:848
 msgid "Current score"
 msgstr "Tilanne"
 
@@ -1649,7 +1661,7 @@ msgstr "Oletuskieli"
 msgid "Default Timezone"
 msgstr "Oletusaikavyöhyke"
 
-#: lib/scoresheethistory.functions.php:675 user/adddefensesheet.php:136
+#: lib/scoresheethistory.functions.php:676 user/adddefensesheet.php:136
 #: user/adddefensesheet.php:141 user/adddefensesheet.php:167
 #: user/adddefensesheet.php:176
 msgid "Defence"
@@ -1681,14 +1693,14 @@ msgid "Defence sheet saved"
 msgstr "Puolustuspöytäkirja tallennettu"
 
 #: defensestatus.php:82 defensestatus.php:84 gameplay.php:718 gameplay.php:741
-#: teamcard.php:127 teamcard.php:432 teamcard.php:523
+#: teamcard.php:127 teamcard.php:437 teamcard.php:528
 #: cust/wfdf/pdfscoresheet.php:252 lib/common.functions.php:1696
-#: lib/scoresheethistory.functions.php:669 user/scoresheethistory.php:517
+#: lib/scoresheethistory.functions.php:670 user/scoresheethistory.php:517
 #: user/scoresheethistory.php:685
 msgid "Defences"
 msgstr "Puolustukset"
 
-#: lib/scoresheethistory.functions.php:664
+#: lib/scoresheethistory.functions.php:665
 #, php-format
 msgid "Defences removed: %d"
 msgstr "Puolustuksia poistettu: %d"
@@ -1703,8 +1715,8 @@ msgstr "Puolustuspisteet"
 msgid "Delete"
 msgstr "Poista"
 
-#: scorekeeper/addcomment.php:39 spiritkeeper/editgame.php:117
-#: spiritkeeper/submitsotg.php:94 user/addscoresheet.php:711
+#: scorekeeper/addcomment.php:39 spiritkeeper/editgame.php:119
+#: spiritkeeper/submitsotg.php:94 user/addscoresheet.php:725
 #: user/addspirit.php:29
 msgid "Delete comment"
 msgstr "Poista kommentti"
@@ -1729,7 +1741,7 @@ msgstr "Poistetaanko valittujen käyttäjien tapahtumien käyttöoikeudet?"
 msgid "Delete events"
 msgstr "Poista tapahtumat"
 
-#: scorekeeper/addscoresheet.php:324 scorekeeper/deletescore.php:33
+#: scorekeeper/addscoresheet.php:301 scorekeeper/deletescore.php:33
 msgid "Delete goal"
 msgstr "Poista maali"
 
@@ -1738,7 +1750,7 @@ msgstr "Poista maali"
 msgid "Delete image"
 msgstr "Poista kuva"
 
-#: scorekeeper/deletescore.php:22 user/addscoresheet.php:834
+#: scorekeeper/deletescore.php:22 user/addscoresheet.php:867
 msgid "Delete last goal"
 msgstr "Poista edellinen maali"
 
@@ -1865,10 +1877,10 @@ msgstr "Kuittaa"
 msgid "Disqualified"
 msgstr "Hylätty"
 
-#: clubcard.php:147 clubcard.php:173 countrycard.php:32 countrycard.php:86
+#: clubcard.php:148 clubcard.php:172 countrycard.php:32 countrycard.php:86
 #: countrycard.php:94 games.php:257 playercard.php:255 playercard.php:334
-#: playercard.php:435 playercard.php:506 teamcard.php:200 teamcard.php:420
-#: teamcard.php:621 teamcard.php:820 teams.php:189 admin/accreditation.php:195
+#: playercard.php:435 playercard.php:506 teamcard.php:205 teamcard.php:425
+#: teamcard.php:626 teamcard.php:825 teams.php:189 admin/accreditation.php:195
 #: admin/accreditation.php:257 admin/addseasonpools.php:252
 #: admin/addseasonpools.php:270 admin/addseasonteams.php:174
 #: admin/dbequalize.php:210 admin/dbequalize.php:249 admin/dbequalize.php:290
@@ -1879,7 +1891,7 @@ msgstr "Hylätty"
 #: admin/spirit.php:541 admin/stats.php:138 admin/tdtools.php:24
 #: admin/tdtools.php:60 cust/bula/pdfscoresheet.php:73
 #: cust/default/pdfscoresheet.php:69 cust/gummis/pdfscoresheet.php:71
-#: cust/slkl/pdfscoresheet.php:69 cust/wfdf/pdfscoresheet.php:281
+#: cust/slkl/pdfscoresheet.php:70 cust/wfdf/pdfscoresheet.php:281
 #: cust/wfdf/pdfscoresheet.php:1604 cust/windmill/pdfscoresheet.php:73
 #: lib/search.functions.php:37 lib/search.functions.php:71
 #: lib/search.functions.php:79 lib/search.functions.php:113
@@ -2126,7 +2138,7 @@ msgstr "Upotus ja vienti"
 msgid "Embedding Ultiorganizer into other pages"
 msgstr "Pelikoneen linkitys muille sivuille"
 
-#: scorekeeper/addscoresheet.php:312 scorekeeper/endgame.php:83
+#: scorekeeper/addscoresheet.php:289 scorekeeper/endgame.php:83
 msgid "End game"
 msgstr "Päätä peli"
 
@@ -2196,7 +2208,7 @@ msgstr "Syötä paperipöytäkirjan peliviite # suoraa linkkiä varten: "
 msgid "Enter the game ref. # on the paper spirit sheet for a direct link: "
 msgstr "Syötä paperisen spirit-lomakkeen peliviite # suoraa linkkiä varten: "
 
-#: scorekeeper/addscoresheet.php:358 user/adddefensesheet.php:194
+#: scorekeeper/addscoresheet.php:335 user/adddefensesheet.php:194
 #: user/adddefensesheet.php:197 user/addscoresheet.php:673
 #: user/addscoresheet.php:676
 msgid "Enter the players for this game."
@@ -2218,14 +2230,14 @@ msgstr "Virhe: Tuloksia ei voitu tallentaa."
 msgid "Error: unknown event."
 msgstr "Virhe: tuntematon tapahtuma."
 
-#: lib/game.functions.php:3102
+#: lib/game.functions.php:3143
 #, php-format
 msgid "Errors: %s."
 msgstr "Virheet: %s."
 
-#: clubcard.php:173 countrycard.php:86 countrycard.php:94 menufunctions.php:681
-#: playercard.php:255 playercard.php:435 statistics.php:50 statistics.php:103
-#: statistics.php:269 teamcard.php:419 teamcard.php:620
+#: clubcard.php:172 countrycard.php:86 countrycard.php:94 menufunctions.php:681
+#: playercard.php:255 playercard.php:435 statistics.php:51 statistics.php:104
+#: statistics.php:289 teamcard.php:424 teamcard.php:625
 #: admin/accreditation.php:136 admin/addreservation.php:196
 #: admin/addseasons.php:246 admin/apitokens.php:134 admin/dbequalize.php:249
 #: admin/dbequalize.php:290 admin/dbequalize.php:310 admin/privacyplayer.php:86
@@ -2314,11 +2326,11 @@ msgstr "Tapahtumavastaava"
 msgid "Event statistics"
 msgstr "Tapahtuman tilastot"
 
-#: lib/scoresheethistory.functions.php:794
+#: lib/scoresheethistory.functions.php:795
 msgid "Event statistics have already been computed."
 msgstr "Tapahtuman tilastot on jo laskettu."
 
-#: statistics.php:81 statistics.php:292
+#: statistics.php:82 statistics.php:312
 msgid "Event statistics have not yet been computed"
 msgstr "Tapahtuman tilastoja ei ole vielä laskettu"
 
@@ -2330,7 +2342,7 @@ msgstr "Vietävää tapahtumaa ei löydy"
 msgid "Event to replace doesn't exist"
 msgstr "Päivitettävää tapahtumaa ei löydy"
 
-#: playercard.php:334 playercard.php:506 teamcard.php:512 teamcard.php:709
+#: playercard.php:334 playercard.php:506 teamcard.php:517 teamcard.php:714
 msgid "Event type"
 msgstr "Tapahtuman tyyppi"
 
@@ -2338,7 +2350,7 @@ msgstr "Tapahtuman tyyppi"
 msgid "Event users"
 msgstr "Tapahtuman käyttäjät"
 
-#: menufunctions.php:391 menufunctions.php:597 playerlist.php:34
+#: menufunctions.php:391 menufunctions.php:597 playerlist.php:37
 #: admin/seasons.php:11 admin/seasons.php:86 admin/seasonstats.php:23
 msgid "Events"
 msgstr "Tapahtumat"
@@ -2450,7 +2462,7 @@ msgstr ""
 msgid "Female"
 msgstr "Nainen"
 
-#: scorekeeper/auth.php:246
+#: scorekeeper/auth.php:266
 msgid "Female-matching player pulls"
 msgstr "Naisten ryhmän pelaaja heittää avausheiton"
 
@@ -2460,13 +2472,13 @@ msgstr "Hae koordinaatit"
 
 #: games.php:258 cust/bula/pdfscoresheet.php:74 cust/default/pdfschedule.php:87
 #: cust/default/pdfschedule.php:215 cust/default/pdfscoresheet.php:70
-#: cust/gummis/pdfscoresheet.php:72 cust/slkl/pdfscoresheet.php:70
+#: cust/gummis/pdfscoresheet.php:72 cust/slkl/pdfscoresheet.php:71
 #: cust/wfdf/pdfschedule.php:178 cust/wfdf/pdfschedule.php:312
 #: cust/wfdf/pdfscoresheet.php:280 cust/windmill/pdfscoresheet.php:74
 #: lib/reservation.functions.php:30 lib/reservation.functions.php:36
 #: lib/search.functions.php:302 lib/search.functions.php:374
 #: lib/timetable.functions.php:574 user/adddefensesheet.php:213
-#: user/addscoresheet.php:693
+#: user/addscoresheet.php:707
 msgid "Field"
 msgstr "Kenttä"
 
@@ -2488,12 +2500,12 @@ msgid "Fields"
 msgstr "Kentät"
 
 #: lib/club.functions.php:211 lib/player.functions.php:1186
-#: lib/season.functions.php:1596 lib/team.functions.php:1442
+#: lib/season.functions.php:1596 lib/team.functions.php:1443
 msgid "File is not supported image format"
 msgstr "Tiedosto ei ole tuettu kuvaformaatti"
 
 #: lib/club.functions.php:203 lib/player.functions.php:1178
-#: lib/season.functions.php:1591 lib/team.functions.php:1434
+#: lib/season.functions.php:1591 lib/team.functions.php:1435
 msgid "File is too large"
 msgstr "Tiedosto on liian suuri"
 
@@ -2511,33 +2523,33 @@ msgstr "Täytä rekisteröitymistiedot alla oleviin kenttiin."
 
 #: scorekeeper/gameplay.php:72 user/adddefensesheet.php:325
 #: user/addscoresheet.php:13 user/addscoresheet.php:79
-#: user/addscoresheet.php:837
+#: user/addscoresheet.php:870
 msgid "Fill in the scoresheet"
 msgstr "Syötä pelin pöytäkirja"
 
-#: cust/default/pdfscoresheet.php:253 cust/slkl/pdfscoresheet.php:217
+#: cust/default/pdfscoresheet.php:253 cust/slkl/pdfscoresheet.php:220
 msgid "Filling instructions:"
 msgstr "Täyttöohjeet:"
 
-#: lib/scoresheethistory.functions.php:565 user/scoresheethistory.php:238
+#: lib/scoresheethistory.functions.php:566 user/scoresheethistory.php:238
 msgid "Final"
 msgstr "Lopullinen"
 
-#: scorekeeper/addresult.php:124 scorekeeper/addscoresheet.php:297
+#: scorekeeper/addresult.php:124 scorekeeper/addscoresheet.php:274
 #: scorekeeper/endgame.php:87
 msgid "Final result"
 msgstr "Lopputulos"
 
-#: user/addresult.php:36 user/addscoresheet.php:623
+#: user/addresult.php:36 user/addscoresheet.php:636
 #, php-format
 msgid "Final result saved: %s - %s."
 msgstr "Lopputulos tallennettu: %s - %s."
 
 #: cust/bula/pdfscoresheet.php:622 cust/default/pdfscoresheet.php:678
-#: cust/gummis/pdfscoresheet.php:721 cust/slkl/pdfscoresheet.php:619
+#: cust/gummis/pdfscoresheet.php:721 cust/slkl/pdfscoresheet.php:633
 #: cust/wfdf/pdfscoresheet.php:1079 cust/wfdf/pdfscoresheet.php:1188
 #: cust/wfdf/pdfscoresheet.php:1376 cust/windmill/pdfscoresheet.php:623
-#: user/adddefensesheet.php:305 user/addscoresheet.php:784
+#: user/adddefensesheet.php:305 user/addscoresheet.php:850
 msgid "Final score"
 msgstr "Pelin tulos"
 
@@ -2579,12 +2591,12 @@ msgstr "Lopulliset sijoitukset tyhjennetty."
 msgid "Final standings saved."
 msgstr "Lopulliset sijoitukset tallennettu."
 
-#: cust/slkl/head.php:23 cust/slkl/pdfscoresheet.php:53
-#: cust/slkl/pdfscoresheet.php:129
+#: cust/slkl/head.php:23 cust/slkl/pdfscoresheet.php:54
+#: cust/slkl/pdfscoresheet.php:132
 msgid "Finnish Flying Disc Association"
 msgstr "Suomen Liitokiekkoliitto"
 
-#: statistics.php:103
+#: statistics.php:104
 msgid "First"
 msgstr "Ensimmäinen"
 
@@ -2596,7 +2608,7 @@ msgstr "Etunimi"
 
 #: cust/default/pdfscoresheet.php:524 cust/slkl/pdfscoresheet.php:502
 #: cust/wfdf/pdfscoresheet.php:401 scorekeeper/addfirstoffence.php:44
-#: scorekeeper/addscoresheet.php:479
+#: scorekeeper/addscoresheet.php:456
 msgid "First offence"
 msgstr "Ensimmäinen hyökkäys"
 
@@ -2644,7 +2656,7 @@ msgstr ""
 "Listaa lisättäville pelaajille on ilmoitettava joko jäsennumero tai "
 "syntymäaika."
 
-#: admin/editgame.php:240 lib/scoresheethistory.functions.php:645
+#: admin/editgame.php:240 lib/scoresheethistory.functions.php:646
 #: user/scoresheethistory.php:495
 msgid "Forfeit"
 msgstr "Luovutus"
@@ -2681,7 +2693,7 @@ msgstr "Virheet ja fyysinen kontakti (meidän)"
 msgid "Fouls and Body Contact (theirs)"
 msgstr "Virheet ja fyysinen kontakti (heidän)"
 
-#: clubcard.php:62
+#: clubcard.php:63
 msgid "Founded"
 msgstr "Perustettu"
 
@@ -2734,21 +2746,21 @@ msgstr "Etusivu"
 msgid "Fullscreen"
 msgstr "Koko näyttö"
 
-#: teamcard.php:429 teamcard.php:520 teamcard.php:630 teamcard.php:717
+#: teamcard.php:434 teamcard.php:525 teamcard.php:635 teamcard.php:722
 msgid "GA Avg."
 msgstr "PA ka."
 
-#: teamcard.php:427 teamcard.php:518 teamcard.php:628 teamcard.php:715
+#: teamcard.php:432 teamcard.php:523 teamcard.php:633 teamcard.php:720
 msgid "GF Avg."
 msgstr "TM ka."
 
-#: gamecard.php:145 poolstatus.php:698 poolstatus.php:853
+#: gamecard.php:145 poolstatus.php:614 poolstatus.php:763
 #: admin/accreditation.php:96 admin/accreditation.php:117
 #: admin/accreditation.php:137 admin/editgame.php:29
 #: admin/scorekeepinglinks.php:127 admin/seasonscoresheethistory.php:54
 #: admin/spirit.php:366 admin/tdtools.php:90 cust/bula/pdfscoresheet.php:248
 #: cust/default/pdfscoresheet.php:287 cust/fpudd/pdfscoresheet.php:282
-#: cust/gummis/pdfscoresheet.php:273 cust/slkl/pdfscoresheet.php:251
+#: cust/gummis/pdfscoresheet.php:273 cust/slkl/pdfscoresheet.php:254
 #: cust/wfdf/pdfscoresheet.php:659 cust/wfdf/pdfscoresheet.php:1586
 #: cust/windmill/pdfscoresheet.php:249 lib/search.functions.php:865
 #: plugins/playoff_designer.php:68
@@ -2758,7 +2770,7 @@ msgstr "Peli"
 #: cust/bula/pdfscoresheet.php:70 cust/bula/pdfscoresheet.php:263
 #: cust/default/pdfscoresheet.php:66 cust/fpudd/pdfscoresheet.php:297
 #: cust/gummis/pdfscoresheet.php:68 cust/gummis/pdfscoresheet.php:283
-#: cust/slkl/pdfscoresheet.php:66 cust/wfdf/pdfscoresheet.php:283
+#: cust/slkl/pdfscoresheet.php:67 cust/wfdf/pdfscoresheet.php:283
 #: cust/wfdf/pdfscoresheet.php:674 cust/windmill/pdfscoresheet.php:70
 #: cust/windmill/pdfscoresheet.php:264
 msgid "Game #"
@@ -2801,8 +2813,8 @@ msgstr "Pelin kuittaus"
 msgid "Game card"
 msgstr "Pelikortti"
 
-#: lib/scoresheethistory.functions.php:617 scorekeeper/addscoresheet.php:337
-#: scorekeeper/auth.php:165 timekeeper/index.php:162 timekeeper/index.php:186
+#: lib/scoresheethistory.functions.php:617 scorekeeper/addscoresheet.php:314
+#: scorekeeper/auth.php:185 timekeeper/index.php:162 timekeeper/index.php:186
 #: user/scoresheethistory.php:504
 msgid "Game clock"
 msgstr "Pelikello"
@@ -2815,7 +2827,7 @@ msgstr "Pelikellon aikarajat"
 msgid "Game events"
 msgstr "Pelitapahtumat"
 
-#: lib/scoresheethistory.functions.php:705
+#: lib/scoresheethistory.functions.php:706
 #, php-format
 msgid "Game events removed: %d"
 msgstr "Pelitapahtumia poistettu: %d"
@@ -2828,7 +2840,7 @@ msgstr "Peli päättyi: kirjaa lopputulos ja pyydä kapteenin allekirjoitus."
 msgid "Game has"
 msgstr "Pelissä tehty"
 
-#: gameplay.php:699 teamcard.php:812 lib/timetable.functions.php:693
+#: gameplay.php:699 teamcard.php:817 lib/timetable.functions.php:693
 msgid "Game history"
 msgstr "Otteluhistoria"
 
@@ -2863,12 +2875,12 @@ msgid "Game not started yet."
 msgstr "Peli ei ole vielä alkanut."
 
 #: gameplay.php:686 lib/scoresheethistory.functions.php:700
-#: scorekeeper/addcomment.php:28 scorekeeper/addscoresheet.php:481
+#: scorekeeper/addcomment.php:28 scorekeeper/addscoresheet.php:458
 #: user/addscoresheet.php:718
 msgid "Game note"
 msgstr "Peli-kommentti"
 
-#: lib/scoresheethistory.functions.php:696
+#: lib/scoresheethistory.functions.php:697
 msgid "Game note removed"
 msgstr "Peli-kommentti poistettu"
 
@@ -2877,7 +2889,7 @@ msgstr "Peli-kommentti poistettu"
 msgid "Game official"
 msgstr "Toimitsija(t)"
 
-#: scorekeeper/addresult.php:126 scorekeeper/addscoresheet.php:299
+#: scorekeeper/addresult.php:126 scorekeeper/addscoresheet.php:276
 #: user/addscoresheet.php:861
 msgid "Game ongoing"
 msgstr "Peli kesken"
@@ -2886,7 +2898,7 @@ msgstr "Peli kesken"
 msgid "Game ongoing, update scores"
 msgstr "Peli on menossa, päivitä tilanne"
 
-#: user/addresult.php:52 user/addscoresheet.php:617
+#: user/addresult.php:52 user/addscoresheet.php:630
 #, php-format
 msgid "Game ongoing. Current score: %s - %s."
 msgstr "Peli on menossa. Tilanne: %s - %s."
@@ -2921,7 +2933,7 @@ msgstr "Ottelun tulos %s - %s päivitetty!"
 msgid "Game rounds"
 msgstr "Pelikierroksia"
 
-#: user/addscoresheet.php:684 user/respgames.php:26
+#: user/addscoresheet.php:698 user/respgames.php:26
 msgid "Game scoresheet"
 msgstr "Pelin pöytäkirja"
 
@@ -2947,9 +2959,9 @@ msgstr "Pelin aloitusasetukset"
 msgid "Game statistics"
 msgstr "Pelin tilastot"
 
-#: gameplay.php:34 gameplay.php:47 poolstatus.php:906
+#: gameplay.php:34 gameplay.php:47 poolstatus.php:816
 #: lib/timetable.functions.php:704 scorekeeper/gameplay.php:57
-#: user/addscoresheet.php:637 user/respgames.php:199
+#: user/addscoresheet.php:650 user/respgames.php:199
 msgid "Gameplay"
 msgstr "Pelin kulku"
 
@@ -2957,14 +2969,14 @@ msgstr "Pelin kulku"
 msgid "Gameplay summary"
 msgstr "Yhteenveto pelin kulusta"
 
-#: clubcard.php:159 clubcard.php:188 countrycard.php:44 countrycard.php:71
+#: clubcard.php:160 clubcard.php:186 countrycard.php:44 countrycard.php:71
 #: defensestatus.php:76 defensestatus.php:78 gamecard.php:231 gamecard.php:237
 #: menufunctions.php:520 menufunctions.php:558 menufunctions.php:686
-#: menufunctions.php:709 playerlist.php:35 poolstatus.php:160
+#: menufunctions.php:709 playerlist.php:38 poolstatus.php:160
 #: poolstatus.php:186 poolstatus.php:237 poolstatus.php:253 poolstatus.php:298
 #: seriesstatus.php:308 seriesstatus.php:328 seriesstatus.php:350
 #: spiritstatus.php:109 spiritstatus.php:111 teamcard.php:123 teamcard.php:168
-#: teamcard.php:280 teams.php:127 teams.php:179 teams.php:400
+#: teamcard.php:285 teams.php:127 teams.php:179 teams.php:400
 #: admin/accreditation.php:195 admin/accreditation.php:257
 #: admin/addseasons.php:302 admin/editstanding.php:66 admin/poolgames.php:18
 #: admin/poolgames.php:22 admin/reservations.php:146 admin/seasonadmin.php:98
@@ -3046,12 +3058,12 @@ msgstr ""
 "Lataa pilkulla erotetut UTF-8-koodatut tiedostot klikkaamalla alla olevia "
 "linkkejä."
 
-#: teamcard.php:316 admin/spirit.php:49 admin/spirit.php:108
+#: teamcard.php:321 admin/spirit.php:49 admin/spirit.php:108
 #: admin/spirit.php:157 admin/spirit.php:285
 msgid "Given by"
 msgstr "Antanut"
 
-#: teamcard.php:360 admin/spirit.php:48 admin/spirit.php:107
+#: teamcard.php:365 admin/spirit.php:48 admin/spirit.php:107
 #: admin/spirit.php:156 admin/spirit.php:284 user/addspirit.php:248
 msgid "Given for"
 msgstr "Annettu joukkueelle"
@@ -3070,7 +3082,7 @@ msgstr "Mene alkuun"
 
 #: gameplay.php:273 cust/bula/pdfscoresheet.php:596
 #: cust/default/pdfscoresheet.php:616 cust/gummis/pdfscoresheet.php:665
-#: cust/slkl/pdfscoresheet.php:592 cust/wfdf/pdfscoresheet.php:1235
+#: cust/slkl/pdfscoresheet.php:597 cust/wfdf/pdfscoresheet.php:1235
 #: cust/windmill/pdfscoresheet.php:597
 msgid "Goal"
 msgstr "Maali"
@@ -3079,12 +3091,12 @@ msgstr "Maali"
 msgid "Goal difference"
 msgstr "Maaliero"
 
-#: scorekeeper/addhalftime.php:75 scorekeeper/addscoresheet.php:431
+#: scorekeeper/addhalftime.php:79 scorekeeper/addscoresheet.php:408
 msgid "Goal time"
 msgstr "Maalin aika"
 
 #: gamecard.php:251 gamecard.php:257 gameplay.php:150 gameplay.php:171
-#: gameplay.php:563 playerlist.php:37 poolstatus.php:161 poolstatus.php:187
+#: gameplay.php:563 playerlist.php:40 poolstatus.php:161 poolstatus.php:187
 #: poolstatus.php:302 seriesstatus.php:309 teamcard.php:125 teamcard.php:170
 #: ext/poolscoreboard.php:42 ext/teamscoreboard.php:57
 #: lib/common.functions.php:1689
@@ -3095,7 +3107,7 @@ msgstr "Maalit"
 msgid "Goals against"
 msgstr "Päästetyt maalit"
 
-#: teamcard.php:429 teamcard.php:520 teamcard.php:630 teamcard.php:717
+#: teamcard.php:434 teamcard.php:525 teamcard.php:635 teamcard.php:722
 msgid "Goals against avg."
 msgstr "Päästettyjen maalien ka."
 
@@ -3107,7 +3119,7 @@ msgstr "Maalit kirjataan ilman aikoja."
 msgid "Goals for"
 msgstr "Tehdyt maalit"
 
-#: teamcard.php:427 teamcard.php:518 teamcard.php:628 teamcard.php:715
+#: teamcard.php:432 teamcard.php:523 teamcard.php:633 teamcard.php:720
 msgid "Goals for avg."
 msgstr "Tehtyjen maalien ka."
 
@@ -3131,7 +3143,7 @@ msgstr "Maalit pitää poistaa ennen pelin poistamista"
 msgid "Goals scored"
 msgstr "Tehdyt maalit"
 
-#: statistics.php:50 statistics.php:269 lib/pool.functions.php:299
+#: statistics.php:51 statistics.php:289 lib/pool.functions.php:299
 #: lib/standings.functions.php:947
 msgid "Gold"
 msgstr "Kulta"
@@ -3169,10 +3181,10 @@ msgstr "Gummis"
 #: gameplay.php:293 admin/addseasonpools.php:410 admin/addserieformats.php:144
 #: lib/scoresheethistory.functions.php:627
 #: lib/scoresheethistory.functions.php:629 lib/timekeeper.functions.php:17
-#: lib/timekeeper.functions.php:37 scorekeeper/addscoresheet.php:285
-#: scorekeeper/addscoresheet.php:475 scorekeeper/endgame.php:109
-#: scorekeeper/gameplay.php:81 timekeeper/index.php:46
-#: user/addscoresheet.php:329
+#: lib/timekeeper.functions.php:37 scorekeeper/addhalftime.php:72
+#: scorekeeper/addscoresheet.php:262 scorekeeper/addscoresheet.php:452
+#: scorekeeper/endgame.php:109 scorekeeper/gameplay.php:81
+#: timekeeper/index.php:46 user/addscoresheet.php:329
 msgid "Halftime"
 msgstr "Puoliaika"
 
@@ -3181,7 +3193,7 @@ msgid "Halftime at point"
 msgstr "Puoliaika pisteessä"
 
 #: lib/game.functions.php:936 lib/timekeeper.functions.php:47
-#: scorekeeper/addscoresheet.php:476 timekeeper/index.php:65
+#: scorekeeper/addscoresheet.php:453 timekeeper/index.php:65
 #: user/scoresheethistory.php:486
 msgid "Halftime cap"
 msgstr "Puoliajan aikaraja"
@@ -3190,22 +3202,22 @@ msgstr "Puoliajan aikaraja"
 msgid "Halftime cap reached"
 msgstr "Puoliajan aikaraja saavutettu"
 
-#: user/adddefensesheet.php:294 user/addscoresheet.php:770
+#: user/adddefensesheet.php:294 user/addscoresheet.php:836
 #: user/scoresheethistory.php:463
 msgid "Halftime ended at"
 msgstr "Puoliaika päättyi ajassa"
 
 #: cust/bula/pdfscoresheet.php:89 cust/gummis/pdfscoresheet.php:87
-#: cust/windmill/pdfscoresheet.php:89 scorekeeper/addhalftime.php:69
-#: scorekeeper/addscoresheet.php:287
+#: cust/windmill/pdfscoresheet.php:89 scorekeeper/addhalftime.php:72
+#: scorekeeper/addscoresheet.php:264
 msgid "Halftime ends"
 msgstr "Puoliaika päättyi"
 
-#: cust/default/pdfscoresheet.php:81 cust/slkl/pdfscoresheet.php:81
+#: cust/default/pdfscoresheet.php:81 cust/slkl/pdfscoresheet.php:85
 msgid "Halftime ends (time)"
 msgstr "Puoliaika päättyy (aika)"
 
-#: scorekeeper/addhalftime.php:83
+#: scorekeeper/addhalftime.php:87
 msgid "Halftime ends at"
 msgstr "Puoliaika päättyi ajassa"
 
@@ -3271,12 +3283,12 @@ msgid "Highlighted: the last change falls outside the scheduled day."
 msgstr ""
 "Korostettu: viimeisin muutos on tehty aikataulutetun päivän ulkopuolella."
 
-#: teamcard.php:282
+#: teamcard.php:287
 msgid "Historical avg"
 msgstr "Historiallinen ka."
 
-#: clubcard.php:171 countrycard.php:84 playercard.php:250 playercard.php:430
-#: teamcard.php:412 teamcard.php:613
+#: clubcard.php:170 countrycard.php:84 playercard.php:250 playercard.php:430
+#: teamcard.php:417 teamcard.php:618
 msgid "History"
 msgstr "Historia"
 
@@ -3287,18 +3299,18 @@ msgstr "Historia"
 #: cust/default/pdfscoresheet.php:613 cust/default/pdfscoresheet.php:647
 #: cust/gummis/pdfscoresheet.php:538 cust/gummis/pdfscoresheet.php:568
 #: cust/gummis/pdfscoresheet.php:641 cust/gummis/pdfscoresheet.php:662
-#: cust/gummis/pdfscoresheet.php:693 cust/slkl/pdfscoresheet.php:441
-#: cust/slkl/pdfscoresheet.php:474 cust/slkl/pdfscoresheet.php:565
-#: cust/slkl/pdfscoresheet.php:589 cust/wfdf/pdfscoresheet.php:96
+#: cust/gummis/pdfscoresheet.php:693 cust/slkl/pdfscoresheet.php:444
+#: cust/slkl/pdfscoresheet.php:477 cust/slkl/pdfscoresheet.php:567
+#: cust/slkl/pdfscoresheet.php:594 cust/wfdf/pdfscoresheet.php:96
 #: cust/wfdf/pdfscoresheet.php:320 cust/wfdf/pdfscoresheet.php:428
 #: cust/windmill/pdfscoresheet.php:452 cust/windmill/pdfscoresheet.php:483
 #: cust/windmill/pdfscoresheet.php:569 cust/windmill/pdfscoresheet.php:594
 #: user/adddefensesheet.php:245 user/adddefensesheet.php:358
-#: user/addscoresheet.php:652
+#: user/addscoresheet.php:666
 msgid "Home"
 msgstr "Koti"
 
-#: lib/scoresheethistory.functions.php:658
+#: lib/scoresheethistory.functions.php:659
 msgid "Home and away teams swapped"
 msgstr "Koti- ja vierasjoukkue vaihdettu"
 
@@ -3308,9 +3320,9 @@ msgstr "Kotijoukkueen spirit-keskeytykset"
 
 #: admin/editgame.php:156 cust/bula/pdfscoresheet.php:71
 #: cust/default/pdfscoresheet.php:67 cust/gummis/pdfscoresheet.php:69
-#: cust/slkl/pdfscoresheet.php:67 cust/windmill/pdfscoresheet.php:71
-#: lib/scoresheethistory.functions.php:716 plugins/playoff_designer.php:73
-#: user/adddefensesheet.php:209 user/addscoresheet.php:689
+#: cust/slkl/pdfscoresheet.php:68 cust/windmill/pdfscoresheet.php:71
+#: lib/scoresheethistory.functions.php:717 plugins/playoff_designer.php:73
+#: user/adddefensesheet.php:209 user/addscoresheet.php:703
 msgid "Home team"
 msgstr "Kotijoukkue"
 
@@ -3318,7 +3330,7 @@ msgstr "Kotijoukkue"
 msgid "Home team assignment"
 msgstr "Kotijoukkueen määritys"
 
-#: admin/editgame.php:230 lib/scoresheethistory.functions.php:640
+#: admin/editgame.php:230 lib/scoresheethistory.functions.php:641
 #: user/scoresheethistory.php:205
 msgid "Home team forfeited"
 msgstr "Kotijoukkue luovutti"
@@ -3332,7 +3344,7 @@ msgstr "Kotijoukkueella on oikeus muuttaa pelin pöytäkirjaa"
 msgid "Home team is game responsible"
 msgstr "Kotijoukkue on vastuussa pelistä"
 
-#: clubcard.php:67 menufunctions.php:286 menufunctions.php:292
+#: clubcard.php:68 menufunctions.php:286 menufunctions.php:292
 #: lib/url.functions.php:128
 msgid "Homepage"
 msgstr "Kotisivut"
@@ -3404,7 +3416,7 @@ msgstr ""
 
 #: lib/club.functions.php:234 lib/player.functions.php:1209
 #: lib/season.functions.php:1624 lib/season.functions.php:1628
-#: lib/team.functions.php:1466
+#: lib/team.functions.php:1467
 msgid "Image upload failed because the server could not process the image."
 msgstr ""
 "Kuvan lataaminen epäonnistui, koska palvelin ei pystynyt käsittelemään kuvaa."
@@ -3447,7 +3459,7 @@ msgstr ""
 msgid "In"
 msgstr "Sisään"
 
-#: user/adddefensesheet.php:327 user/addscoresheet.php:839
+#: user/adddefensesheet.php:327 user/addscoresheet.php:872
 msgid ""
 "In addition to the Tab key, you can use the + key to move between fields and "
 "the Enter key to select a radio button."
@@ -3472,8 +3484,8 @@ msgstr "Sisäkenttä"
 #: cust/default/pdfscoresheet.php:195 cust/default/pdfscoresheet.php:205
 #: cust/default/pdfscoresheet.php:303 cust/fpudd/pdfscoresheet.php:298
 #: cust/gummis/pdfscoresheet.php:173 cust/gummis/pdfscoresheet.php:183
-#: cust/gummis/pdfscoresheet.php:284 cust/slkl/pdfscoresheet.php:159
-#: cust/slkl/pdfscoresheet.php:169 cust/slkl/pdfscoresheet.php:267
+#: cust/gummis/pdfscoresheet.php:284 cust/slkl/pdfscoresheet.php:162
+#: cust/slkl/pdfscoresheet.php:172 cust/slkl/pdfscoresheet.php:270
 #: cust/wfdf/pdfscoresheet.php:675 cust/windmill/pdfscoresheet.php:144
 #: cust/windmill/pdfscoresheet.php:154 cust/windmill/pdfscoresheet.php:265
 #: scorekeeper/addplayerlists.php:171 user/addplayerlists.php:304
@@ -3485,7 +3497,7 @@ msgstr "Info"
 msgid "Initial moves"
 msgstr "Alkusarjat"
 
-#: user/adddefensesheet.php:333 user/addscoresheet.php:841
+#: user/adddefensesheet.php:333 user/addscoresheet.php:874
 msgid "Input XX as the assist in Callahan goals"
 msgstr "Merkitse Callahan-maaliin syöttäjäksi XX"
 
@@ -3648,7 +3660,7 @@ msgstr ""
 "Virheellinen käyttäjätunnus tai salasana. Ota yhteyttä "
 "järjestelmänvalvojaan, jos sinun täytyy nollata salasanasi."
 
-#: cust/default/pdfscoresheet.php:302 cust/slkl/pdfscoresheet.php:266
+#: cust/default/pdfscoresheet.php:302 cust/slkl/pdfscoresheet.php:269
 #: scorekeeper/addplayerlists.php:170 user/addplayerlists.php:304
 #: user/addplayerlists.php:383
 msgid "Jersey"
@@ -3659,7 +3671,7 @@ msgid "Jersey number"
 msgstr "Pelinumero"
 
 #: cust/bula/pdfscoresheet.php:589 cust/default/pdfscoresheet.php:609
-#: cust/gummis/pdfscoresheet.php:658 cust/slkl/pdfscoresheet.php:585
+#: cust/gummis/pdfscoresheet.php:658 cust/slkl/pdfscoresheet.php:590
 #: cust/windmill/pdfscoresheet.php:590
 msgid "Jersey numbers"
 msgstr "Pelinumerot"
@@ -3700,7 +3712,7 @@ msgstr "Nimike"
 msgid "Language"
 msgstr "Kieli"
 
-#: user/addscoresheet.php:847
+#: user/addscoresheet.php:880
 #, php-format
 msgid "Last changed: %s"
 msgstr "Viimeksi muutettu: %s"
@@ -3723,7 +3735,7 @@ msgstr "Sukunimi"
 msgid "Last used"
 msgstr "Viimeksi käytetty"
 
-#: clubcard.php:205 statistics.php:138 statistics.php:166 statistics.php:209
+#: clubcard.php:215 statistics.php:139 statistics.php:167 statistics.php:210
 msgid "Latest event / team"
 msgstr "Viimeisin tapahtuma / joukkue"
 
@@ -3916,7 +3928,7 @@ msgstr "Pituusaste"
 msgid "Loser"
 msgstr "Häviäjä"
 
-#: poolstatus.php:948
+#: poolstatus.php:858
 msgid "Losers continue in:"
 msgstr "Häviäjä jatkaa:"
 
@@ -3957,7 +3969,7 @@ msgstr "Tee siirtosäännöt"
 msgid "Male"
 msgstr "Mies"
 
-#: scorekeeper/auth.php:246
+#: scorekeeper/auth.php:266
 msgid "Male-matching player pulls"
 msgstr "Miesten ryhmän pelaaja heittää avausheiton"
 
@@ -3974,7 +3986,7 @@ msgstr ""
 msgid "Manage moves"
 msgstr "Hallitse siirtoja"
 
-#: scorekeeper/addscoresheet.php:338
+#: scorekeeper/addscoresheet.php:315
 msgid "Manual time entry"
 msgstr "Ajan manuaalinen syöttö"
 
@@ -3998,7 +4010,7 @@ msgstr "Massa akkreditointi"
 msgid "Mass input"
 msgstr "Joukkosyöttäminen"
 
-#: lib/scoresheethistory.functions.php:702
+#: lib/scoresheethistory.functions.php:703
 msgid "Media added"
 msgstr "Media lisätty"
 
@@ -4006,7 +4018,7 @@ msgstr "Media lisätty"
 msgid "Media owner"
 msgstr "Median omistaja"
 
-#: lib/scoresheethistory.functions.php:702
+#: lib/scoresheethistory.functions.php:703
 msgid "Media removed"
 msgstr "Media poistettu"
 
@@ -4060,7 +4072,7 @@ msgid "Missing and duplicate shirt numbers"
 msgstr "Puuttuvat ja päällekkäiset pelinumerot"
 
 #: lib/club.functions.php:215 lib/player.functions.php:1190
-#: lib/season.functions.php:1600 lib/team.functions.php:1446
+#: lib/season.functions.php:1600 lib/team.functions.php:1447
 msgid "Missing image processing support on the server."
 msgstr "Palvelimelta puuttuu kuvankäsittelyn tuki."
 
@@ -4191,9 +4203,9 @@ msgstr "Keskinäiset"
 msgid "NOTICE"
 msgstr "HUOM"
 
-#: clubcard.php:205 gameplay.php:150 gameplay.php:170 gameplay.php:718
-#: gameplay.php:740 playerlist.php:33 register.php:120 statistics.php:138
-#: statistics.php:166 statistics.php:209 teamcard.php:122 teamcard.php:167
+#: clubcard.php:215 gameplay.php:150 gameplay.php:170 gameplay.php:718
+#: gameplay.php:740 playerlist.php:36 register.php:120 statistics.php:139
+#: statistics.php:167 statistics.php:210 teamcard.php:122 teamcard.php:167
 #: admin/addlocations.php:147 admin/addseasonlinks.php:64
 #: admin/addseasonpools.php:214 admin/addseasonpools.php:247
 #: admin/addseasonpools.php:387 admin/addseasons.php:119
@@ -4215,8 +4227,8 @@ msgstr "HUOM"
 #: cust/default/pdfscoresheet.php:300 cust/fpudd/pdfscoresheet.php:193
 #: cust/fpudd/pdfscoresheet.php:295 cust/gummis/pdfscoresheet.php:171
 #: cust/gummis/pdfscoresheet.php:181 cust/gummis/pdfscoresheet.php:281
-#: cust/slkl/pdfscoresheet.php:156 cust/slkl/pdfscoresheet.php:166
-#: cust/slkl/pdfscoresheet.php:264 cust/wfdf/pdfscoresheet.php:672
+#: cust/slkl/pdfscoresheet.php:159 cust/slkl/pdfscoresheet.php:169
+#: cust/slkl/pdfscoresheet.php:267 cust/wfdf/pdfscoresheet.php:672
 #: cust/windmill/pdfscoresheet.php:142 cust/windmill/pdfscoresheet.php:152
 #: cust/windmill/pdfscoresheet.php:262 lib/search.functions.php:160
 #: lib/search.functions.php:226 lib/search.functions.php:629
@@ -4271,7 +4283,7 @@ msgstr "Ei koskaan"
 msgid "New event added"
 msgstr "Uusi tapahtuma lisätty"
 
-#: scorekeeper/addscoresheet.php:374
+#: scorekeeper/addscoresheet.php:351
 msgid "New goal"
 msgstr "Uusi maali"
 
@@ -4386,7 +4398,7 @@ msgstr "Tapahtuman käyttöoikeuksia ei löytynyt."
 msgid "No forfeit games found."
 msgstr "Luovutuspelejä ei löytynyt."
 
-#: scorekeeper/addscoresheet.php:333
+#: scorekeeper/addscoresheet.php:310
 msgid "No game clock"
 msgstr "Ei pelikelloa"
 
@@ -4438,7 +4450,7 @@ msgstr "Yksinäisiä profiileja ei löytnyt"
 msgid "No played games found missing Spiritkeeper submissions!"
 msgstr "Ei löytynyt pelattuja pelejä, joista puuttuisi Spiritkeeper-lähetys!"
 
-#: scorekeeper/addscoresheet.php:357 user/adddefensesheet.php:194
+#: scorekeeper/addscoresheet.php:334 user/adddefensesheet.php:194
 #: user/adddefensesheet.php:197
 #, php-format
 msgid "No players given for team %s."
@@ -4448,8 +4460,7 @@ msgstr "Pelaajalistaa ei syötetty joukkueelle: %s."
 msgid "No players matched the search."
 msgstr "Haku ei palauttanut pelaajia."
 
-#: poolstatus.php:535 ext/countrystatus.php:137 ext/eventpools.php:93
-#: ext/poolstatus.php:96
+#: poolstatus.php:513 lib/pool.functions.php:3538
 msgid "No playoff tree template found."
 msgstr "Playoff puun mallia ei löytynyt."
 
@@ -4484,6 +4495,10 @@ msgstr "Pisteitä ei ole syötetty"
 #: admin/stats.php:38
 msgid "No scoresheet change history found."
 msgstr "Pöytäkirjan muutoshistoriaa ei löytynyt."
+
+#: clubcard.php:206 statistics.php:238
+msgid "No scoring pairs are available"
+msgstr "Tutkapareja ei ole saatavilla"
 
 #: spiritstatus.php:131
 msgid "No spirit scores yet."
@@ -4530,7 +4545,7 @@ msgid "No tokens created."
 msgstr "Tokeneita ei ole luotu."
 
 #: admin/editgame.php:229 lib/pool.functions.php:1409
-#: lib/scoresheethistory.functions.php:639 lib/translation.functions.php:119
+#: lib/scoresheethistory.functions.php:640 lib/translation.functions.php:119
 #: user/scoresheethistory.php:76 user/scoresheethistory.php:204
 #: user/scoresheethistory.php:544 user/scoresheethistory.php:732
 msgid "None"
@@ -4554,13 +4569,14 @@ msgid "Not named"
 msgstr "Ei nimetty"
 
 #: user/adddefensesheet.php:167 user/adddefensesheet.php:176
-#: user/addscoresheet.php:419 user/addscoresheet.php:427
-#: user/addscoresheet.php:456 user/addscoresheet.php:464
+#: user/addscoresheet.php:424 user/addscoresheet.php:432
+#: user/addscoresheet.php:461 user/addscoresheet.php:469
 msgid "Not on the roster"
 msgstr "Ei pelaajalistalla"
 
-#: lib/pool.functions.php:1402 scorekeeper/addfirstoffence.php:54
-#: scorekeeper/addfirstoffence.php:65
+#: statistics.php:246 statistics.php:248 lib/pool.functions.php:1402
+#: scorekeeper/addfirstoffence.php:54 scorekeeper/addfirstoffence.php:65
+#: user/addscoresheet.php:763
 msgid "Not specified"
 msgstr "Ei määritetty"
 
@@ -4627,8 +4643,8 @@ msgstr ""
 msgid "One simple score"
 msgstr "Yksi yksinkertainen pisteytys"
 
-#: poolstatus.php:913 poolstatus.php:915 admin/seasongames.php:188
-#: lib/scoresheethistory.functions.php:564 lib/timetable.functions.php:711
+#: poolstatus.php:823 poolstatus.php:825 admin/seasongames.php:188
+#: lib/scoresheethistory.functions.php:565 lib/timetable.functions.php:711
 #: lib/timetable.functions.php:713 scoredisplay/index.php:84
 #: scorekeeper/respgames.php:214 user/scoresheethistory.php:235
 msgid "Ongoing"
@@ -4670,8 +4686,8 @@ msgstr "Avaa tapahtuman asetukset"
 msgid "Open for enrollment"
 msgstr "Avoin ilmoittautumisille"
 
-#: lib/scoresheethistory.functions.php:635 scorekeeper/addfirstoffence.php:63
-#: user/scoresheethistory.php:484
+#: lib/scoresheethistory.functions.php:636 scorekeeper/addfirstoffence.php:63
+#: user/addscoresheet.php:759 user/scoresheethistory.php:484
 msgid "Opening ratio"
 msgstr "Aloituspisteen sukupuolijakauma"
 
@@ -4688,12 +4704,12 @@ msgstr "Vastustajan VP:t"
 msgid "Opponent spirit notes are not shown in the public token flow."
 msgstr "Vastustajan spirit-kommentteja ei näytetä julkisessa linkkinäkymässä."
 
-#: spiritkeeper/editgame.php:115 spiritkeeper/submitsotg.php:92
+#: spiritkeeper/editgame.php:117 spiritkeeper/submitsotg.php:92
 #: user/addspirit.php:27
 msgid "Optional - add context for the spirit score given (no blame)."
 msgstr "Valinnainen - perustelut annetuille spirit-pisteille (ei syytöksiä)."
 
-#: scorekeeper/addcomment.php:37 user/addscoresheet.php:708
+#: scorekeeper/addcomment.php:37 user/addscoresheet.php:722
 msgid "Optional - note unusual events or interruptions."
 msgstr ""
 "Valinnainen - lisää maininta epätavallisesta tapahtumasta tai keskeytyksestä."
@@ -4736,6 +4752,10 @@ msgstr ""
 #: sql/upgrade_db.php:579
 msgid "Our Spirit compared to theirs"
 msgstr "Meidän spirit verrattuna heidän spiritiinsä"
+
+#: statistics.php:240
+msgid "Overall"
+msgstr "Yhteensä"
 
 #: admin/reservations.php:147 lib/search.functions.php:784
 msgid "PDF"
@@ -4817,8 +4837,8 @@ msgstr "Salasanat eivät täsmää"
 msgid "Pause"
 msgstr "Keskeytä"
 
-#: lib/scoresheethistory.functions.php:612 scorekeeper/addresult.php:102
-#: scorekeeper/addspirittimeouts.php:104 scorekeeper/auth.php:177
+#: lib/scoresheethistory.functions.php:613 scorekeeper/addresult.php:102
+#: scorekeeper/addspirittimeouts.php:104 scorekeeper/auth.php:197
 msgid "Pause game clock"
 msgstr "Keskeytä pelikello"
 
@@ -4830,7 +4850,7 @@ msgstr "Keskeytä pelikello spirit-keskeytyksen ajaksi."
 msgid "Pause the game clock for this spirit stoppage?"
 msgstr "Keskeytetäänkö pelikello tämän spirit-keskeytyksen ajaksi?"
 
-#: scorekeeper/auth.php:202
+#: scorekeeper/auth.php:222
 msgid "Pause the game clock? Use this only for exceptional stoppages."
 msgstr ""
 "Keskeytetäänkö pelikello? Käytä tätä vain poikkeuksellisissa keskeytyksissä."
@@ -4840,8 +4860,8 @@ msgstr ""
 msgid "Pause: %s&thinsp;min."
 msgstr "Tauko: %s&thinsp;min."
 
-#: scorekeeper/addresult.php:98 scorekeeper/auth.php:62
-#: scorekeeper/auth.php:167 user/scoresheethistory.php:223
+#: scorekeeper/addresult.php:98 scorekeeper/auth.php:81
+#: scorekeeper/auth.php:187 user/scoresheethistory.php:223
 msgid "Paused"
 msgstr "Keskeytetty"
 
@@ -4853,7 +4873,7 @@ msgstr "Pysyvä välimuisti"
 msgid "Photo"
 msgstr "Kuva"
 
-#: clubcard.php:119 gameplay.php:377 playercard.php:162 teamcard.php:97
+#: clubcard.php:120 gameplay.php:377 playercard.php:162 teamcard.php:97
 msgid "Photos and Videos"
 msgstr "Kuvat ja videot"
 
@@ -4865,10 +4885,9 @@ msgstr "Picasa"
 msgid "Place of birth"
 msgstr "Syntymäpaikka"
 
-#: poolstatus.php:710 poolstatus.php:713 teams.php:325
+#: poolstatus.php:622 poolstatus.php:625 teams.php:325
 #: admin/finalstandings.php:162 admin/seasonpools.php:123
-#: ext/countrystatus.php:229 ext/eventpools.php:189 ext/poolstatus.php:187
-#: plugins/playoff_designer.php:72
+#: lib/pool.functions.php:3579 plugins/playoff_designer.php:72
 msgid "Placement"
 msgstr "Sijoitus"
 
@@ -4879,8 +4898,8 @@ msgstr "Sijoituslohko"
 #: cust/bula/pdfscoresheet.php:262 cust/default/pdfscoresheet.php:193
 #: cust/default/pdfscoresheet.php:203 cust/default/pdfscoresheet.php:301
 #: cust/fpudd/pdfscoresheet.php:296 cust/gummis/pdfscoresheet.php:282
-#: cust/slkl/pdfscoresheet.php:157 cust/slkl/pdfscoresheet.php:167
-#: cust/slkl/pdfscoresheet.php:265 cust/wfdf/pdfscoresheet.php:673
+#: cust/slkl/pdfscoresheet.php:160 cust/slkl/pdfscoresheet.php:170
+#: cust/slkl/pdfscoresheet.php:268 cust/wfdf/pdfscoresheet.php:673
 #: cust/windmill/pdfscoresheet.php:263
 msgid "Play"
 msgstr "Pelaa"
@@ -4901,22 +4920,22 @@ msgstr "Pelatut pelit"
 #: admin/accreditation.php:195 admin/accreditation.php:257
 #: cust/default/pdfscoresheet.php:649 cust/gummis/pdfscoresheet.php:695
 #: cust/wfdf/pdfscoresheet.php:1270 ext/poolscoreboard.php:38
-#: ext/teamscoreboard.php:54 lib/scoresheethistory.functions.php:604
+#: ext/teamscoreboard.php:54 lib/scoresheethistory.functions.php:605
 #: user/adddefensesheet.php:359 user/scoresheethistory.php:651
 #: user/scoresheethistory.php:690
 msgid "Player"
 msgstr "Pelaaja"
 
-#: lib/scoresheethistory.functions.php:889
-#: lib/scoresheethistory.functions.php:912
-#: lib/scoresheethistory.functions.php:1013
+#: lib/scoresheethistory.functions.php:890
+#: lib/scoresheethistory.functions.php:913
+#: lib/scoresheethistory.functions.php:1014
 #, php-format
 msgid "Player %s could not be restored."
 msgstr "Pelaajaa %s ei voitu palauttaa."
 
-#: lib/scoresheethistory.functions.php:876
-#: lib/scoresheethistory.functions.php:906
-#: lib/scoresheethistory.functions.php:921
+#: lib/scoresheethistory.functions.php:877
+#: lib/scoresheethistory.functions.php:907
+#: lib/scoresheethistory.functions.php:922
 #, php-format
 msgid ""
 "Player %s could not be restored: jersey number %d is not unique on team %s."
@@ -4924,7 +4943,7 @@ msgstr ""
 "Pelaajaa %s ei voitu palauttaa: pelinumero %d ei ole yksilöllinen "
 "joukkueessa %s."
 
-#: lib/scoresheethistory.functions.php:867
+#: lib/scoresheethistory.functions.php:868
 #, php-format
 msgid ""
 "Player %s now plays for %s, so their restored roster entry lists under that "
@@ -4932,6 +4951,14 @@ msgid ""
 msgstr ""
 "Pelaaja %s pelaa nyt joukkueessa %s, joten palautettu pelaajalistamerkintä "
 "näkyy sen joukkueen alla."
+
+#: lib/common.functions.php:1759
+msgid "Player A"
+msgstr "Pelaaja A"
+
+#: lib/common.functions.php:1759
+msgid "Player B"
+msgstr "Pelaaja B"
 
 #: admin/dbadmin.php:78
 msgid "Player anonymization"
@@ -5006,7 +5033,7 @@ msgstr "Pelaajahaku epäonnistui. Yritä uudelleen."
 msgid "Player statistics"
 msgstr "Pelaajatilastot"
 
-#: clubcard.php:157 clubcard.php:186 countrycard.php:42 countrycard.php:69
+#: clubcard.php:158 clubcard.php:184 countrycard.php:42 countrycard.php:69
 #: menufunctions.php:598 admin/seasonadmin.php:88 admin/seasongames.php:243
 #: admin/seasonstats.php:25 admin/seasonstats.php:39 admin/stats.php:136
 #: admin/tdtools.php:184 user/adddefensesheet.php:63
@@ -5029,7 +5056,7 @@ msgstr "Akkreditoimattomat pelaajat"
 msgid "Players per side"
 msgstr "Pelaajia kentällä joukkuetta kohti"
 
-#: lib/scoresheethistory.functions.php:592
+#: lib/scoresheethistory.functions.php:593
 msgid "Players removed"
 msgstr "Pelaajia poistettu"
 
@@ -5088,18 +5115,18 @@ msgstr "Valitse kelvollinen sarja."
 msgid "Plugins"
 msgstr "Laajennukset"
 
-#: lib/scoresheethistory.functions.php:581
-#: lib/scoresheethistory.functions.php:586 user/addscoresheet.php:381
-#: user/addscoresheet.php:383 user/addscoresheet.php:393
-#: user/addscoresheet.php:398 user/addscoresheet.php:419
-#: user/addscoresheet.php:427 user/addscoresheet.php:429
-#: user/addscoresheet.php:433 user/addscoresheet.php:456
-#: user/addscoresheet.php:464 user/addscoresheet.php:466
-#: user/addscoresheet.php:470 user/scoresheethistory.php:584
+#: lib/scoresheethistory.functions.php:582
+#: lib/scoresheethistory.functions.php:587 user/addscoresheet.php:386
+#: user/addscoresheet.php:388 user/addscoresheet.php:398
+#: user/addscoresheet.php:403 user/addscoresheet.php:424
+#: user/addscoresheet.php:432 user/addscoresheet.php:434
+#: user/addscoresheet.php:438 user/addscoresheet.php:461
+#: user/addscoresheet.php:469 user/addscoresheet.php:471
+#: user/addscoresheet.php:475 user/scoresheethistory.php:584
 msgid "Point"
 msgstr "Piste"
 
-#: scorekeeper/auth.php:243
+#: scorekeeper/auth.php:263
 #, php-format
 msgid "Point %d"
 msgstr "Piste %d"
@@ -5124,7 +5151,7 @@ msgstr "Pisteet %s pitää olla väliltä 0-1000."
 msgid "Points must be between 0 and 1000."
 msgstr "Pisteet pitää olla väliltä 0 ja 1000."
 
-#: lib/scoresheethistory.functions.php:578
+#: lib/scoresheethistory.functions.php:579
 msgid "Points removed"
 msgstr "Pisteitä poistettu"
 
@@ -5144,8 +5171,8 @@ msgstr ""
 #: admin/spirit.php:153 admin/spirit.php:280 admin/spirit.php:335
 #: admin/spirit.php:520 admin/tdtools.php:92 cust/bula/pdfscoresheet.php:73
 #: cust/default/pdfscoresheet.php:69 cust/gummis/pdfscoresheet.php:71
-#: cust/slkl/pdfscoresheet.php:69 cust/wfdf/pdfscoresheet.php:1611
-#: cust/windmill/pdfscoresheet.php:73 lib/scoresheethistory.functions.php:653
+#: cust/slkl/pdfscoresheet.php:70 cust/wfdf/pdfscoresheet.php:1611
+#: cust/windmill/pdfscoresheet.php:73 lib/scoresheethistory.functions.php:654
 msgid "Pool"
 msgstr "Lohko"
 
@@ -5165,7 +5192,7 @@ msgstr "Lohkon pelejä ei olla pelattu:"
 msgid "Pool is completed:"
 msgstr "Lohko on pelattu:"
 
-#: lib/scoresheethistory.functions.php:791
+#: lib/scoresheethistory.functions.php:792
 msgid "Pool is locked."
 msgstr "Lohko on lukittu."
 
@@ -5196,7 +5223,7 @@ msgstr "Lohkoja ei ole luotu"
 msgid "Pos"
 msgstr "Sij."
 
-#: teamcard.php:421 teamcard.php:622 admin/seasonstandings.php:371
+#: teamcard.php:426 teamcard.php:627 admin/seasonstandings.php:371
 #: admin/seasonstandings.php:419
 msgid "Pos."
 msgstr "Sij."
@@ -5305,7 +5332,7 @@ msgstr "Profiili"
 msgid "Profile ID"
 msgstr "Profiilin tunnus"
 
-#: clubcard.php:39 playercard.php:85 teamcard.php:43 user/clubprofile.php:239
+#: clubcard.php:40 playercard.php:85 teamcard.php:43 user/clubprofile.php:239
 #: user/playerprofile.php:385 user/teamprofile.php:179
 msgid "Profile image"
 msgstr "Profiili kuva"
@@ -5376,7 +5403,7 @@ msgstr "Vain luku -palvelin"
 msgid "Read-only event"
 msgstr "Vain luku -tapahtuma"
 
-#: spiritkeeper/editgame.php:130 user/addspirit.php:323
+#: spiritkeeper/editgame.php:132 user/addspirit.php:323
 msgid "Read-only spirit review"
 msgstr "Spiritin vain luku -tarkastelu"
 
@@ -5384,7 +5411,7 @@ msgstr "Spiritin vain luku -tarkastelu"
 msgid "Recalculate"
 msgstr "Laske uudelleen"
 
-#: lib/scoresheethistory.functions.php:566
+#: lib/scoresheethistory.functions.php:567
 msgid "Recalculated"
 msgstr "Laskettu uudelleen"
 
@@ -5448,7 +5475,7 @@ msgstr "Rekisteröityminen vahvistettiin onnistuneesti"
 msgid "Rejected"
 msgstr "Torjuttu"
 
-#: user/addscoresheet.php:517
+#: user/addscoresheet.php:522
 msgid "Reload the scoresheet"
 msgstr "Lataa pöytäkirja uudelleen"
 
@@ -5526,8 +5553,8 @@ msgstr "Varaukset lisätty"
 msgid "Reset"
 msgstr "Nollaa"
 
-#: lib/scoresheethistory.functions.php:614 scorekeeper/addresult.php:115
-#: scorekeeper/auth.php:186
+#: lib/scoresheethistory.functions.php:615 scorekeeper/addresult.php:115
+#: scorekeeper/auth.php:206
 msgid "Reset game clock"
 msgstr "Nollaa pelikello"
 
@@ -5560,15 +5587,15 @@ msgstr "Vastuuhenkilö"
 msgid "Responsible team"
 msgstr "Vastuujoukkue"
 
-#: scorekeeper/auth.php:149
+#: scorekeeper/auth.php:169
 msgid "Restart game clock"
 msgstr "Käynnistä pelikello uudelleen"
 
-#: scorekeeper/auth.php:203
+#: scorekeeper/auth.php:223
 msgid "Restart the game clock from 00:00?"
 msgstr "Käynnistetäänkö pelikello uudelleen ajasta 00:00?"
 
-#: scorekeeper/addscoresheet.php:343
+#: scorekeeper/addscoresheet.php:320
 msgid "Restart the game clock to continue timed scoring."
 msgstr "Käynnistä pelikello uudelleen jatkaaksesi ajastettua pistelaskua."
 
@@ -5581,7 +5608,7 @@ msgstr "Palauta varmuuskopio"
 msgid "Restore failed"
 msgstr "Palautus epäonnistui"
 
-#: lib/scoresheethistory.functions.php:780
+#: lib/scoresheethistory.functions.php:781
 msgid ""
 "Restore refused: the home and away teams have changed since this snapshot "
 "was taken."
@@ -5593,16 +5620,16 @@ msgstr ""
 msgid "Restore this version"
 msgstr "Palauta tämä versio"
 
-#: lib/scoresheethistory.functions.php:622 user/scoresheethistory.php:329
+#: lib/scoresheethistory.functions.php:623 user/scoresheethistory.php:329
 msgid "Restored"
 msgstr "Palautettu"
 
-#: gamecard.php:146 teamcard.php:819 admin/seasongames.php:242
+#: gamecard.php:146 teamcard.php:824 admin/seasongames.php:242
 #: admin/tdtools.php:91 admin/tdtools.php:183
-#: lib/scoresheethistory.functions.php:571 scorekeeper/addresult.php:85
+#: lib/scoresheethistory.functions.php:572 scorekeeper/addresult.php:85
 #: scorekeeper/respgames.php:220 user/adddefensesheet.php:62
 #: user/addplayerlists.php:276 user/addresult.php:14 user/addresult.php:28
-#: user/addresult.php:69 user/addscoresheet.php:276 user/addscoresheet.php:633
+#: user/addresult.php:69 user/addscoresheet.php:276 user/addscoresheet.php:646
 #: user/addspirit.php:224 user/respgames.php:24 user/respgames.php:205
 #: user/scorekeepinglink.php:44 user/scoresheethistory.php:357
 #: user/scoresheethistory.php:458
@@ -5613,7 +5640,7 @@ msgstr "Tulokset"
 msgid "Result Feed"
 msgstr "Tulossyöte"
 
-#: lib/scoresheethistory.functions.php:560
+#: lib/scoresheethistory.functions.php:561
 msgid "Result cleared"
 msgstr "Tulos tyhjennetty"
 
@@ -5625,12 +5652,12 @@ msgstr ""
 "Tulosta ei tallennettu. Pelitilanne on muuttunut. Tarkista tilanne ja yritä "
 "uudelleen."
 
-#: lib/game.functions.php:3099
+#: lib/game.functions.php:3140
 #, php-format
 msgid "Results changed: %s."
 msgstr "Uusi tulos: %s."
 
-#: lib/game.functions.php:3096
+#: lib/game.functions.php:3137
 #, php-format
 msgid "Results cleared: %s."
 msgstr "Tulos poistettu: %s."
@@ -5639,8 +5666,8 @@ msgstr "Tulos poistettu: %s."
 msgid "Resume"
 msgstr "Jatka"
 
-#: lib/scoresheethistory.functions.php:613 scorekeeper/addresult.php:100
-#: scorekeeper/addspirittimeouts.php:102 scorekeeper/auth.php:174
+#: lib/scoresheethistory.functions.php:614 scorekeeper/addresult.php:100
+#: scorekeeper/addspirittimeouts.php:102 scorekeeper/auth.php:194
 msgid "Resume game clock"
 msgstr "Jatka pelikelloa"
 
@@ -5686,7 +5713,7 @@ msgstr "Kumottu"
 msgid "Rights"
 msgstr "Oikeudet"
 
-#: clubcard.php:154 clubcard.php:183 countrycard.php:39 countrycard.php:66
+#: clubcard.php:155 clubcard.php:181 countrycard.php:39 countrycard.php:66
 #: playerlist.php:19 playerlist.php:25 playerlist.php:29 teams.php:121
 #: admin/seasonteams.php:181 admin/seasonteams.php:232
 #: cust/bula/pdfscoresheet.php:116 cust/bula/pdfscoresheet.php:237
@@ -5696,7 +5723,7 @@ msgstr "Oikeudet"
 #: cust/slkl/pdfscoresheet.php:243 cust/wfdf/pdfscoresheet.php:648
 #: cust/windmill/pdfscoresheet.php:117 cust/windmill/pdfscoresheet.php:238
 #: scorekeeper/addplayerlists.php:140 scorekeeper/addplayerlists.php:256
-#: scorekeeper/addplayerlists.php:258 scorekeeper/addscoresheet.php:482
+#: scorekeeper/addplayerlists.php:258 scorekeeper/addscoresheet.php:459
 #: scorekeeper/respgames.php:221 user/clubprofile.php:139 user/respteams.php:24
 #: user/teamplayers.php:11 user/teamplayers.php:142 user/teamprofile.php:98
 msgid "Roster"
@@ -5710,7 +5737,7 @@ msgstr "Pelaajalistan akkreditointi oikeudet"
 msgid "Rosters"
 msgstr "Pelaajalistat"
 
-#: poolstatus.php:561 admin/seasonpoints.php:194 admin/seasonpoints.php:237
+#: poolstatus.php:524 admin/seasonpoints.php:194 admin/seasonpoints.php:237
 #: plugins/playoff_designer.php:67
 msgid "Round"
 msgstr "Kierros"
@@ -5806,7 +5833,7 @@ msgstr "Aja"
 msgid "Run SQL"
 msgstr "Aja SQL"
 
-#: scorekeeper/addresult.php:98 scorekeeper/auth.php:167
+#: scorekeeper/addresult.php:98 scorekeeper/auth.php:187
 #: user/scoresheethistory.php:223
 msgid "Running"
 msgstr "Käynnissä"
@@ -5838,7 +5865,7 @@ msgstr "Lauantai"
 #: admin/seriesseeding.php:74 admin/serieteams.php:190 admin/serverconf.php:444
 #: admin/translations.php:519 plugins/lisence_modifier.php:186
 #: scorekeeper/addcomment.php:42 scorekeeper/addfirstoffence.php:71
-#: scorekeeper/addhalftime.php:109 scorekeeper/addofficial.php:25
+#: scorekeeper/addhalftime.php:113 scorekeeper/addofficial.php:25
 #: scorekeeper/addplayerlists.php:253 scorekeeper/addscorecap.php:105
 #: scorekeeper/addspirittimeouts.php:178 scorekeeper/addtimeouts.php:162
 #: spiritkeeper/editgame.php:127 user/addmedialink.php:219
@@ -5865,7 +5892,7 @@ msgid "Save defences"
 msgstr "Tallenna puolustukset"
 
 #: scorekeeper/addresult.php:150 scorekeeper/addresult.php:193
-#: scorekeeper/addscoresheet.php:303
+#: scorekeeper/addscoresheet.php:280
 msgid "Save final result"
 msgstr "Tallenna lopputulos"
 
@@ -5873,15 +5900,15 @@ msgstr "Tallenna lopputulos"
 msgid "Save final standings"
 msgstr "Tallenna lopulliset sijoitukset"
 
-#: scorekeeper/addscoresheet.php:459
+#: scorekeeper/addscoresheet.php:436
 msgid "Save goal"
 msgstr "Tallenna maali"
 
-#: scorekeeper/addscoresheet.php:463
+#: scorekeeper/addscoresheet.php:440
 msgid "Save goal with errors"
 msgstr "Tallenna maali virheineen"
 
-#: user/addscoresheet.php:830
+#: user/addscoresheet.php:863
 msgid "Save scores"
 msgstr "Tallenna pisteet"
 
@@ -5889,7 +5916,7 @@ msgstr "Tallenna pisteet"
 msgid "Save times"
 msgstr "Tallenna ajat"
 
-#: lib/scoresheethistory.functions.php:619 user/scoresheethistory.php:738
+#: lib/scoresheethistory.functions.php:620 user/scoresheethistory.php:738
 msgid "Saved state"
 msgstr "Tallennettu tila"
 
@@ -5919,14 +5946,14 @@ msgstr ""
 "voi kirjata pisteitä millä tahansa tokenin voimassa olevalla "
 "pisteenkirjauslinkillä, kunnes token poistetaan."
 
-#: cust/default/pdfscoresheet.php:122 cust/slkl/pdfscoresheet.php:122
+#: cust/default/pdfscoresheet.php:122 cust/slkl/pdfscoresheet.php:125
 #: lib/scorekeeper.functions.php:301
 msgid "Scan to keep score in Scorekeeper."
 msgstr "Skannaa kirjataksesi pisteet Scorekeeperissä."
 
 #: games.php:49 games.php:60 games.php:84 games.php:89 games.php:104
 #: games.php:111 games.php:116 games.php:122 poolstatus.php:357
-#: poolstatus.php:501 poolstatus.php:768 poolstatus.php:968
+#: poolstatus.php:501 poolstatus.php:678 poolstatus.php:878
 #: admin/addseasons.php:275
 msgid "Schedule"
 msgstr "Aikataulu"
@@ -5952,9 +5979,9 @@ msgid "Scheduled"
 msgstr "Aikataulutettu"
 
 #: cust/bula/pdfscoresheet.php:75 cust/default/pdfscoresheet.php:71
-#: cust/gummis/pdfscoresheet.php:73 cust/slkl/pdfscoresheet.php:71
+#: cust/gummis/pdfscoresheet.php:73 cust/slkl/pdfscoresheet.php:72
 #: cust/windmill/pdfscoresheet.php:75 user/adddefensesheet.php:215
-#: user/addscoresheet.php:695
+#: user/addscoresheet.php:709
 msgid "Scheduled start date and time"
 msgstr "Aika"
 
@@ -5987,7 +6014,7 @@ msgid "Scope type"
 msgstr "Scopen tyyppi"
 
 #: admin/spirit.php:337 cust/wfdf/pdfscoresheet.php:1228
-#: scorekeeper/addscoresheet.php:316 scorekeeper/addscoresheet.php:326
+#: scorekeeper/addscoresheet.php:293 scorekeeper/addscoresheet.php:303
 #: scorekeeper/deletescore.php:41 spiritkeeper/editgame.php:103
 #: spiritkeeper/teamgames.php:36 user/addscoresheet.php:908
 #: user/scoresheethistory.php:585
@@ -6002,7 +6029,7 @@ msgstr "Pistelaskuri"
 msgid "Score display"
 msgstr "Tulostaulu"
 
-#: lib/scoresheethistory.functions.php:631
+#: lib/scoresheethistory.functions.php:632
 msgid "Scorekeeper"
 msgstr "Pöytäkirjanpitäjä"
 
@@ -6010,7 +6037,7 @@ msgstr "Pöytäkirjanpitäjä"
 #: cust/slkl/pdfscoresheet.php:73 cust/wfdf/pdfscoresheet.php:352
 #: cust/wfdf/pdfscoresheet.php:451 cust/wfdf/pdfscoresheet.php:1412
 #: scorekeeper/addofficial.php:17 scorekeeper/addofficial.php:22
-#: scorekeeper/addscoresheet.php:480 scorekeeper/gameplay.php:127
+#: scorekeeper/addscoresheet.php:457 scorekeeper/gameplay.php:127
 #: user/adddefensesheet.php:217 user/addscoresheet.php:711
 #: user/scoresheethistory.php:523
 msgid "Scorekeeper(s)"
@@ -6048,7 +6075,7 @@ msgstr "Pisteenkirjauslinkit"
 msgid "Scorekeeping links work without logging in"
 msgstr "Pisteenkirjauslinkit toimivat ilman kirjautumista"
 
-#: scorekeeper/addscoresheet.php:420 user/addscoresheet.php:904
+#: scorekeeper/addscoresheet.php:397 user/addscoresheet.php:904
 #: user/scoresheethistory.php:586
 msgid "Scorer"
 msgstr "Maalintekijä"
@@ -6057,21 +6084,21 @@ msgstr "Maalintekijä"
 msgid "Scorer and assist are the same player!"
 msgstr "Maalintekijällä ja syöttäjällä sama numero!"
 
-#: user/addscoresheet.php:433 user/addscoresheet.php:470
+#: user/addscoresheet.php:438 user/addscoresheet.php:475
 msgid "Scorer and assist have the same number"
 msgstr "Maalintekijällä ja syöttäjällä on sama numero!"
 
 #: gameplay.php:273 admin/spirit.php:46 admin/spirit.php:105
 #: admin/spirit.php:154 admin/spirit.php:281 cust/bula/pdfscoresheet.php:598
 #: cust/default/pdfscoresheet.php:618 cust/gummis/pdfscoresheet.php:667
-#: cust/slkl/pdfscoresheet.php:594 cust/windmill/pdfscoresheet.php:599
+#: cust/slkl/pdfscoresheet.php:599 cust/windmill/pdfscoresheet.php:599
 msgid "Scores"
 msgstr "Pisteet"
 
 #: admin/reservations.php:158 admin/seasongames.php:244 admin/tdtools.php:185
 #: cust/default/pdfscoresheet.php:55 cust/slkl/pdfscoresheet.php:56
 #: cust/wfdf/pdfscoresheet.php:287 lib/search.functions.php:794
-#: scorekeeper/addscoresheet.php:278 scorekeeper/respgames.php:222
+#: scorekeeper/addscoresheet.php:255 scorekeeper/respgames.php:222
 #: user/adddefensesheet.php:64 user/addplayerlists.php:278
 #: user/addresult.php:71 user/addscoresheet.php:278 user/addspirit.php:226
 #: user/respgames.php:207 user/scorekeepinglink.php:46
@@ -6085,7 +6112,7 @@ msgid "Scoresheet filling instructions:"
 msgstr "Pöytäkirjan täyttöohjeet:"
 
 #: admin/seasonadmin.php:122 admin/seasonscoresheethistory.php:11
-#: user/addscoresheet.php:516 user/addscoresheet.php:846
+#: user/addscoresheet.php:521 user/addscoresheet.php:879
 #: user/scoresheethistory.php:299 user/scoresheethistory.php:313
 msgid "Scoresheet history"
 msgstr "Pöytäkirjan historia"
@@ -6094,17 +6121,17 @@ msgstr "Pöytäkirjan historia"
 msgid "Scoresheet history is disabled; anonymous use is not counted."
 msgstr "Pöytäkirjahistoria on poissa käytöstä; anonyymiä käyttöä ei lasketa."
 
-#: user/addscoresheet.php:512
+#: user/addscoresheet.php:517
 msgid "Scoresheet not saved. Correct the highlighted points and save again."
 msgstr ""
 "Pöytäkirjaa ei tallennettu. Korjaa korostetut pisteet ja tallenna uudelleen."
 
-#: user/addscoresheet.php:514
+#: user/addscoresheet.php:519
 msgid "Scoresheet not saved: the game has changed since this page was opened."
 msgstr ""
 "Pöytäkirjaa ei tallennettu: peli on muuttunut tämän sivun avaamisen jälkeen."
 
-#: user/addscoresheet.php:636
+#: user/addscoresheet.php:649
 msgid "Scoresheet saved"
 msgstr "Pöytäkirja tallennettu"
 
@@ -6112,20 +6139,24 @@ msgstr "Pöytäkirja tallennettu"
 msgid "Scoring and caps"
 msgstr "Pisteet ja pelin päättyminen"
 
-#: clubcard.php:155 clubcard.php:184 countrycard.php:40 countrycard.php:67
+#: clubcard.php:156 clubcard.php:182 countrycard.php:40 countrycard.php:67
 #: gamecard.php:205 poolstatus.php:158 poolstatus.php:184 scorestatus.php:10
-#: scorestatus.php:47 seriesstatus.php:306 statistics.php:26 statistics.php:84
+#: scorestatus.php:47 seriesstatus.php:306 statistics.php:26 statistics.php:85
 #: teams.php:124 teams.php:147 scorekeeper/gameplay.php:131
 #: scorekeeper/gameplay.php:132 scorekeeper/scoreboard.php:12
 msgid "Scoring leaders"
 msgstr "Pistepörssi"
+
+#: teamcard.php:199
+msgid "Scoring pairs"
+msgstr "Tutkaparit"
 
 #: scorekeeper/addscoresheet.php:187 scorekeeper/addscoresheet.php:198
 msgid "Scoring player not on the roster."
 msgstr "Maalintekijä ei ole pelaajalistalla."
 
 #: cust/bula/pdfscoresheet.php:588 cust/default/pdfscoresheet.php:608
-#: cust/gummis/pdfscoresheet.php:657 cust/slkl/pdfscoresheet.php:584
+#: cust/gummis/pdfscoresheet.php:657 cust/slkl/pdfscoresheet.php:589
 #: cust/wfdf/pdfscoresheet.php:1225 cust/windmill/pdfscoresheet.php:589
 msgid "Scoring team"
 msgstr "Joukkue"
@@ -6177,7 +6208,7 @@ msgstr "Pisteet"
 msgid "Season points are not enabled for this event."
 msgstr "Pisteiden keräämininen ei ole päällä tälle tapahtumalle."
 
-#: statistics.php:104
+#: statistics.php:105
 msgid "Second"
 msgstr "Toinen"
 
@@ -6319,7 +6350,7 @@ msgstr "Valitse joukkue"
 msgid "Select teams"
 msgstr "Valitse joukkueet"
 
-#: scorekeeper/addscoresheet.php:206 scorekeeper/addscoresheet.php:399
+#: scorekeeper/addscoresheet.php:206 scorekeeper/addscoresheet.php:376
 msgid "Select the team that scored."
 msgstr "Valitse maalin tehnyt joukkue."
 
@@ -6383,12 +6414,12 @@ msgstr "Aseta ensisijaiseksi"
 msgid "Set default"
 msgstr "Aseta oletukseksi"
 
-#: lib/scoresheethistory.functions.php:607 scorekeeper/addresult.php:110
-#: scorekeeper/auth.php:134
+#: lib/scoresheethistory.functions.php:608 scorekeeper/addresult.php:110
+#: scorekeeper/auth.php:154
 msgid "Set game clock"
 msgstr "Aseta pelikello"
 
-#: scorekeeper/auth.php:115
+#: scorekeeper/auth.php:135
 msgid "Set game clock to"
 msgstr "Aseta pelikelloksi"
 
@@ -6549,7 +6580,7 @@ msgid ""
 "Signals come from the selected template. You can adjust the time limits here."
 msgstr "Signaalit tulevat valitusta mallista. Voit muuttaa aikarajoja tässä."
 
-#: statistics.php:50 statistics.php:269 lib/pool.functions.php:301
+#: statistics.php:51 statistics.php:289 lib/pool.functions.php:301
 #: lib/standings.functions.php:950
 msgid "Silver"
 msgstr "Hopea"
@@ -6603,7 +6634,7 @@ msgstr "Spirit-pisteet"
 msgid "Spirit Settings"
 msgstr "Spirit-asetukset"
 
-#: statistics.php:25 statistics.php:234
+#: statistics.php:25 statistics.php:254
 msgid "Spirit Standings"
 msgstr "Spirit-sijoitukset"
 
@@ -6615,7 +6646,7 @@ msgstr "Spirit-ylläpitäjä"
 msgid "Spirit admins"
 msgstr "Spirit-ylläpitäjät"
 
-#: lib/scoresheethistory.functions.php:597 user/scoresheethistory.php:113
+#: lib/scoresheethistory.functions.php:598 user/scoresheethistory.php:113
 msgid "Spirit captain"
 msgstr "Spirit-kapteeni"
 
@@ -6627,7 +6658,7 @@ msgstr "Spirit-kommentit näkyvissä"
 msgid "Spirit mode"
 msgstr "Spirit malli"
 
-#: spiritkeeper/editgame.php:113 spiritkeeper/submitsotg.php:91
+#: spiritkeeper/editgame.php:115 spiritkeeper/submitsotg.php:91
 msgid "Spirit note"
 msgstr "Spirit-kommentti"
 
@@ -6652,7 +6683,7 @@ msgstr ""
 #: gameplay.php:631 seriesstatus.php:211 seriesstatus.php:213
 #: admin/seasonadmin.php:47 admin/seasongames.php:246
 #: cust/bula/pdfscoresheet.php:529 cust/default/pdfscoresheet.php:550
-#: cust/gummis/pdfscoresheet.php:609 cust/slkl/pdfscoresheet.php:525
+#: cust/gummis/pdfscoresheet.php:609 cust/slkl/pdfscoresheet.php:528
 #: cust/wfdf/pdfscoresheet.php:1121 cust/windmill/pdfscoresheet.php:530
 #: sql/upgrade_db.php:560 user/adddefensesheet.php:68
 #: user/addplayerlists.php:282 user/addresult.php:75 user/addscoresheet.php:282
@@ -6665,7 +6696,7 @@ msgstr "Spirit-piste"
 msgid "Spirit score average per category"
 msgstr "Spirit-pisteiden keskiarvo per kategoria"
 
-#: teamcard.php:431 teamcard.php:522 teamcard.php:632 teamcard.php:719
+#: teamcard.php:436 teamcard.php:527 teamcard.php:637 teamcard.php:724
 #: admin/seasonstandings.php:379 admin/seasonstandings.php:431
 msgid "Spirit score avg."
 msgstr "Spirit-pisteiden ka."
@@ -6674,7 +6705,7 @@ msgstr "Spirit-pisteiden ka."
 msgid "Spirit score deleted. "
 msgstr "Spirit-pisteet poistettu. "
 
-#: spiritkeeper/editgame.php:108 spiritkeeper/editgame.php:138
+#: spiritkeeper/editgame.php:110 spiritkeeper/editgame.php:140
 #: spiritkeeper/submitsotg.php:55
 msgid "Spirit score for"
 msgstr "Spirit-pisteet joukkueelle"
@@ -6709,7 +6740,7 @@ msgstr ""
 msgid "Spirit score received"
 msgstr "Saadut spirit-pisteet"
 
-#: spiritkeeper/editgame.php:104
+#: spiritkeeper/editgame.php:105
 msgid "Spirit score saved."
 msgstr "Spirit-pisteet tallennettu."
 
@@ -6718,7 +6749,7 @@ msgid "Spirit score submitted."
 msgstr "Spirit-pisteet lähetetty."
 
 #: gameplay.php:647 menufunctions.php:531 menufunctions.php:545
-#: spiritstatus.php:45 teamcard.php:277 ext/export.php:52
+#: spiritstatus.php:45 teamcard.php:282 ext/export.php:52
 msgid "Spirit scores"
 msgstr "Spirit-pisteet"
 
@@ -6726,11 +6757,11 @@ msgstr "Spirit-pisteet"
 msgid "Spirit scores are not visible."
 msgstr "Spirit-pisteet eivät ole näkyvissä."
 
-#: teamcard.php:357
+#: teamcard.php:362
 msgid "Spirit scores given to the other teams:"
 msgstr "Muille joukkueille annetut spirit-pisteet:"
 
-#: teamcard.php:313
+#: teamcard.php:318
 msgid "Spirit scores received:"
 msgstr "Saadut spirit-pisteet:"
 
@@ -6760,7 +6791,7 @@ msgid "Spirit settings were not saved."
 msgstr "Spirit-asetuksia ei tallennettu."
 
 #: gameplay.php:74 ext/rss.php:151 ext/rss.php:195
-#: lib/scoresheethistory.functions.php:693 scorekeeper/endgame.php:26
+#: lib/scoresheethistory.functions.php:694 scorekeeper/endgame.php:26
 #: scorekeeper/gameplay.php:25
 msgid "Spirit stoppage"
 msgstr "Spirit-keskeytys"
@@ -6768,7 +6799,7 @@ msgstr "Spirit-keskeytys"
 #: cust/bula/pdfscoresheet.php:476 cust/default/pdfscoresheet.php:493
 #: cust/fpudd/pdfscoresheet.php:485 cust/gummis/pdfscoresheet.php:562
 #: cust/wfdf/pdfscoresheet.php:1006 cust/windmill/pdfscoresheet.php:477
-#: scorekeeper/addscoresheet.php:473 scorekeeper/addspirittimeouts.php:93
+#: scorekeeper/addscoresheet.php:450 scorekeeper/addspirittimeouts.php:93
 #: user/addscoresheet.php:336 user/addscoresheet.php:337
 #: user/addscoresheet.php:809 user/scoresheethistory.php:708
 msgid "Spirit stoppages"
@@ -6778,7 +6809,7 @@ msgstr "Spirit-keskeytykset"
 msgid "Spirit stoppages (min:sec)"
 msgstr "Spirit-keskeytykset (min:sek)"
 
-#: cust/slkl/pdfscoresheet.php:466
+#: cust/slkl/pdfscoresheet.php:469
 msgid "Spirit stoppages (time)"
 msgstr "Spirit-keskeytykset (aika)"
 
@@ -6786,8 +6817,8 @@ msgstr "Spirit-keskeytykset (aika)"
 msgid "Spirit stoppages recorded for this event."
 msgstr "Tähän tapahtumaan on kirjattu spirit-keskeytyksiä."
 
-#: lib/scoresheethistory.functions.php:687
-#: lib/scoresheethistory.functions.php:690
+#: lib/scoresheethistory.functions.php:688
+#: lib/scoresheethistory.functions.php:691
 #, php-format
 msgid "Spirit stoppages removed: %d"
 msgstr "Spirit-keskeytyksiä poistettu: %d"
@@ -6825,11 +6856,11 @@ msgstr "Sijoitukset"
 msgid "Start"
 msgstr "Käynnistä"
 
-#: lib/scoresheethistory.functions.php:611 scorekeeper/auth.php:149
+#: lib/scoresheethistory.functions.php:612 scorekeeper/auth.php:169
 msgid "Start game clock"
 msgstr "Käynnistä pelikello"
 
-#: scorekeeper/addhalftime.php:79
+#: scorekeeper/addhalftime.php:83
 msgid "Start halftime from the last goal"
 msgstr "Aloita puoliaika edellisestä maalista"
 
@@ -6843,7 +6874,7 @@ msgstr "Pelin alku"
 msgid "Start of point"
 msgstr "Pisteen alku"
 
-#: scorekeeper/addscoresheet.php:109 scorekeeper/addscoresheet.php:343
+#: scorekeeper/addscoresheet.php:109 scorekeeper/addscoresheet.php:320
 msgid "Start the game clock before adding goals."
 msgstr "Käynnistä pelikello ennen maalien lisäämistä."
 
@@ -6852,11 +6883,11 @@ msgstr "Käynnistä pelikello ennen maalien lisäämistä."
 msgid "Start time"
 msgstr "Alkuaika"
 
-#: lib/scoresheethistory.functions.php:715
+#: lib/scoresheethistory.functions.php:716
 msgid "Starting offence"
 msgstr "Aloittava hyökkäys"
 
-#: lib/scoresheethistory.functions.php:710
+#: lib/scoresheethistory.functions.php:711
 msgid "Starting offence removed"
 msgstr "Aloittava hyökkäys poistettu"
 
@@ -6867,7 +6898,7 @@ msgstr "Alkulohko"
 #: cust/bula/pdfscoresheet.php:506 cust/gummis/pdfscoresheet.php:590
 #: cust/wfdf/pdfscoresheet.php:1098 cust/windmill/pdfscoresheet.php:507
 #: scorekeeper/addfirstoffence.php:51 user/adddefensesheet.php:232
-#: user/addscoresheet.php:732 user/scoresheethistory.php:468
+#: user/addscoresheet.php:746 user/scoresheethistory.php:468
 msgid "Starting team on offence"
 msgstr "Hyökkäyksessä aloittava joukkue"
 
@@ -6895,8 +6926,8 @@ msgid "Stats refs"
 msgstr "Tilastoviitteitä"
 
 #: admin/apitokens.php:166 admin/finalstandings.php:130
-#: admin/finalstandings.php:132 scorekeeper/addscoresheet.php:338
-#: scorekeeper/auth.php:168
+#: admin/finalstandings.php:132 scorekeeper/addscoresheet.php:315
+#: scorekeeper/auth.php:188
 msgid "Status"
 msgstr "Tila"
 
@@ -6956,7 +6987,7 @@ msgstr "Taulut"
 msgid "Tasks"
 msgstr "Tehtävä"
 
-#: clubcard.php:147 clubcard.php:173 countrycard.php:32 countrycard.php:86
+#: clubcard.php:148 clubcard.php:172 countrycard.php:32 countrycard.php:86
 #: countrycard.php:94 defensestatus.php:70 defensestatus.php:72
 #: gamecard.php:101 gamecard.php:221 gamecard.php:227 menufunctions.php:745
 #: menufunctions.php:767 playercard.php:78 playercard.php:255
@@ -6964,7 +6995,7 @@ msgstr "Tehtävä"
 #: poolstatus.php:253 poolstatus.php:297 poolstatus.php:379 scorestatus.php:73
 #: scorestatus.php:75 seriesstatus.php:143 seriesstatus.php:145
 #: seriesstatus.php:308 seriesstatus.php:328 seriesstatus.php:349
-#: spiritstatus.php:104 spiritstatus.php:106 teamcard.php:818
+#: spiritstatus.php:104 spiritstatus.php:106 teamcard.php:823
 #: admin/accreditation.php:96 admin/accreditation.php:117
 #: admin/accreditation.php:137 admin/accreditation.php:195
 #: admin/accreditation.php:257 admin/dbequalize.php:249
@@ -6983,7 +7014,7 @@ msgstr "Tehtävä"
 msgid "Team"
 msgstr "Joukkue"
 
-#: statistics.php:31
+#: statistics.php:32
 msgid "Team Standings"
 msgstr "Joukkueiden sijoitukset"
 
@@ -7067,7 +7098,7 @@ msgstr "Aikalisän ottava joukkue"
 #: admin/seasonscoresheethistory.php:56 admin/seasonseries.php:122
 #: admin/seasonstats.php:25 admin/seasonstats.php:39 admin/seasonteams.php:16
 #: admin/serieteams.php:29 admin/stats.php:135
-#: lib/scoresheethistory.functions.php:658 plugins/playoff_designer.php:226
+#: lib/scoresheethistory.functions.php:659 plugins/playoff_designer.php:226
 msgid "Teams"
 msgstr "Joukkueet"
 
@@ -7228,7 +7259,7 @@ msgstr ""
 "Vastustajan spirit-pisteet ovat saatavilla, mutta niitä ei näytetä tällä "
 "sivulla."
 
-#: user/addscoresheet.php:628
+#: user/addscoresheet.php:641
 #, php-format
 msgid ""
 "The scoresheet ends at %s - %s, but the final result is %s - %s. Correct the "
@@ -7321,7 +7352,7 @@ msgstr ""
 "Näitä siirtymäaikoja käytetään aikataulun tarkistuksessa havaitsemaan "
 "ristiriitoja peräkkäisten, eri kentillä pelattavien otteluiden välillä."
 
-#: statistics.php:104
+#: statistics.php:105
 msgid "Third"
 msgstr "Kolmas"
 
@@ -7425,11 +7456,11 @@ msgstr "Torstai"
 #: admin/seasonadmin.php:49 cust/bula/pdfscoresheet.php:597
 #: cust/default/pdfscoresheet.php:617 cust/default/pdfscoresheet.php:653
 #: cust/gummis/pdfscoresheet.php:666 cust/gummis/pdfscoresheet.php:699
-#: cust/slkl/pdfscoresheet.php:593 cust/wfdf/pdfscoresheet.php:279
+#: cust/slkl/pdfscoresheet.php:598 cust/wfdf/pdfscoresheet.php:279
 #: cust/wfdf/pdfscoresheet.php:1227 cust/wfdf/pdfscoresheet.php:1275
 #: cust/windmill/pdfscoresheet.php:598 user/adddefensesheet.php:184
 #: user/adddefensesheet.php:365 user/addmedialink.php:173
-#: user/addmedialink.php:191 user/addscoresheet.php:873
+#: user/addmedialink.php:191 user/addscoresheet.php:906
 #: user/scoresheethistory.php:398 user/scoresheethistory.php:584
 #: user/scoresheethistory.php:689
 msgid "Time"
@@ -7449,7 +7480,7 @@ msgstr "Aika ei voi olla sama tai aiempi kuin edellisessä pisteessä."
 
 #: admin/addseasonpools.php:418 admin/addserieformats.php:130
 #: admin/serieformats.php:40 lib/game.functions.php:939
-#: lib/timekeeper.functions.php:48 scorekeeper/addscoresheet.php:477
+#: lib/timekeeper.functions.php:48 scorekeeper/addscoresheet.php:454
 #: timekeeper/index.php:66 user/scoresheethistory.php:486
 msgid "Time cap"
 msgstr "Aikakatto"
@@ -7488,7 +7519,7 @@ msgid "Timekeeper templates"
 msgstr "Timekeeper-pohjat"
 
 #: gameplay.php:72 ext/rss.php:149 ext/rss.php:193
-#: lib/scoresheethistory.functions.php:684 lib/timekeeper.functions.php:14
+#: lib/scoresheethistory.functions.php:685 lib/timekeeper.functions.php:14
 #: lib/timekeeper.functions.php:35 timekeeper/index.php:44
 msgid "Timeout"
 msgstr "Aikalisä"
@@ -7515,7 +7546,7 @@ msgstr "Aikalisä päättyi"
 #: cust/fpudd/pdfscoresheet.php:454 cust/gummis/pdfscoresheet.php:533
 #: cust/wfdf/pdfscoresheet.php:932 cust/wfdf/pdfscoresheet.php:952
 #: cust/wfdf/pdfscoresheet.php:1002 cust/windmill/pdfscoresheet.php:446
-#: scorekeeper/addscoresheet.php:471 scorekeeper/addtimeouts.php:86
+#: scorekeeper/addscoresheet.php:448 scorekeeper/addtimeouts.php:86
 #: user/adddefensesheet.php:243 user/addscoresheet.php:334
 #: user/addscoresheet.php:774 user/scoresheethistory.php:708
 msgid "Timeouts"
@@ -7525,7 +7556,7 @@ msgstr "Aikalisät"
 msgid "Timeouts (min:sec)"
 msgstr "Aikalisät (min:sek)"
 
-#: cust/slkl/pdfscoresheet.php:433
+#: cust/slkl/pdfscoresheet.php:436
 msgid "Timeouts (time)"
 msgstr "Aikalisät (aika)"
 
@@ -7533,8 +7564,8 @@ msgstr "Aikalisät (aika)"
 msgid "Timeouts in overtime"
 msgstr "Aikalisiä lisäajalla"
 
-#: lib/scoresheethistory.functions.php:678
-#: lib/scoresheethistory.functions.php:681
+#: lib/scoresheethistory.functions.php:679
+#: lib/scoresheethistory.functions.php:682
 #, php-format
 msgid "Timeouts removed: %d"
 msgstr "Aikalisiä poistettu: %d"
@@ -7636,15 +7667,15 @@ msgid "Tomorrow"
 msgstr "Huomenna"
 
 #: gamecard.php:261 gamecard.php:266 gameplay.php:151 gameplay.php:172
-#: playerlist.php:38 poolstatus.php:161 poolstatus.php:187 seriesstatus.php:309
+#: poolstatus.php:161 poolstatus.php:187 seriesstatus.php:309
 #: seriesstatus.php:356 spiritstatus.php:124 spiritstatus.php:126
 #: teamcard.php:126 teams.php:406 ext/poolscoreboard.php:43
 #: ext/teamscoreboard.php:58
 msgid "Tot."
 msgstr "Yht."
 
-#: playercard.php:402 playercard.php:564 teamcard.php:171 teamcard.php:271
-#: teamcard.php:322 teamcard.php:366 teamcard.php:588 teamcard.php:779
+#: playercard.php:402 playercard.php:564 teamcard.php:171 teamcard.php:276
+#: teamcard.php:327 teamcard.php:371 teamcard.php:593 teamcard.php:784
 #: admin/spirit.php:47 admin/spirit.php:106 admin/spirit.php:155
 #: admin/spirit.php:238 admin/spirit.php:282 admin/spirit.php:342
 #: cust/slkl/mass-accreditation.php:86 lib/common.functions.php:1698
@@ -7664,7 +7695,7 @@ msgstr "Puolustuksia yhteensä"
 msgid "Total number of players:"
 msgstr "Pelaajia yhteensä:"
 
-#: admin/seasonpoints.php:258 lib/game.functions.php:3475
+#: admin/seasonpoints.php:258 lib/game.functions.php:3516
 msgid "Total points"
 msgstr "Pisteet yhteensä"
 
@@ -7926,7 +7957,7 @@ msgstr "Päivitetty"
 msgid "Upload"
 msgstr "Lataa"
 
-#: scorekeeper/addscoresheet.php:339
+#: scorekeeper/addscoresheet.php:316
 msgid "Use game clock"
 msgstr "Käytä pelikelloa"
 
@@ -8122,7 +8153,7 @@ msgstr ""
 "utf8mb4-muotoon luotettavuuden, suorituskyvyn ja tulevaisuuden "
 "yhteensopivuuden vuoksi."
 
-#: ext/eventpools.php:130
+#: ext/eventpools.php:72
 msgid "Warning: missing team"
 msgstr "Varoitus: joukkue puuttuu"
 
@@ -8191,9 +8222,9 @@ msgid "Who started on offence?"
 msgstr "Kumpi aloitti hyökkäyksessä?"
 
 #: gamecard.php:105 playercard.php:209 playercard.php:259 playercard.php:337
-#: playercard.php:436 playercard.php:507 seriesstatus.php:205
-#: seriesstatus.php:207 teamcard.php:425 teamcard.php:516 teamcard.php:626
-#: teamcard.php:713
+#: playercard.php:436 playercard.php:507 playerlist.php:45 seriesstatus.php:205
+#: seriesstatus.php:207 teamcard.php:430 teamcard.php:521 teamcard.php:631
+#: teamcard.php:718
 msgid "Win-%"
 msgstr "Voitto-%"
 
@@ -8211,7 +8242,7 @@ msgstr "Voittaja <span style='font-weight:bold'>%s</span>."
 msgid "Winner: %s"
 msgstr "Voittaja: %s"
 
-#: poolstatus.php:929
+#: poolstatus.php:839
 msgid "Winners continue in:"
 msgstr "Voittaja jatkaa:"
 
@@ -8242,8 +8273,8 @@ msgstr "Maailman Liitokiekkoliitto"
 #: admin/seasonmoves.php:175 admin/seasonpools.php:270 admin/seasons.php:166
 #: admin/seasonseries.php:130 admin/seasonstandings.php:407
 #: admin/seasonstandings.php:464 admin/seasonteams.php:237
-#: admin/serieformats.php:63 admin/serverconf.php:411
-#: admin/timekeepertemplates.php:61 lib/search.functions.php:800
+#: admin/serieformats.php:64 admin/serverconf.php:411
+#: admin/timekeepertemplates.php:62 lib/search.functions.php:800
 #: plugins/simulate_games.php:303
 msgid "X"
 msgstr "X"
@@ -8276,7 +8307,7 @@ msgstr ""
 msgid "You can keep score for %s."
 msgstr "Voit kirjata pisteet: %s."
 
-#: user/adddefensesheet.php:334 user/addscoresheet.php:842
+#: user/adddefensesheet.php:334 user/addscoresheet.php:875
 msgid "You can save the scoresheet at any time while entering it"
 msgstr "Pöytäkirjan voi tallentaa kesken syöttämisen"
 
@@ -8292,7 +8323,7 @@ msgstr "Olet kirjautunut ulos"
 msgid "You have not submitted a spirit score for this game yet."
 msgstr "Et ole vielä lähettänyt spirit-pisteitä tästä pelistä."
 
-#: user/addscoresheet.php:515
+#: user/addscoresheet.php:520
 msgid ""
 "Your entries are kept below. Save again to overwrite the other changes, or "
 "reload to discard yours."
@@ -8321,11 +8352,11 @@ msgstr "kaikki"
 msgid "and"
 msgstr "ja"
 
-#: user/addscoresheet.php:419 user/addscoresheet.php:456
+#: user/addscoresheet.php:424 user/addscoresheet.php:461
 msgid "assisting player's number"
 msgstr "syöttäjän numeroa"
 
-#: user/addscoresheet.php:636
+#: user/addscoresheet.php:649
 msgid "at"
 msgstr "ajassa"
 
@@ -8366,7 +8397,7 @@ msgstr "vaihda lopullista järjestystä lohkossa"
 msgid "change initial pool ranking"
 msgstr "vaihda alkuperäistä järjestystä lohkossa"
 
-#: user/addscoresheet.php:840
+#: user/addscoresheet.php:873
 msgid "characters"
 msgstr "merkkiä"
 
@@ -8437,12 +8468,12 @@ msgstr "tapahtumat"
 msgid "for game"
 msgstr "pelille"
 
-#: gamecard.php:167 gameplay.php:129 poolstatus.php:677 poolstatus.php:681
-#: poolstatus.php:899 admin/seasongames.php:232 lib/timetable.functions.php:642
+#: gamecard.php:167 gameplay.php:129 poolstatus.php:594 poolstatus.php:598
+#: poolstatus.php:809 admin/seasongames.php:232 lib/timetable.functions.php:642
 msgid "forfeit"
 msgstr "luovutus"
 
-#: clubcard.php:131 gameplay.php:394 playercard.php:173 teamcard.php:108
+#: clubcard.php:132 gameplay.php:394 playercard.php:173 teamcard.php:108
 msgid "from"
 msgstr "kuvaaja"
 
@@ -8486,7 +8517,7 @@ msgstr "maalia"
 msgid "has an invalid jersey number"
 msgstr "on virheellinen pelinumero"
 
-#: user/addscoresheet.php:659 user/addscoresheet.php:662
+#: user/addscoresheet.php:673 user/addscoresheet.php:676
 msgid "has no played players for this game."
 msgstr "ei ole merkittyjä pelaajia tähän peliin."
 
@@ -8519,10 +8550,10 @@ msgstr "vanha, ei valvota"
 msgid "matches"
 msgstr "ottelua"
 
-#: scorekeeper/addhalftime.php:83 scorekeeper/addscorecap.php:83
-#: scorekeeper/addscoresheet.php:431 scorekeeper/addspirittimeouts.php:116
+#: scorekeeper/addhalftime.php:87 scorekeeper/addscorecap.php:83
+#: scorekeeper/addscoresheet.php:408 scorekeeper/addspirittimeouts.php:116
 #: scorekeeper/addspirittimeouts.php:147 scorekeeper/addtimeouts.php:100
-#: scorekeeper/addtimeouts.php:131 scorekeeper/auth.php:115
+#: scorekeeper/addtimeouts.php:131 scorekeeper/auth.php:135
 msgid "min"
 msgstr "min"
 
@@ -8679,11 +8710,11 @@ msgstr "sama numero"
 msgid "save ranking"
 msgstr "tallenna sijoitukset"
 
-#: user/addscoresheet.php:427 user/addscoresheet.php:464
+#: user/addscoresheet.php:432 user/addscoresheet.php:469
 msgid "scorer's number"
 msgstr "maalintekijän numeroa"
 
-#: user/addscoresheet.php:429 user/addscoresheet.php:466
+#: user/addscoresheet.php:434 user/addscoresheet.php:471
 msgid "scorer's number is missing"
 msgstr "maalintekijän numero puuttuu"
 
@@ -8695,10 +8726,10 @@ msgstr "pisteet piilotettu"
 msgid "scores visible"
 msgstr "pisteet näkyvissä"
 
-#: scorekeeper/addhalftime.php:83 scorekeeper/addscorecap.php:83
-#: scorekeeper/addscoresheet.php:431 scorekeeper/addspirittimeouts.php:116
+#: scorekeeper/addhalftime.php:87 scorekeeper/addscorecap.php:83
+#: scorekeeper/addscoresheet.php:408 scorekeeper/addspirittimeouts.php:116
 #: scorekeeper/addspirittimeouts.php:147 scorekeeper/addtimeouts.php:100
-#: scorekeeper/addtimeouts.php:131 scorekeeper/auth.php:115
+#: scorekeeper/addtimeouts.php:131 scorekeeper/auth.php:135
 msgid "sec"
 msgstr "sek"
 
@@ -8732,20 +8763,20 @@ msgstr "joukkueen nykyinen lohko"
 msgid "team pool placement"
 msgstr "joukkueen sijoitus lohkossa"
 
-#: user/adddefensesheet.php:136 user/addscoresheet.php:393
+#: user/adddefensesheet.php:136 user/addscoresheet.php:398
 msgid "time cannot be the same as halftime ending"
 msgstr "aika ei voi olla sama kuin puoliajan päättymisaika"
 
-#: user/adddefensesheet.php:141 user/addscoresheet.php:398
+#: user/adddefensesheet.php:141 user/addscoresheet.php:403
 msgid "time cannot be the same or earlier than the previous point"
 msgstr "aika ei voi olla sama tai aiempi kuin edellisessä pisteessä"
 
-#: user/addscoresheet.php:381
+#: user/addscoresheet.php:386
 msgid "time is missing"
 msgstr "aika puuttuu"
 
-#: user/addscoresheet.php:324 user/addscoresheet.php:345
-#: user/addscoresheet.php:383
+#: user/addscoresheet.php:329 user/addscoresheet.php:350
+#: user/addscoresheet.php:388
 msgid "time is not in a valid format"
 msgstr "aika ei ole kelvollisessa muodossa"
 
@@ -8761,7 +8792,7 @@ msgstr "aikalisät"
 msgid "turnover"
 msgstr "kiekonmenetys"
 
-#: lib/data.functions.php:564 lib/scoresheethistory.functions.php:635
+#: lib/data.functions.php:564 lib/scoresheethistory.functions.php:636
 msgid "unknown"
 msgstr "tuntematon"
 

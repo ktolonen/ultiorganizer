@@ -194,6 +194,11 @@ if (ShowDefenseStats()) {
         $html .= "</table>\n";
     }
 }
+$teamPairs = array_slice(TeamScoringPairs($teamId), 0, 10);
+if ($teamPairs) {
+    $html .= "<h2>" . _("Scoring pairs") . "</h2>\n";
+    $html .= ScoringPairsTable($teamPairs);
+}
 $allgames = TimetableGames($teamId, "team", "all", "time", "", true);
 if ($allgames) {
     $html .= "<h2>" . utf8entities(U_(SeasonName($teaminfo['season']))) . ":</h2>\n";
