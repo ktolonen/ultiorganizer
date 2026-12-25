@@ -350,7 +350,8 @@ INSERT IGNORE INTO `uo_database` (`version`, `updated`) VALUES
 	(104, '2026-10-17 00:00:00'),
 	(105, '2026-11-01 00:00:00'),
 	(106, '2026-11-15 00:00:00'),
-	(107, '2026-11-29 00:00:00');
+	(107, '2026-11-29 00:00:00'),
+	(108, '2026-12-25 00:00:00');
 
 CREATE TABLE IF NOT EXISTS `uo_defense` (
   `game` int(10) NOT NULL,
@@ -747,6 +748,18 @@ CREATE TABLE IF NOT EXISTS `uo_player_stats` (
   CONSTRAINT `fk_player_stats_team` FOREIGN KEY (`team`) REFERENCES `uo_team` (`team_id`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+
+CREATE TABLE IF NOT EXISTS `uo_scoring_pair_stats` (
+  `assist` int(10) NOT NULL,
+  `scorer` int(10) NOT NULL,
+  `connections` int(10) unsigned NOT NULL,
+  `last_time` datetime DEFAULT NULL,
+  `last_game` int(10) NOT NULL,
+  PRIMARY KEY (`assist`,`scorer`),
+  KEY `idx_pair_scorer` (`scorer`),
+  CONSTRAINT `fk_pair_assist` FOREIGN KEY (`assist`) REFERENCES `uo_player_stats` (`player_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_pair_scorer` FOREIGN KEY (`scorer`) REFERENCES `uo_player_stats` (`player_id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `uo_pool` (
   `pool_id` int(10) NOT NULL AUTO_INCREMENT,

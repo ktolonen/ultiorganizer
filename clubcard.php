@@ -141,13 +141,13 @@ if (count($urls)) {
 
 $html .= "</table>";
 
-$teams = ClubTeams($clubId, CurrentSeason());
-if ($teams) {
+$currentTeams = ClubTeams($clubId, CurrentSeason());
+if ($currentTeams) {
     $html .= "<h2>" . utf8entities(U_(CurrentSeasonName())) . ":</h2>\n";
     $html .= "<table style='white-space: nowrap;' border='0' cellspacing='0' cellpadding='2' width='90%'>\n";
     $html .= "<tr><th>" . _("Team") . "</th><th>" . _("Division") . "</th><th colspan='3'></th></tr>\n";
 
-    foreach ($teams as $team) {
+    foreach ($currentTeams as $team) {
         $html .= "<tr>\n";
         $html .= "<td style='width:30%'><a href='?view=teamcard&amp;team=" . $team['team_id'] . "'>" . utf8entities($team['name']) . "</a></td>";
         $html .=  "<td  style='width:30%'><a href='?view=poolstatus&amp;series=" . $team['series_id'] . "'>" . utf8entities(U_($team['seriesname'])) . "</a></td>";
@@ -188,7 +188,10 @@ if (count($teams)) {
         $html .= "</tr>\n";
     }
     $html .= "</table>\n";
+}
 
+$teamIds = array_map('intval', array_column(array_merge($currentTeams, $teams), 'team_id'));
+if ($teamIds) {
     $leadersUrl = "?view=clubcard&club=$clubId&list=playerscoresall#all-time-statistics";
     $pairsUrl = "?view=clubcard&club=$clubId&list=playerpairsall#all-time-statistics";
     $menutabs = [
@@ -196,7 +199,6 @@ if (count($teams)) {
         _("All-time scoring pairs") => $pairsUrl,
     ];
     $html .= "<div id='all-time-statistics'>" . pageMenu($menutabs, $list === 'playerpairsall' ? $pairsUrl : $leadersUrl, false) . "</div>";
-    $teamIds = array_map('intval', array_column($teams, 'team_id'));
     if ($list === 'playerpairsall') {
         $html .= "<h2>" . _("All-time scoring pairs") . ":</h2>\n";
         $pairs = ScoringPairsAllTime(100, $teamIds);
