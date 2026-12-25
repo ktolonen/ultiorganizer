@@ -2659,7 +2659,7 @@ function GameSetScoreSheetKeeper($gameId, $name)
 }
 
 
-function GameSetHalftime($gameId, $time)
+function GameSetHalftime($gameId, $time, $expected = null)
 {
     if (hasEditGameEventsRight($gameId)) {
         // Read before snapshotting, for the reason GameSetScoreSheetKeeper()
@@ -2669,6 +2669,9 @@ function GameSetHalftime($gameId, $time)
             (int) $gameId,
         ));
         if (is_array($stored) && array_key_exists('halftime', $stored)) {
+            if ($expected !== null && ($stored['halftime'] === null || (int) $stored['halftime'] !== (int) $expected)) {
+                return false;
+            }
             $unchanged = isset($time)
                 ? $stored['halftime'] !== null && (int) $stored['halftime'] === (int) $time
                 : $stored['halftime'] === null;
@@ -2689,7 +2692,10 @@ function GameSetHalftime($gameId, $time)
 			SET halftime=NULL 
 			WHERE game_id='%s'", DBEscapeString($gameId));
         }
-        $result = DBQuery($query);
+        $result = $expected === null ? DBQuery($query) : DBExecute($query . sprintf(" AND halftime=%d", (int) $expected));
+        if ($expected !== null && DBAffectedRows() < 1) {
+            return false;
+        }
         if (DBAffectedRows() > 0) {
             ScoresheetHistoryRecord($gameId, "halftime", "update", ['time' => isset($time) ? (int) $time : null]);
         }

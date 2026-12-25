@@ -49,7 +49,12 @@ if (isset($_POST['save'])) {
 
 if (isset($_POST['clear']) || isset($_POST['cancelhalftime'])) {
     if (isset($_POST['clear']) && GameHalftimeSeconds($game_result) !== null) {
-        GameSetHalftime($gameId, null);
+        $shownHalftime = isset($_POST['shownhalftime']) ? (int) $_POST['shownhalftime'] : null;
+        if ($shownHalftime !== GameHalftimeSeconds($game_result)) {
+            header("location:?view=addscoresheet&game=" . $gameId);
+            exit;
+        }
+        GameSetHalftime($gameId, null, $shownHalftime);
     }
     unset($_SESSION['scorekeeper_halftime_goal'][$gameId]);
     header("location:?view=addscoresheet&game=" . $gameId);
@@ -113,6 +118,9 @@ $html .= "</div>";
 $html .= "<input type='submit' name='save' data-ajax='false' value='" . _("Save") . "'/>";
 if (GameHalftimeSeconds($game_result) !== null || !empty($halftime['manual'])) {
     $action = !empty($halftime['manual']) ? 'cancelhalftime' : 'clear';
+    if ($action === 'clear') {
+        $html .= "<input type='hidden' name='shownhalftime' value='" . GameHalftimeSeconds($game_result) . "'/>";
+    }
     $html .= "<input type='submit' name='$action' value='" . _("Clear") . "'/>";
 }
 $html .= "<a class='back-score-button' href='?view=addscoresheet&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("Back to scoresheet") . "</a>";
