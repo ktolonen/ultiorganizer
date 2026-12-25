@@ -150,7 +150,7 @@ class EventSnapshotService
 
         try {
             DBSetExceptionMode(true);
-            DBQuery('START TRANSACTION');
+            DBTransactionBegin();
             $this->transactionStarted = true;
 
             $replacedProfileIds = [];
@@ -172,11 +172,11 @@ class EventSnapshotService
             $this->refreshDerivedData($target['season_id']);
             $orphanedProfilesRemoved = $this->removeOrphanedProfiles($replacedProfileIds);
 
-            DBQuery('COMMIT');
+            DBTransactionCommit();
             $this->transactionStarted = false;
         } catch (Throwable $e) {
             if ($this->transactionStarted) {
-                DBQuery('ROLLBACK');
+                DBTransactionRollback();
                 $this->transactionStarted = false;
             }
             DBSetExceptionMode(false);

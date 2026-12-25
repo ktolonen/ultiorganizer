@@ -25,6 +25,7 @@ The player export currently includes rows from:
 - `uo_player`
 - `uo_player_profile`
 - `uo_player_stats`
+- `uo_scoring_pair_stats` for both assists and goals
 - `uo_played`
 - `uo_goal`
 - `uo_defense`
@@ -52,7 +53,7 @@ Keeps competition history, removes personal data and direct identifiers:
 | `uo_image` and files | delete the profile image row and `images/uploads/players/<profile_id>/` files, including thumbnails |
 | `uo_accreditationlog` | delete rows for the player IDs |
 | `uo_event_log` | delete player-category rows by `id1` (not `id2`, the team); then write one non-identifying audit entry |
-| `uo_player_stats`, `uo_played`, `uo_goal`, `uo_defense` | unchanged; history stays linked to the kept rows |
+| `uo_player_stats`, `uo_scoring_pair_stats`, `uo_played`, `uo_goal`, `uo_defense` | unchanged; history stays linked to the kept rows |
 | `uo_scoresheet_history` | rows kept; `detail` player ids left as references; snapshot `assist_name`, `scorer_name` and `played[].name` rewritten to `- -` by player id, so names recorded before a correction are reached too |
 | `uo_api_receipt` | unchanged; holds token ids, request hashes, the client `User-Agent` (not recorded while `DisableVisitorLogging` is on) and small JSON responses without names or notes, and goes with the game. Registered-user deletion clears the `User-Agent` of receipts written with that user's token (below) |
 

@@ -239,6 +239,7 @@ function PrivacyCollectPlayerReportData($playerId)
     $playerIdList = PrivacyIntList($playerIds);
     $urls = [];
     $playerStats = [];
+    $scoringPairs = [];
     $played = [];
     $goals = [];
     $defenses = [];
@@ -275,6 +276,11 @@ function PrivacyCollectPlayerReportData($playerId)
 
         $played = DBQueryToArray(
             "SELECT * FROM uo_played WHERE player IN ($playerIdList) ORDER BY game DESC, player DESC",
+            true,
+        );
+        $scoringPairs = DBQueryToArray(
+            "SELECT * FROM uo_scoring_pair_stats WHERE assist IN ($playerIdList) OR scorer IN ($playerIdList)
+                ORDER BY last_time DESC, assist, scorer",
             true,
         );
         $goals = DBQueryToArray(
@@ -330,6 +336,7 @@ function PrivacyCollectPlayerReportData($playerId)
         'player_rows' => $subject['players'],
         'profile_row' => $subject['profile'],
         'player_stats_rows' => $playerStats,
+        'scoring_pair_rows' => $scoringPairs,
         'played_rows' => $played,
         'goal_rows' => $goals,
         'defense_rows' => $defenses,
@@ -698,6 +705,7 @@ function PrivacyRenderPlayerReportText($playerId, $adminUserId)
     }
     PrivacyAppendRowsSection($lines, 'Profile image metadata', $imageRows);
     PrivacyAppendRowsSection($lines, 'Player stats rows', $data['player_stats_rows']);
+    PrivacyAppendRowsSection($lines, 'Scoring pair rows', $data['scoring_pair_rows']);
     PrivacyAppendRowsSection($lines, 'Played rows', $data['played_rows']);
     PrivacyAppendRowsSection($lines, 'Goal rows', $data['goal_rows']);
     PrivacyAppendRowsSection($lines, 'Game history snapshot rows', $data['scoresheet_history_snapshot_rows']);

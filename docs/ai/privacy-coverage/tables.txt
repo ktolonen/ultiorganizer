@@ -42,6 +42,7 @@ personal         uo_played
 personal         uo_player
 personal         uo_player_profile
 personal         uo_player_stats
+personal         uo_scoring_pair_stats
 none             uo_pool
 none             uo_pooltemplate
 personal         uo_registerrequest

@@ -206,17 +206,11 @@ function AlltimeScoreboard($season, $seriestype)
     return DBQueryToArray($query);
 }
 
-/** Count each assisted goal once, grouped by the two profiles or event roster entries. */
-function ScoringPairCountsSql(array $teamIds, bool $byType, bool $roster): string
+/** Qualifying goals for live team cards and the event statistics calculation. */
+function ScoringPairGoalsSql(bool $roster): string
 {
-    $id = $roster ? 'player_id' : 'profile_id';
     $players = $roster ? 'uo_player' : 'uo_player_stats';
-    $types = $byType ? ', se.type AS season_type, ser.type AS series_type' : '';
-    $latest = $roster ? '' : ", SUBSTRING_INDEX(GROUP_CONCAT(a.team
-            ORDER BY COALESCE(g.time, se.starttime) DESC, g.game_id DESC), ',', 1) AS last_team";
-    $query = "SELECT LEAST(a.$id, b.$id) AS a_id, GREATEST(a.$id, b.$id) AS b_id,
-            SUM(a.$id < b.$id) AS a_to_b, SUM(a.$id > b.$id) AS b_to_a, COUNT(*) AS total$types$latest
-        FROM uo_goal goal
+    $query = "FROM uo_goal goal
         INNER JOIN uo_game g ON g.game_id = goal.game
         INNER JOIN $players a ON a.player_id = goal.assist
         INNER JOIN $players b ON b.player_id = goal.scorer AND b.team = a.team
@@ -225,19 +219,52 @@ function ScoringPairCountsSql(array $teamIds, bool $byType, bool $roster): strin
         INNER JOIN uo_season se ON se.season_id = ser.season
         INNER JOIN uo_played pa ON pa.game = goal.game AND pa.player = goal.assist
         INNER JOIN uo_played pb ON pb.game = goal.game AND pb.player = goal.scorer
-        WHERE g.isongoing = 0 AND goal.iscallahan = 0 AND a.$id <> b.$id
+        WHERE g.isongoing = 0 AND goal.iscallahan = 0 AND goal.assist <> goal.scorer
         AND a.team = IF(goal.ishomegoal, g.hometeam, g.visitorteam)
-        AND ser.season IN (" . AccessibleSeasonIdListSql() . ")
         AND EXISTS (SELECT 1 FROM uo_game_pool gp
             INNER JOIN uo_pool pool ON pool.pool_id = gp.pool
             WHERE gp.game = g.game_id AND gp.timetable = 1 AND pool.series = ser.series_id)";
-
     if ($roster) {
-        $query .= " AND (a.profile_id IS NULL OR b.profile_id IS NULL OR a.profile_id <> b.profile_id)";
-    } else {
-        $query .= " AND a.profile_id > 0 AND b.profile_id > 0
-            AND a.season = ser.season AND b.season = ser.season";
+        return $query . " AND (a.profile_id IS NULL OR b.profile_id IS NULL OR a.profile_id <> b.profile_id)";
     }
+    return $query . " AND a.profile_id > 0 AND b.profile_id > 0 AND a.profile_id <> b.profile_id
+        AND a.season = ser.season AND b.season = ser.season";
+}
+
+/** One row per assist direction and event roster pair. The upgrade backfills all archived events. */
+function ScoringPairSnapshotSql(?string $season = null): string
+{
+    $query = "SELECT goal.assist, goal.scorer, COUNT(*), MAX(COALESCE(g.time, se.starttime)),
+            SUBSTRING_INDEX(GROUP_CONCAT(g.game_id ORDER BY COALESCE(g.time, se.starttime) DESC, g.game_id DESC), ',', 1)
+        " . ScoringPairGoalsSql(false);
+    if ($season !== null) {
+        $query .= sprintf(" AND a.season='%s'", DBEscapeString($season));
+    }
+    return $query . " GROUP BY goal.assist, goal.scorer";
+}
+
+/** Count both directions across archived profiles or live event roster entries. */
+function ScoringPairCountsSql(array $teamIds, bool $byType, bool $roster): string
+{
+    $id = $roster ? 'player_id' : 'profile_id';
+    $weight = $roster ? '1' : 'pair.connections';
+    $types = $byType ? ', se.type AS season_type, ser.type AS series_type' : '';
+    $query = "SELECT LEAST(a.$id, b.$id) AS a_id, GREATEST(a.$id, b.$id) AS b_id,
+            SUM(IF(a.$id < b.$id, $weight, 0)) AS a_to_b,
+            SUM(IF(a.$id > b.$id, $weight, 0)) AS b_to_a, SUM($weight) AS total$types ";
+    if ($roster) {
+        $query .= ScoringPairGoalsSql(true);
+    } else {
+        $query .= ", SUBSTRING_INDEX(GROUP_CONCAT(a.team
+                ORDER BY pair.last_time DESC, pair.last_game DESC), ',', 1) AS last_team
+            FROM uo_scoring_pair_stats pair
+            INNER JOIN uo_player_stats a ON a.player_id = pair.assist
+            INNER JOIN uo_player_stats b ON b.player_id = pair.scorer AND b.team = a.team
+            INNER JOIN uo_series ser ON ser.series_id = a.series
+            INNER JOIN uo_season se ON se.season_id = a.season
+            WHERE a.profile_id <> b.profile_id AND b.season = a.season";
+    }
+    $query .= " AND se.season_id IN (" . AccessibleSeasonIdListSql() . ")";
     if ($teamIds) {
         $query .= " AND a.team IN (" . implode(',', array_map('intval', $teamIds)) . ")";
     }
@@ -622,10 +649,6 @@ function CalcPlayerStats($season)
             $rows[] = "(" . implode(",", $values) . ")";
         }
 
-        if (empty($rows)) {
-            return;
-        }
-
         $columns = "player_id, profile_id, team, season, series, games, wins, goals, passes,
 					callahans, breaks, offence_turns, defence_turns, offence_time, defence_time";
         $updates = ["profile_id", "team", "season", "series", "games", "wins", "goals", "passes",
@@ -642,14 +665,26 @@ function CalcPlayerStats($season)
             $assignments[] = $column . "=VALUES(" . $column . ")";
         }
 
-        // No transaction is started here: the event snapshot import calls this
-        // through refreshDerivedData() while its own transaction is open, and
-        // MySQL would implicitly commit that work on a nested START TRANSACTION.
-        foreach (array_chunk($rows, 200) as $chunk) {
-            DBQuery(
-                "INSERT INTO uo_player_stats (" . $columns . ") VALUES " . implode(",", $chunk) .
-                " ON DUPLICATE KEY UPDATE " . implode(",", $assignments),
-            );
+        // Snapshot imports already hold a transaction. The helpers nest via savepoints.
+        DBTransactionBegin();
+        try {
+            foreach (array_chunk($rows, 200) as $chunk) {
+                DBQuery(
+                    "INSERT INTO uo_player_stats (" . $columns . ") VALUES " . implode(",", $chunk) .
+                    " ON DUPLICATE KEY UPDATE " . implode(",", $assignments),
+                );
+            }
+            DBQuery(sprintf(
+                "DELETE pair FROM uo_scoring_pair_stats pair
+                    INNER JOIN uo_player_stats ps ON ps.player_id = pair.assist WHERE ps.season='%s'",
+                DBEscapeString($seasonId),
+            ));
+            DBQuery("INSERT INTO uo_scoring_pair_stats (assist, scorer, connections, last_time, last_game) "
+                . ScoringPairSnapshotSql($seasonId));
+            DBTransactionCommit();
+        } catch (Throwable $e) {
+            DBTransactionRollback();
+            throw $e;
         }
     } else {
         die('Insufficient rights to archive season');

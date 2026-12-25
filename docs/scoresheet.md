@@ -97,7 +97,9 @@ A pair earns one goal whenever one player assists the other. Each table lists th
 
 The team card lists the top 10 scoring pairs for the selected event below the roster, including players without profiles.
 
-All-time rankings use player profiles and calculated player statistics from events the viewer can access. The Statistics page shows the top 100 overall and the top 30 for each combination of event type and division type. The club card shows the top 100 across the teams in its history, which excludes the currently selected event.
+All-time rankings use player profiles and calculated player statistics from events the viewer can access. The Statistics page shows the top 100 overall and the top 30 for each combination of event type and division type. The club card uses the same teams for scoring pairs and scoring leaders. Both include all accessible events for that club, including the selected event.
+
+Calculating event statistics saves the connections for that event alongside the player statistics. Recalculating replaces them, and clearing event statistics removes them. Team cards continue to use the event scoresheets directly.
 
 The latest event and team come from the most recent game in which either player assisted the other within that ranking. Games without a scheduled time use the event start time.
 
