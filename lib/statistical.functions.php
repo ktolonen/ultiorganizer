@@ -219,7 +219,8 @@ function ScoringPairGoalsSql(bool $roster): string
         INNER JOIN uo_season se ON se.season_id = ser.season
         INNER JOIN uo_played pa ON pa.game = goal.game AND pa.player = goal.assist
         INNER JOIN uo_played pb ON pb.game = goal.game AND pb.player = goal.scorer
-        WHERE g.isongoing = 0 AND goal.iscallahan = 0 AND goal.assist <> goal.scorer
+        WHERE g.hasstarted > 0 AND g.isongoing = 0
+        AND goal.iscallahan = 0 AND goal.assist <> goal.scorer
         AND a.team = IF(goal.ishomegoal, g.hometeam, g.visitorteam)
         AND EXISTS (SELECT 1 FROM uo_game_pool gp
             INNER JOIN uo_pool pool ON pool.pool_id = gp.pool
