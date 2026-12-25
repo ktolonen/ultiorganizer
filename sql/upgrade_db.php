@@ -6,6 +6,7 @@ denyDirectFileAccess(__FILE__);
 include_once $include_prefix . 'lib/common.functions.php';
 include_once $include_prefix . 'lib/image.functions.php';
 include_once $include_prefix . 'lib/logging.functions.php';
+include_once $include_prefix . 'lib/statistical.functions.php';
 
 function upgrade46() {}
 
@@ -1703,7 +1704,6 @@ function upgrade107()
 
 function upgrade108()
 {
-    require_once __DIR__ . '/../lib/statistical.functions.php';
     runQuery("CREATE TABLE IF NOT EXISTS `uo_scoring_pair_stats` (
   `assist` int(10) NOT NULL,
   `scorer` int(10) NOT NULL,
@@ -1715,10 +1715,10 @@ function upgrade108()
   CONSTRAINT `fk_pair_assist` FOREIGN KEY (`assist`) REFERENCES `uo_player_stats` (`player_id`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_pair_scorer` FOREIGN KEY (`scorer`) REFERENCES `uo_player_stats` (`player_id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    // Keep archived counts on retries, even if the live scoresheet has changed.
     runQuery(
         "INSERT INTO uo_scoring_pair_stats (assist, scorer, connections, last_time, last_game) "
-        . ScoringPairSnapshotSql() . " ON DUPLICATE KEY UPDATE connections=VALUES(connections),
-            last_time=VALUES(last_time), last_game=VALUES(last_game)",
+        . ScoringPairSnapshotSql() . " ON DUPLICATE KEY UPDATE connections=uo_scoring_pair_stats.connections",
     );
 }
 
