@@ -286,7 +286,10 @@ if (!$isFinal && ($hasStarted || $timerState['started'] || $lastscore !== null))
         $html .= "<input type='submit' name='save' value='" . utf8entities($saveLabel)
             . "' onclick='return confirm(" . $confirmation . ");'/></form>";
     } else {
-        $html .= "<a href='?view=endgame&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("End game") . "</a>";
+        $html .= "<a href='?view=endgame&amp;game=" . $gameId . "&amp;shownhome="
+            . ($game_result['homescore'] === null ? "" : $homeScore) . "&amp;shownaway="
+            . ($game_result['visitorscore'] === null ? "" : $awayScore)
+            . "' data-role='button' data-ajax='false'>" . _("End game") . "</a>";
     }
 }
 if ($lastscore) {

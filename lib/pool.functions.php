@@ -3485,11 +3485,9 @@ function PlayoffBracket(array $poolInfo): array
 
             // The first team in the drawing can be the visitor in the fixture.
             $results = GameHomeTeamResults($teamId, $poolId);
-            if (!$results) {
-                foreach (GameVisitorTeamResults($teamId, $poolId) as $result) {
-                    [$result['homescore'], $result['visitorscore']] = [$result['visitorscore'], $result['homescore']];
-                    $results[] = $result;
-                }
+            foreach (GameVisitorTeamResults($teamId, $poolId) as $result) {
+                [$result['homescore'], $result['visitorscore']] = [$result['visitorscore'], $result['homescore']];
+                $results[] = $result;
             }
             $games[intdiv($i, 2) + 1] = $results;
         }

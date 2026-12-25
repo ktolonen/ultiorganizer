@@ -71,7 +71,17 @@ if (count($goalRows)) {
 }
 
 if (isset($_POST['confirm'])) {
-    GameSetResult($gameId, $home, $away);
+    $expected = null;
+    if (isset($_POST['shownhome'], $_POST['shownaway'])) {
+        $expected = [
+            $_POST['shownhome'] === '' ? null : (int) $_POST['shownhome'],
+            $_POST['shownaway'] === '' ? null : (int) $_POST['shownaway'],
+        ];
+    }
+    if (!GameSetResult($gameId, $home, $away, true, $expected)) {
+        header("location:?view=addscoresheet&game=" . $gameId);
+        exit;
+    }
     header("location:?view=gameplay&game=" . $gameId);
     exit;
 }
@@ -90,6 +100,8 @@ if ($home == $away && GameNeedsWinner($gameId)) {
     $html .= "<p class='warning'>" . _("A draw does not decide a playoff game: the higher-seeded team advances until the result is corrected.") . "</p>";
 }
 $html .= "<form action='?view=endgame&amp;game=" . $gameId . "' method='post' data-ajax='false'>\n";
+$html .= "<input type='hidden' name='shownhome' value='" . ($game_result['homescore'] === null ? "" : (int) $game_result['homescore']) . "'/>";
+$html .= "<input type='hidden' name='shownaway' value='" . ($game_result['visitorscore'] === null ? "" : (int) $game_result['visitorscore']) . "'/>";
 $html .= "<input type='submit' name='confirm' data-ajax='false' value='" . _("Confirm result and end game") . "'/>";
 $html .= "<a href='?view=addscoresheet&amp;game=" . $gameId . "' data-role='button' data-ajax='false'>" . _("Cancel and return to scoresheet") . "</a>";
 $html .= "</form>";
