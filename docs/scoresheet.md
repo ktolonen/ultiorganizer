@@ -99,6 +99,8 @@ The team card lists the top 10 scoring pairs for the selected event below the ro
 
 All-time rankings use player profiles and calculated player statistics from events the viewer can access. The Statistics page shows the top 100 overall and the top 30 for each combination of event type and division type. The club card shows the top 100 across the teams in its history, which excludes the currently selected event.
 
+The latest event and team come from the most recent game in which either player assisted the other within that ranking. Games without a scheduled time use the event start time.
+
 ## Hidden times
 
 When `uo_season.hide_time_on_scoresheet` is on, the entry pages take no point times, timeouts or spirit stoppages (the flows store increasing synthetic times instead), and the replay views hide times. The point sequence is still kept.

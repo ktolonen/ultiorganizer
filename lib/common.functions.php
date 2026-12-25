@@ -1754,9 +1754,13 @@ function ColumnLegend(array $keys)
 /** Render scoring-pair rows using profile links when a profile is available. */
 function ScoringPairsTable(array $rows)
 {
+    $showLatest = isset($rows[0]['last_team']);
     $html = "<table class='statistics-table' border='1' width='100%'>";
     $html .= ColumnLegend(['pair_a_to_b', 'pair_b_to_a', 'total']);
     $html .= "<tr><th>#</th><th>" . _("Player A") . "</th><th>" . _("Player B") . "</th>";
+    if ($showLatest) {
+        $html .= "<th>" . _("Latest event / team") . "</th>";
+    }
     $html .= ColumnAbbrCell('pair_a_to_b') . ColumnAbbrCell('pair_b_to_a') . ColumnAbbrCell('total');
     $html .= "</tr>\n";
     foreach ($rows as $index => $row) {
@@ -1772,6 +1776,9 @@ function ScoringPairsTable(array $rows)
                 $html .= $name;
             }
             $html .= "</td>";
+        }
+        if ($showLatest) {
+            $html .= "<td>" . utf8entities(U_($row['event_name'])) . " / " . utf8entities($row['team_name']) . "</td>";
         }
         $html .= "<td class='center'>" . (int) $row['a_to_b'] . "</td>";
         $html .= "<td class='center'>" . (int) $row['b_to_a'] . "</td>";
