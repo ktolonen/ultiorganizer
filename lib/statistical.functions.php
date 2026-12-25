@@ -212,8 +212,10 @@ function ScoringPairCountsSql(array $teamIds, bool $byType, bool $roster): strin
     $id = $roster ? 'player_id' : 'profile_id';
     $players = $roster ? 'uo_player' : 'uo_player_stats';
     $types = $byType ? ', se.type AS season_type, ser.type AS series_type' : '';
+    $latest = $roster ? '' : ", SUBSTRING_INDEX(GROUP_CONCAT(a.team
+            ORDER BY COALESCE(g.time, se.starttime) DESC, g.game_id DESC), ',', 1) AS last_team";
     $query = "SELECT LEAST(a.$id, b.$id) AS a_id, GREATEST(a.$id, b.$id) AS b_id,
-            SUM(a.$id < b.$id) AS a_to_b, SUM(a.$id > b.$id) AS b_to_a, COUNT(*) AS total$types
+            SUM(a.$id < b.$id) AS a_to_b, SUM(a.$id > b.$id) AS b_to_a, COUNT(*) AS total$types$latest
         FROM uo_goal goal
         INNER JOIN uo_game g ON g.game_id = goal.game
         INNER JOIN $players a ON a.player_id = goal.assist
@@ -273,12 +275,15 @@ function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = fal
         $ranked = "$counts ORDER BY $order LIMIT $limit";
         $selection = "ORDER BY $order";
     }
-    $rows = DBQueryToArray("SELECT pairs.*,
+    $rows = DBQueryToArray("SELECT pairs.*, se.name AS event_name, t.name AS team_name,
             COALESCE(NULLIF(TRIM(CONCAT_WS(' ', a.firstname, a.lastname)), ''), CONCAT('#', a.profile_id)) AS a_name,
             COALESCE(NULLIF(TRIM(CONCAT_WS(' ', b.firstname, b.lastname)), ''), CONCAT('#', b.profile_id)) AS b_name
         FROM ($ranked) pairs
         INNER JOIN uo_player_profile a ON a.profile_id = pairs.a_id
         INNER JOIN uo_player_profile b ON b.profile_id = pairs.b_id
+        INNER JOIN uo_team t ON t.team_id = pairs.last_team
+        INNER JOIN uo_series ser ON ser.series_id = t.series
+        INNER JOIN uo_season se ON se.season_id = ser.season
         $selection");
     return array_map('ScoringPairByAssists', $rows);
 }
