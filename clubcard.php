@@ -195,12 +195,13 @@ if ($teamIds) {
     $leadersUrl = "?view=clubcard&club=$clubId&list=playerscoresall#all-time-statistics";
     $pairsUrl = "?view=clubcard&club=$clubId&list=playerpairsall#all-time-statistics";
     $menutabs = [
-        _("All-time scoring leaders") => $leadersUrl,
-        _("All-time scoring pairs") => $pairsUrl,
+        _("Scoring leaders") => $leadersUrl,
+        _("Scoring pairs") => $pairsUrl,
     ];
-    $html .= "<div id='all-time-statistics'>" . pageMenu($menutabs, $list === 'playerpairsall' ? $pairsUrl : $leadersUrl, false) . "</div>";
+    $html .= "<div id='all-time-statistics'><h2>" . _("All-time statistics") . "</h2>\n";
+    $html .= pageMenu($menutabs, $list === 'playerpairsall' ? $pairsUrl : $leadersUrl, false) . "</div>";
     if ($list === 'playerpairsall') {
-        $html .= "<h2>" . _("All-time scoring pairs") . ":</h2>\n";
+        $html .= "<h3>" . _("Scoring pairs") . "</h3>\n";
         $pairs = ScoringPairsAllTime(100, $teamIds, includeGames: true);
         if ($pairs) {
             $html .= ScoringPairsTable($pairs);
@@ -208,7 +209,7 @@ if ($teamIds) {
             $html .= "<p>" . _("No scoring pairs are available") . "</p>";
         }
     } else {
-        $html .= "<h2>" . _("All-time scoring leaders") . ":</h2>\n";
+        $html .= "<h3>" . _("Scoring leaders") . "</h3>\n";
         $viewUrl = "?view=clubcard&club=" . $clubId . "&amp;";
         $scores = ScoreboardAllTime(1000, "", "", "(" . implode(",", $teamIds) . ")", $sort);
 

@@ -23,10 +23,10 @@ if (iget("sort")) {
 //content
 $menutabs[_("Standings")] = "?view=statistics&list=teamstandings";
 $menutabs[_("Spirit Standings")] = "?view=statistics&list=spiritstandings";
-$menutabs[_("Scoring leaders")] = "?view=statistics&list=playerscoreboard";
-$menutabs[_("All-time scoring leaders")] = "?view=statistics&list=playerscoresall";
-$menutabs[_("All-time scoring pairs")] = "?view=statistics&list=playerpairsall";
-$menutabs[_("All-time games played")] = "?view=statistics&list=marathon";
+$menutabs[_("Scoring leaders by event")] = "?view=statistics&list=playerscoreboard";
+$menutabs[_("Scoring leaders")] = "?view=statistics&list=playerscoresall";
+$menutabs[_("Scoring pairs")] = "?view=statistics&list=playerpairsall";
+$menutabs[_("Games played")] = "?view=statistics&list=marathon";
 $html .= pageMenu($menutabs, "", false);
 
 if ($list == "teamstandings") {
@@ -83,7 +83,7 @@ if ($list == "teamstandings") {
         $html .= "<p>" . _("Event statistics have not yet been computed") . "</p>";
     }
 } elseif ($list == "playerscoreboard") {
-    $html .= "<h1>" . _("Scoring leaders") . "</h1>\n";
+    $html .= "<h1>" . _("Scoring leaders by event") . "</h1>\n";
     $seasontypes = SeasonTypes();
     $serietypes = SeriesTypes();
 
@@ -133,7 +133,7 @@ if ($list == "teamstandings") {
     }
 } elseif ($list == "playerscoresall") {
     $viewUrl = "?view=statistics&list=playerscoresall&amp;";
-    $html .= "<h1>" . _("All-time scoring leaders") . "</h1>\n";
+    $html .= "<h1>" . _("Scoring leaders") . "</h1>\n";
     $scores = ScoreboardAllTime(100, "", "", "", $sort);
     $html .= "<table border='1' width='100%'>";
     $html .= ColumnLegend(['games', 'assists', 'goals', 'total']);
@@ -233,7 +233,7 @@ if ($list == "teamstandings") {
         }
     }
 } elseif ($list == "playerpairsall") {
-    $html .= "<h1>" . _("All-time scoring pairs") . "</h1>\n";
+    $html .= "<h1>" . _("Scoring pairs") . "</h1>\n";
     $pairs = ScoringPairsAllTime(100, includeGames: true);
     if (!$pairs) {
         $html .= "<p>" . _("No scoring pairs are available") . "</p>";
@@ -252,7 +252,7 @@ if ($list == "teamstandings") {
         }
     }
 } elseif ($list === "marathon") {
-    $html .= "<h1>" . _("All-time games played") . "</h1>\n";
+    $html .= "<h1>" . _("Games played") . "</h1>\n";
     $players = MarathonAllTime(100);
     if (!$players) {
         $html .= "<p>" . _("No games") . "</p>\n";
