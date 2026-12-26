@@ -287,7 +287,7 @@ function ScoringPairByAssists(array $pair): array
 }
 
 /** Rank profile pairs across the selected teams, optionally within each event and division type. */
-function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = false): array
+function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = false, bool $includeGames = false): array
 {
     if ($limit < 1) {
         return [];
@@ -303,7 +303,33 @@ function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = fal
         $ranked = "$counts ORDER BY $order LIMIT $limit";
         $selection = "ORDER BY $order";
     }
-    $rows = DBQueryToArray("SELECT pairs.*, se.name AS event_name, t.name AS team_name,
+    $gameColumn = "";
+    if ($includeGames) {
+        $gameScope = " AND first_player.season IN (" . AccessibleSeasonIdListSql() . ")";
+        if ($teamIds) {
+            $gameScope .= " AND first_player.team IN (" . implode(',', array_map('intval', $teamIds)) . ")";
+        }
+        if ($byType) {
+            $gameScope .= " AND shared_event.type <=> pairs.season_type AND shared_division.type <=> pairs.series_type";
+        }
+        $gameColumn = ", (SELECT COUNT(DISTINCT first_roster.game)
+            FROM uo_player_stats first_player
+            INNER JOIN uo_player_stats second_player ON second_player.team = first_player.team
+                AND second_player.season = first_player.season AND second_player.profile_id = pairs.b_id
+            INNER JOIN uo_played first_roster ON first_roster.player = first_player.player_id
+            INNER JOIN uo_played second_roster ON second_roster.player = second_player.player_id
+                AND second_roster.game = first_roster.game
+            INNER JOIN uo_game g ON g.game_id = first_roster.game
+            INNER JOIN uo_season shared_event ON shared_event.season_id = first_player.season
+            INNER JOIN uo_series shared_division ON shared_division.series_id = first_player.series
+            WHERE first_player.profile_id = pairs.a_id AND g.hasstarted > 0 AND g.isongoing = 0 AND g.forfeit = 0
+            AND first_player.team IN (g.hometeam, g.visitorteam)
+            AND EXISTS (SELECT 1 FROM uo_game_pool gp
+                INNER JOIN uo_pool pool ON pool.pool_id = gp.pool
+                WHERE gp.game = g.game_id AND gp.timetable = 1 AND pool.series = shared_division.series_id)
+            $gameScope) AS shared_games";
+    }
+    $rows = DBQueryToArray("SELECT pairs.*$gameColumn, se.name AS event_name, t.name AS team_name,
             COALESCE(NULLIF(TRIM(CONCAT_WS(' ', a.firstname, a.lastname)), ''), CONCAT('#', a.profile_id)) AS a_name,
             COALESCE(NULLIF(TRIM(CONCAT_WS(' ', b.firstname, b.lastname)), ''), CONCAT('#', b.profile_id)) AS b_name
         FROM ($ranked) pairs
@@ -412,6 +438,48 @@ function ScoreboardAllTime($limit, $seasontype = "", $seriestype = "", $club = "
     }
     unset($row);
     return $rows;
+}
+
+/** Rank archived game appearances overall or within each event and division type. */
+function MarathonAllTime(int $limit, bool $byType = false): array
+{
+    $types = $byType ? ", COALESCE(s.type, '') AS season_type, COALESCE(ser.type, '') AS series_type" : "";
+    $group = $byType ? ", season_type, series_type" : "";
+    $counts = "SELECT ps.profile_id, SUM(ps.games) AS gamestotal,
+            SUBSTRING_INDEX(GROUP_CONCAT(ps.player_id ORDER BY s.starttime IS NULL, s.starttime,
+                ps.series, ps.team, ps.player_id), ',', 1) AS first_player,
+            SUBSTRING_INDEX(GROUP_CONCAT(ps.player_id ORDER BY s.starttime IS NULL, s.starttime DESC,
+                ps.series DESC, ps.team DESC, ps.player_id DESC), ',', 1) AS last_player
+            $types
+        FROM uo_player_stats ps
+        INNER JOIN uo_season s ON s.season_id = ps.season
+        LEFT JOIN uo_series ser ON ser.series_id = ps.series
+        WHERE ps.games > 0 AND ps.season IN (" . AccessibleSeasonIdListSql() . ")
+        GROUP BY ps.profile_id$group";
+    $order = "gamestotal DESC, profile_id";
+    if ($byType) {
+        $ranked = "SELECT counts.*, ROW_NUMBER() OVER (
+            PARTITION BY season_type, series_type ORDER BY $order) AS player_rank
+            FROM ($counts) counts";
+        $selection = "WHERE ranks.player_rank <= $limit ORDER BY ranks.season_type, ranks.series_type, ranks.player_rank";
+    } else {
+        $ranked = "$counts ORDER BY $order LIMIT $limit";
+        $selection = "ORDER BY ranks.gamestotal DESC, ranks.profile_id";
+    }
+
+    return DBQueryToArray("SELECT ranks.*,
+            TRIM(CONCAT_WS(' ', p.firstname, p.lastname)) AS player_name,
+            first_event.name AS first_event, first_team.name AS first_team,
+            last_event.name AS last_event, last_team.name AS last_team
+        FROM ($ranked) ranks
+        INNER JOIN uo_player_profile p ON p.profile_id = ranks.profile_id
+        INNER JOIN uo_player_stats first_stats ON first_stats.player_id = ranks.first_player
+        INNER JOIN uo_player_stats last_stats ON last_stats.player_id = ranks.last_player
+        INNER JOIN uo_season first_event ON first_event.season_id = first_stats.season
+        INNER JOIN uo_season last_event ON last_event.season_id = last_stats.season
+        LEFT JOIN uo_team first_team ON first_team.team_id = first_stats.team
+        LEFT JOIN uo_team last_team ON last_team.team_id = last_stats.team
+        $selection");
 }
 
 function SeasonSpiritTopTeamsBySeriesType($seasonId, $seriesType, $limit = 3)

@@ -1670,6 +1670,8 @@ function ColumnAbbr($key)
         // Standings / results columns.
         case 'games':
             return ['abbr' => 'GP', 'label' => _("Games")];
+        case 'shared_games':
+            return ['abbr' => 'GP', 'label' => _("Games played together")];
         case 'points':
             return ['abbr' => 'Pts', 'label' => _("Points")];
         case 'wins':
@@ -1755,11 +1757,16 @@ function ColumnLegend(array $keys)
 function ScoringPairsTable(array $rows)
 {
     $showLatest = isset($rows[0]['last_team']);
+    $showGames = isset($rows[0]['shared_games']);
+    $columns = $showGames ? ['shared_games'] : [];
     $html = "<table class='statistics-table' border='1' width='100%'>";
-    $html .= ColumnLegend(['pair_a_to_b', 'pair_b_to_a', 'total']);
+    $html .= ColumnLegend([...$columns, 'pair_a_to_b', 'pair_b_to_a', 'total']);
     $html .= "<tr><th>#</th><th>" . _("Player A") . "</th><th>" . _("Player B") . "</th>";
     if ($showLatest) {
         $html .= "<th>" . _("Latest event / team") . "</th>";
+    }
+    if ($showGames) {
+        $html .= ColumnAbbrCell('shared_games');
     }
     $html .= ColumnAbbrCell('pair_a_to_b') . ColumnAbbrCell('pair_b_to_a') . ColumnAbbrCell('total');
     $html .= "</tr>\n";
@@ -1779,6 +1786,9 @@ function ScoringPairsTable(array $rows)
         }
         if ($showLatest) {
             $html .= "<td>" . utf8entities(U_($row['event_name'])) . " / " . utf8entities($row['team_name']) . "</td>";
+        }
+        if ($showGames) {
+            $html .= "<td class='center'>" . (int) $row['shared_games'] . "</td>";
         }
         $html .= "<td class='center'>" . (int) $row['a_to_b'] . "</td>";
         $html .= "<td class='center'>" . (int) $row['b_to_a'] . "</td>";

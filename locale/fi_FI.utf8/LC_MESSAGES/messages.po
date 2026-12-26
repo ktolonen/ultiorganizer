@@ -2600,6 +2600,10 @@ msgstr "Suomen Liitokiekkoliitto"
 msgid "First"
 msgstr "Ensimmäinen"
 
+#: statistics.php:265
+msgid "First event / team"
+msgstr "Ensimmäinen tapahtuma / joukkue"
+
 #: admin/tdtools.php:21 admin/tdtools.php:57
 #: cust/default/teamplayers.functions.php:23 user/playerprofile.php:226
 #: user/teamplayers.php:169
@@ -2994,6 +2998,10 @@ msgstr "Pelit"
 msgid "Games already exist."
 msgstr "Pelit ovat jo olemassa."
 
+#: statistics.php:256
+msgid "Games are counted from archived event statistics."
+msgstr "Pelit lasketaan arkistoiduista tapahtumatilastoista."
+
 #: scorekeeper/respgames.php:100
 msgid "Games in selected event"
 msgstr "Vastuupelit valitussa tapahtumassa"
@@ -3001,6 +3009,10 @@ msgstr "Vastuupelit valitussa tapahtumassa"
 #: user/teamplayers.php:31
 msgid "Games played in the team:"
 msgstr "Pelannut joukkueessa:"
+
+#: lib/common.functions.php:1674
+msgid "Games played together"
+msgstr "Yhdessä pelatut pelit"
 
 #: admin/accreditation.php:94
 msgid "Games played without accreditation"
@@ -3989,6 +4001,10 @@ msgstr "Hallitse siirtoja"
 #: scorekeeper/addscoresheet.php:315
 msgid "Manual time entry"
 msgstr "Ajan manuaalinen syöttö"
+
+#: statistics.php:29 statistics.php:255
+msgid "Marathon"
+msgstr "Maraton"
 
 #: poolstatus.php:301 admin/seasonstandings.php:376
 msgid "Margin"

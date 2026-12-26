@@ -99,9 +99,15 @@ The team card lists the top 10 scoring pairs for the selected event below the ro
 
 All-time rankings use player profiles and calculated player statistics from events the viewer can access. The Statistics page shows the top 100 overall and the top 30 for each combination of event type and division type. The club card uses the same teams for scoring pairs and scoring leaders. Both include all accessible events for that club, including the selected event.
 
+On the Statistics page, the GP column counts completed games in archived events in which both players appear on the same team's game roster. It includes games where the pair did not score together and excludes forfeits. The pair rankings are based on goals assisted between the players.
+
 Calculating event statistics saves the connections for that event alongside the player statistics. Recalculating replaces them, and clearing event statistics removes them. Team cards continue to use the event scoresheets directly.
 
 The latest event and team come from the most recent game in which either player assisted the other within that ranking. Games without a scheduled time use the event start time.
+
+### Marathon leaderboard
+
+The Marathon tab on the Statistics page ranks players by games played across archived events the viewer can access. It shows the top 100 overall and the top 30 for each combination of event type and division type. Each table shows the earliest and latest recorded event and team within that table's scope, ordered by event start date.
 
 ## Hidden times
 
