@@ -81,11 +81,12 @@ renderer compares its advancement permutations with the saved moves in
 destination slot order. Generation always uses the selected layout.
 
 Some events changed the final opponents without updating the incoming
-slots. When only the final round differs, the renderer can use the variant
-if every played pair matches it and every score gives a clear winner.
+slots. When only the final round differs, the renderer can use the variant's
+movement rules or those of an explicitly selected JSON layout if every
+played pair matches those rules and every score gives a clear winner.
 This fallback requires a completed pool with no outgoing moves, no event
 placement role and all active ranks still equal to the incoming slots.
-Both views then show the results and bye in the variant's placement order.
+Both views then show the results and bye in the matching layout's placement order.
 Stored fixtures, rankings and event standings remain unchanged.
 
 If an archived follower link points to a missing pool, the views can use the

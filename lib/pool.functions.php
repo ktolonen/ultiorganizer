@@ -3268,13 +3268,14 @@ function PlayoffTemplate($teams, $rounds, $id = "")
     return PlayoffLayout($teams, $rounds, $id)['html'];
 }
 
-/** Load the drawing and, for display only, its optional historical variant. */
+/** Load the drawing and, for display only, its historical movement rules. */
 function PlayoffLayout($teams, $rounds, $id, bool $includeVariant = false): array
 {
     global $include_prefix;
 
     //read layout templates
-    if (empty($id)) {
+    $explicit = !empty($id);
+    if (!$explicit) {
         $id = $teams . "_teams_" . $rounds . "_rounds";
     }
     // Layout ids are plain filenames; strip anything that could escape the layouts
@@ -3310,7 +3311,11 @@ function PlayoffLayout($teams, $rounds, $id, bool $includeVariant = false): arra
                         }
                     }
                 }
-                return ['id' => $id, 'html' => $html];
+                $result = ['id' => $id, 'html' => $html];
+                if ($includeVariant && $explicit && !empty($layout['moves'])) {
+                    $result['moves'] = $layout['moves'];
+                }
+                return $result;
             } catch (JsonException | InvalidArgumentException $error) {
                 error_log('Invalid playoff template ' . $id . ': ' . $error->getMessage());
             }
@@ -3450,7 +3455,7 @@ function PlayoffBracket(array $poolInfo): array
         }
         $slots = PlayoffSlotsForDisplay($teams, $moves, $count);
         $bySlot = array_column($teams, null, 'Rank');
-        if ($round > 0 && isset($layout['variant'])) {
+        if ($round > 0 && isset($layout['moves'])) {
             $sourceSlots = [];
             foreach ($moves as $move) {
                 if ((int) $move['frompool'] === (int) $pools[$round - 1]) {
@@ -3461,11 +3466,11 @@ function PlayoffBracket(array $poolInfo): array
             $matches = array_keys($sourceSlots) === $expected;
             if ($round < count($pools) - 1) {
                 if (!$matches) {
-                    unset($layout['variant']);
+                    unset($layout['moves']);
                 }
             } elseif ($matches) {
-                $template = $layout['variant'];
-                $templateId = $layout['variantId'];
+                $template = $layout['variant'] ?? $template;
+                $templateId = $layout['variantId'] ?? $templateId;
             } else {
                 $final = PoolInfo($poolId);
                 if (!empty($final['played']) && empty($final['placementpool']) && !PoolMovedPlacings($poolId)) {
@@ -3473,8 +3478,8 @@ function PlayoffBracket(array $poolInfo): array
                     if ($draw !== null) {
                         $slots = $draw['slots'];
                         $placements = $draw['placements'];
-                        $template = $layout['variant'];
-                        $templateId = $layout['variantId'];
+                        $template = $layout['variant'] ?? $template;
+                        $templateId = $layout['variantId'] ?? $templateId;
                     }
                 }
             }
