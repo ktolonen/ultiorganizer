@@ -201,7 +201,7 @@ if ($teamIds) {
     $html .= "<div id='all-time-statistics'>" . pageMenu($menutabs, $list === 'playerpairsall' ? $pairsUrl : $leadersUrl, false) . "</div>";
     if ($list === 'playerpairsall') {
         $html .= "<h2>" . _("All-time scoring pairs") . ":</h2>\n";
-        $pairs = ScoringPairsAllTime(100, $teamIds);
+        $pairs = ScoringPairsAllTime(100, $teamIds, includeGames: true);
         if ($pairs) {
             $html .= ScoringPairsTable($pairs);
         } else {

@@ -286,6 +286,44 @@ function ScoringPairByAssists(array $pair): array
     return $pair;
 }
 
+/** Count completed games where both members of a ranked pair played for the same team. */
+function ScoringPairSharedGamesSql(bool $roster, array $teamIds = [], bool $byType = false): string
+{
+    $players = $roster ? 'uo_player' : 'uo_player_stats';
+    $id = $roster ? 'player_id' : 'profile_id';
+    $series = $roster ? 'shared_team.series' : 'first_player.series';
+    $season = $roster ? 'shared_division.season' : 'first_player.season';
+    $sameSeason = $roster ? '' : 'AND second_player.season = first_player.season';
+    $scope = '';
+    if (!$roster) {
+        $scope = " AND first_player.season IN (" . AccessibleSeasonIdListSql() . ")";
+        if ($teamIds) {
+            $scope .= " AND first_player.team IN (" . implode(',', array_map('intval', $teamIds)) . ")";
+        }
+        if ($byType) {
+            $scope .= " AND shared_event.type <=> pairs.season_type AND shared_division.type <=> pairs.series_type";
+        }
+    }
+
+    return "SELECT COUNT(DISTINCT first_roster.game)
+        FROM $players first_player
+        INNER JOIN $players second_player ON second_player.team = first_player.team
+            AND second_player.$id = pairs.b_id $sameSeason
+        INNER JOIN uo_played first_roster ON first_roster.player = first_player.player_id
+        INNER JOIN uo_played second_roster ON second_roster.player = second_player.player_id
+            AND second_roster.game = first_roster.game
+        INNER JOIN uo_game g ON g.game_id = first_roster.game
+        INNER JOIN uo_team shared_team ON shared_team.team_id = first_player.team
+        INNER JOIN uo_series shared_division ON shared_division.series_id = $series
+        INNER JOIN uo_season shared_event ON shared_event.season_id = $season
+        WHERE first_player.$id = pairs.a_id AND g.hasstarted > 0 AND g.isongoing = 0 AND g.forfeit = 0
+        AND first_player.team IN (g.hometeam, g.visitorteam)
+        AND EXISTS (SELECT 1 FROM uo_game_pool gp
+            INNER JOIN uo_pool pool ON pool.pool_id = gp.pool
+            WHERE gp.game = g.game_id AND gp.timetable = 1 AND pool.series = shared_division.series_id)
+        $scope";
+}
+
 /** Rank profile pairs across the selected teams, optionally within each event and division type. */
 function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = false, bool $includeGames = false): array
 {
@@ -303,32 +341,7 @@ function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = fal
         $ranked = "$counts ORDER BY $order LIMIT $limit";
         $selection = "ORDER BY $order";
     }
-    $gameColumn = "";
-    if ($includeGames) {
-        $gameScope = " AND first_player.season IN (" . AccessibleSeasonIdListSql() . ")";
-        if ($teamIds) {
-            $gameScope .= " AND first_player.team IN (" . implode(',', array_map('intval', $teamIds)) . ")";
-        }
-        if ($byType) {
-            $gameScope .= " AND shared_event.type <=> pairs.season_type AND shared_division.type <=> pairs.series_type";
-        }
-        $gameColumn = ", (SELECT COUNT(DISTINCT first_roster.game)
-            FROM uo_player_stats first_player
-            INNER JOIN uo_player_stats second_player ON second_player.team = first_player.team
-                AND second_player.season = first_player.season AND second_player.profile_id = pairs.b_id
-            INNER JOIN uo_played first_roster ON first_roster.player = first_player.player_id
-            INNER JOIN uo_played second_roster ON second_roster.player = second_player.player_id
-                AND second_roster.game = first_roster.game
-            INNER JOIN uo_game g ON g.game_id = first_roster.game
-            INNER JOIN uo_season shared_event ON shared_event.season_id = first_player.season
-            INNER JOIN uo_series shared_division ON shared_division.series_id = first_player.series
-            WHERE first_player.profile_id = pairs.a_id AND g.hasstarted > 0 AND g.isongoing = 0 AND g.forfeit = 0
-            AND first_player.team IN (g.hometeam, g.visitorteam)
-            AND EXISTS (SELECT 1 FROM uo_game_pool gp
-                INNER JOIN uo_pool pool ON pool.pool_id = gp.pool
-                WHERE gp.game = g.game_id AND gp.timetable = 1 AND pool.series = shared_division.series_id)
-            $gameScope) AS shared_games";
-    }
+    $gameColumn = $includeGames ? ", (" . ScoringPairSharedGamesSql(false, $teamIds, $byType) . ") AS shared_games" : "";
     $rows = DBQueryToArray("SELECT pairs.*$gameColumn, se.name AS event_name, t.name AS team_name,
             COALESCE(NULLIF(TRIM(CONCAT_WS(' ', a.firstname, a.lastname)), ''), CONCAT('#', a.profile_id)) AS a_name,
             COALESCE(NULLIF(TRIM(CONCAT_WS(' ', b.firstname, b.lastname)), ''), CONCAT('#', b.profile_id)) AS b_name
@@ -346,7 +359,8 @@ function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = fal
 function TeamScoringPairs(int $teamId): array
 {
     $counts = ScoringPairCountsSql([$teamId], false, true);
-    $rows = DBQueryToArray("SELECT pairs.*, a.profile_id AS a_profile, b.profile_id AS b_profile,
+    $sharedGames = ScoringPairSharedGamesSql(true);
+    $rows = DBQueryToArray("SELECT pairs.*, ($sharedGames) AS shared_games, a.profile_id AS a_profile, b.profile_id AS b_profile,
             TRIM(CONCAT_WS(' ', a.firstname, a.lastname)) AS a_name,
             TRIM(CONCAT_WS(' ', b.firstname, b.lastname)) AS b_name
         FROM ($counts) pairs
