@@ -26,7 +26,7 @@ $menutabs[_("Spirit Standings")] = "?view=statistics&list=spiritstandings";
 $menutabs[_("Scoring leaders")] = "?view=statistics&list=playerscoreboard";
 $menutabs[_("All-time scoring leaders")] = "?view=statistics&list=playerscoresall";
 $menutabs[_("All-time scoring pairs")] = "?view=statistics&list=playerpairsall";
-$menutabs[_("Marathon")] = "?view=statistics&list=marathon";
+$menutabs[_("All-time games played")] = "?view=statistics&list=marathon";
 $html .= pageMenu($menutabs, "", false);
 
 if ($list == "teamstandings") {
@@ -252,8 +252,7 @@ if ($list == "teamstandings") {
         }
     }
 } elseif ($list === "marathon") {
-    $html .= "<h1>" . _("Marathon") . "</h1>\n";
-    $html .= "<p>" . _("Games are counted from archived event statistics.") . "</p>\n";
+    $html .= "<h1>" . _("All-time games played") . "</h1>\n";
     $players = MarathonAllTime(100);
     if (!$players) {
         $html .= "<p>" . _("No games") . "</p>\n";
