@@ -578,6 +578,10 @@ msgstr "Alle Teams"
 msgid "All time"
 msgstr "Gesamtstatistik"
 
+#: statistics.php:29 statistics.php:255
+msgid "All-time games played"
+msgstr "Gespielte Spiele aller Zeiten"
+
 #: clubcard.php:195 clubcard.php:209 statistics.php:27 statistics.php:135
 msgid "All-time scoring leaders"
 msgstr "Allzeit-Scorerliste"
@@ -3019,10 +3023,6 @@ msgstr "Spiele"
 msgid "Games already exist."
 msgstr "Spiele existieren bereits."
 
-#: statistics.php:256
-msgid "Games are counted from archived event statistics."
-msgstr "Spiele aus archivierten Veranstaltungsstatistiken werden gezählt."
-
 #: scorekeeper/respgames.php:100
 msgid "Games in selected event"
 msgstr "Spiele im gewählten Turnier"
@@ -4027,10 +4027,6 @@ msgstr "Transfers verwalten"
 #: scorekeeper/addscoresheet.php:315
 msgid "Manual time entry"
 msgstr "Manuelle Zeiteingabe"
-
-#: statistics.php:29 statistics.php:255
-msgid "Marathon"
-msgstr "Marathon"
 
 #: poolstatus.php:301 admin/seasonstandings.php:376
 msgid "Margin"
