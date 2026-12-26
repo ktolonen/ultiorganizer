@@ -75,7 +75,7 @@ Root guidance for coding agents. Keep this file short; detailed topic docs live 
 - The production test suite is the separate [`ktolonen/ultiorganizer-tests`](https://github.com/ktolonen/ultiorganizer-tests) harness. Clone it as a sibling checkout (the CI layout and the harness default): `git clone https://github.com/ktolonen/ultiorganizer-tests.git ../ultiorganizer-tests`
 - From that checkout, on an up-to-date `main`: `./doctor` (needs Docker), `./test:quick` day to day, `./test:integration` after any `lib/` change (it pins exact output), and `./test:matrix` before declaring branch work done. `--sut-path <path>` tests another worktree.
 - `php -l <file.php>`; `composer format` (`format:check`); `composer lint` (PHPStan with `phpstan-baseline.neon`); `composer check` runs both checks.
-- ESLint and Stylelint run only in the `dev` container: `docker compose -f docs/dev/compose.yaml exec -T dev eslint script` and `... dev stylelint "cust/**/*.css"` (`--fix` on changed files).
+- Run ESLint and Stylelint locally in the `dev` container: `docker compose -f docs/dev/compose.yaml exec -T dev eslint script` and `... dev stylelint "cust/**/*.css"` (`--fix` on changed files).
 - Repo checkers:
   - `php docs/ai/review-database-access/scripts/check-db-access.php --changed` (or `--all`)
   - `php docs/ai/review-playoff-layouts/scripts/check-playoff-layouts.php`
@@ -93,7 +93,7 @@ Root guidance for coding agents. Keep this file short; detailed topic docs live 
 
 ## CI
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `master` and on pull requests: `composer check`, `composer audit`, ESLint, the DB-access and playoff-layout checkers, a release-package smoke build, and the full harness matrix (report uploaded as the `harness-reports` artifact). CI decides what may merge; pre-commit hooks are the fast local gate.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `master` and on pull requests. It runs `composer check`, `composer audit`, ESLint, Stylelint, the DB-access, playoff-layout and catalog terminology checkers, a release-package smoke build, and the full harness matrix. The harness uploads the `harness-reports` artifact. The Semgrep PHP scan reports findings in its job log during initial triage. CI verifies changes before merging, and pre-commit hooks provide local checks.
 
 ## Documentation tone
 
