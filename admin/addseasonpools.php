@@ -288,10 +288,10 @@ if (!$poolId || $addmore) {
         echo "<option class='dropdown' value='4'>" . _("Crossmatch") . "</option>";
     }
 
-    echo "<tr><td class='infocell'>" . _("Special playoff template") . ":</td>
+    echo "</select></td></tr>";
+    echo "<tr><td class='infocell'><label for='playoff_template'>" . _("Special playoff template") . "</label>:</td>
 		<td><input class='input' id='playoff_template' name='playoff_template' value='" . utf8entities($pp['playoff_template']) . "'/></td></tr>";
 
-    echo "</select></td></tr>";
     echo "<tr><td class='infocell'>" . _("Move games") . ":</td><td>";
 
     echo "<select class='dropdown' name='mvgames'>";
@@ -378,6 +378,74 @@ if (!$poolId || $addmore) {
 
 
     echo "</table>";
+
+    if ((int) $pp['type'] === 2 && (int) PoolPlayoffRoot($poolId) === $poolId) {
+        $layout = PlayoffGenerationTemplate($info);
+        $scheduledPools = [];
+        if (!empty($info['follower']) || !empty($info['played'])) {
+            $bracket = PlayoffBracket($info);
+            $scheduledPools = array_column($bracket['rounds'], 'pool');
+            if ($bracket['template'] !== '') {
+                $layout['html'] = $bracket['template'];
+                $layout['id'] = $bracket['templateId'];
+                $layout['rounds'] = count($bracket['rounds']);
+                $firstRound = $bracket['rounds'][0];
+                $layout['entrants'] = array_map(
+                    static fn($slot) => $firstRound['teams'][$slot] ?? [
+                        'name' => $firstRound['moves'][$slot]['sname'] ?? '',
+                        'scheduling_id' => $firstRound['moves'][$slot]['scheduling_id'] ?? null,
+                    ],
+                    $firstRound['slots'],
+                );
+            }
+        }
+        echo "<section id='playoff-template-preview'><h2>" . _("Template") . "</h2>";
+        if ($scheduledPools) {
+            echo "<p><a href='?view=games&amp;pools=" . implode(',', array_map('intval', $scheduledPools))
+                . "&amp;singleview=1'>" . _("Schedule") . "</a></p>";
+        }
+        if ($layout['html'] === '') {
+            echo "<p>" . _("No playoff tree template found.") . "</p>";
+        } else {
+            echo "<p><code>" . utf8entities($layout['id']) . "</code></p>";
+            $labels = ['[placement]' => utf8entities(_("Placement"))];
+            foreach ($layout['entrants'] as $index => $entrant) {
+                $position = $index + 1;
+                $name = isset($entrant['scheduling_id']) ? U_($entrant['name']) : ($entrant['name'] ?? '');
+                $labels["[team $position]"] = utf8entities($name ?: _("Team") . " " . $position);
+                $labels["[placement $position]"] = $position . ".";
+            }
+            $teams = count($layout['entrants']);
+            $moves = PlayoffTemplateMoves($layout['html'], $layout['rounds']);
+            $byeEntrant = $labels["[team $teams]"] ?? '';
+            for ($round = 1; $round <= $layout['rounds']; $round++) {
+                $roundName = match ($layout['rounds'] - $round) {
+                    0 => U_("Finals"),
+                    1 => U_("Semifinals"),
+                    2 => U_("Quarterfinals"),
+                    default => _("Round") . " " . $round,
+                };
+                $labels["[round $round]"] = utf8entities($roundName);
+                for ($game = 1; $game <= intdiv($teams, 2); $game++) {
+                    $labels["[game $round/$game]"] = utf8entities(_("Game") . " " . $game);
+                    $labels["[winner $round/$game]"] = utf8entities(_("Winner") . " " . $game);
+                    $labels["[loser $round/$game]"] = utf8entities(_("Loser") . " " . $game);
+                }
+                if ($teams % 2 === 1) {
+                    $bye = intdiv($teams, 2) + 1;
+                    $previousRound = $round - 1;
+                    $source = (int) ($moves[$previousRound - 1][$teams - 1] ?? $teams);
+                    if ($previousRound > 0 && $source > 0 && $source < $teams) {
+                        $token = PlayoffEntrantToken($previousRound, $teams, $source);
+                        $byeEntrant = $labels[$token] . " (" . $labels["[round $previousRound]"] . ")";
+                    }
+                    $labels["[winner $round/$bye]"] = $byeEntrant;
+                }
+            }
+            echo strtr($layout['html'], $labels);
+        }
+        echo "</section>";
+    }
 
     echo "<h2>" . _("Teams") . ":</h2>";
 

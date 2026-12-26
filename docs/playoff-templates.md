@@ -68,6 +68,13 @@ Templates live under `cust/<id>/layouts/` and are loaded through `PlayoffTemplat
 
 A pool's `uo_pool.playoff_template` overrides the derived `$id`, pointing one bracket at a tournament-specific layout.
 
+After assigning teams or initial moves, open **Edit pool** for the first
+playoff round. The **Template** preview shows the resolved template ID and
+bracket. Set **Special playoff template** before generating fixtures and
+moves. Save and reopen the editor to refresh the preview. For generated
+rounds, the preview uses the **Pool standings** layout, including historical
+variants that match the saved moves or completed games.
+
 A JSON layout can name a sibling JSON layout in `historicalVariant`.
 For display, the variant must have the same size and round count. The
 renderer compares its advancement permutations with the saved moves in
