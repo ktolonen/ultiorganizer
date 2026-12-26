@@ -78,7 +78,9 @@ variants that match the saved moves or completed games.
 A JSON layout can name a sibling JSON layout in `historicalVariant`.
 For display, the variant must have the same size and round count. The
 renderer compares its advancement permutations with the saved moves in
-destination slot order. Generation always uses the selected layout.
+destination slot order. If an older draw stores the same final opponents in
+reverse order within a pair, the renderer displays them in template order.
+Generation always uses the selected layout.
 
 Some events changed the final opponents without updating the incoming
 slots. When only the final round differs, the renderer can use the variant's
@@ -103,8 +105,9 @@ qualifying-pool finish: **2nd, 4th, 3rd, 5th, 1st**.
 | Round | Game 1 | Game 2 | Bye |
 |---|---|---|---|
 | Semifinals | 2nd vs 4th | 3rd vs 5th | 1st |
-| Finals | Semifinal 1 winner vs the semifinal bye team | Semifinal 2 winner vs semifinal 1 loser | Semifinal 2 loser |
+| Finals | Semifinal 1 winner vs the semifinal bye team | Semifinal 1 loser vs semifinal 2 winner | Semifinal 2 loser |
 
+Both rounds pair slots 1 and 2, then slots 3 and 4. Slot 5 has a bye.
 The finals decide first and second place in game 1 and third and fourth place
 in game 2. The semifinal 2 loser finishes fifth. If the higher-placed team
 wins every game, the playoff placements follow the qualifying-pool order.

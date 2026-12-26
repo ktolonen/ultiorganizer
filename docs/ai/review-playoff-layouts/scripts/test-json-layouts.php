@@ -21,8 +21,8 @@ $legacyFive = json_decode(
     32,
     JSON_THROW_ON_ERROR,
 );
-if (!str_starts_with(RenderPlayoffTemplate($legacyFive), "<!-- corresponding moves:\n1 5 3 2 4\n1 2 3 4 5\n-->")) {
-    throw new RuntimeException('The first-place-bye layout must route the bye to game 1.');
+if (!str_starts_with(RenderPlayoffTemplate($legacyFive), "<!-- corresponding moves:\n1 5 2 3 4\n1 2 3 4 5\n-->")) {
+    throw new RuntimeException('The first-place-bye layout must route the final entrants in slot order.');
 }
 
 define('CUSTOMIZATIONS', 'default');
@@ -50,7 +50,7 @@ $fixtures = [
 ];
 $resolve = static fn($games) => PlayoffFinalsFromFixtures($layout['moves'], $sourceSlots, $teams, $games);
 $draw = $resolve(array_reverse($fixtures));
-if ($draw['slots'] !== [1, 5, 2, 3, 4] || $draw['placements'] !== [1, 5, 2, 3, 4]
+if ($draw['slots'] !== [1, 5, 3, 2, 4] || $draw['placements'] !== [1, 5, 2, 3, 4]
     || $resolve([$fixtures[0]]) !== null || $resolve([$fixtures[0], $fixtures[0]]) !== null) {
     throw new RuntimeException('Only a complete set of matching fixtures may override provisional ranks.');
 }
@@ -67,8 +67,14 @@ $tokens = [];
 foreach ($legacyFive['moves'][0] as $index => $source) {
     $tokens[] = PlayoffEntrantToken(1, $index + 1, $source);
 }
-if ($tokens !== ['[winner 1/1]', '[winner 1/3]', '[winner 1/2]', '[loser 1/1]', '[loser 1/2]']) {
+if ($tokens !== ['[winner 1/1]', '[winner 1/3]', '[loser 1/1]', '[winner 1/2]', '[loser 1/2]']) {
     throw new RuntimeException('A reordered bye must not renumber other outcomes.');
+}
+$finals = array_map(static fn($row) => $row[1]['text'], $legacyFive['rows']);
+$entrants = array_values(array_filter($finals, static fn($text) => preg_match('/^\[(team|winner|loser) /', $text)));
+$tokens[1] = '[team 5]';
+if ($entrants !== $tokens) {
+    throw new RuntimeException('The first-place-bye drawing must use the generated finals slot order.');
 }
 
 $nine = json_decode(file_get_contents($root . '/cust/default/layouts/9_teams_3_rounds.json'), true);
