@@ -305,17 +305,19 @@ function ScoringPairSharedGamesSql(bool $roster, array $teamIds = [], bool $byTy
         }
     }
 
-    return "SELECT COUNT(DISTINCT first_roster.game)
+    // Match archived teammates before expanding their game rosters.
+    $select = $roster ? 'SELECT' : 'SELECT STRAIGHT_JOIN';
+    return "$select COUNT(DISTINCT first_roster.game)
         FROM $players first_player
+        INNER JOIN uo_team shared_team ON shared_team.team_id = first_player.team
+        INNER JOIN uo_series shared_division ON shared_division.series_id = $series
+        INNER JOIN uo_season shared_event ON shared_event.season_id = $season
         INNER JOIN $players second_player ON second_player.team = first_player.team
             AND second_player.$id = pairs.b_id $sameSeason
         INNER JOIN uo_played first_roster ON first_roster.player = first_player.player_id
         INNER JOIN uo_played second_roster ON second_roster.player = second_player.player_id
             AND second_roster.game = first_roster.game
         INNER JOIN uo_game g ON g.game_id = first_roster.game
-        INNER JOIN uo_team shared_team ON shared_team.team_id = first_player.team
-        INNER JOIN uo_series shared_division ON shared_division.series_id = $series
-        INNER JOIN uo_season shared_event ON shared_event.season_id = $season
         WHERE first_player.$id = pairs.a_id AND g.hasstarted > 0 AND g.isongoing = 0 AND g.forfeit = 0
         AND first_player.team IN (g.hometeam, g.visitorteam)
         AND EXISTS (SELECT 1 FROM uo_game_pool gp
@@ -342,7 +344,8 @@ function ScoringPairsAllTime(int $limit, array $teamIds = [], bool $byType = fal
         $selection = "ORDER BY $order";
     }
     $gameColumn = $includeGames ? ", (" . ScoringPairSharedGamesSql(false, $teamIds, $byType) . ") AS shared_games" : "";
-    $rows = DBQueryToArray("SELECT pairs.*$gameColumn, se.name AS event_name, t.name AS team_name,
+    // Start with the top-ranked pairs, including when ranks are partitioned by type.
+    $rows = DBQueryToArray("SELECT STRAIGHT_JOIN pairs.*$gameColumn, se.name AS event_name, t.name AS team_name,
             COALESCE(NULLIF(TRIM(CONCAT_WS(' ', a.firstname, a.lastname)), ''), CONCAT('#', a.profile_id)) AS a_name,
             COALESCE(NULLIF(TRIM(CONCAT_WS(' ', b.firstname, b.lastname)), ''), CONCAT('#', b.profile_id)) AS b_name
         FROM ($ranked) pairs
