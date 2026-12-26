@@ -107,7 +107,7 @@ The latest event and team come from the most recent game in which either player 
 
 ### All-time games played
 
-The All-time games played tab on the Statistics page ranks players by games played across archived events the viewer can access. It shows the top 100 overall and the top 30 for each combination of event type and division type. Each table shows the earliest and latest recorded event and team within that table's scope, ordered by event start date.
+The Games played tab on the Statistics page ranks players by games played across archived events the viewer can access. It shows the top 100 overall and the top 30 for each combination of event type and division type. Each table shows the earliest and latest recorded event and team within that table's scope, ordered by event start date.
 
 ## Hidden times
 
