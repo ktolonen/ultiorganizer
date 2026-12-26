@@ -2624,6 +2624,10 @@ msgstr "Finnischer Flying-Disc-Verband"
 msgid "First"
 msgstr "1."
 
+#: statistics.php:265
+msgid "First event / team"
+msgstr "Erstes Turnier / Team"
+
 #: admin/tdtools.php:21 admin/tdtools.php:57
 #: cust/default/teamplayers.functions.php:23 user/playerprofile.php:226
 #: user/teamplayers.php:169
@@ -3015,6 +3019,10 @@ msgstr "Spiele"
 msgid "Games already exist."
 msgstr "Spiele existieren bereits."
 
+#: statistics.php:256
+msgid "Games are counted from archived event statistics."
+msgstr "Spiele aus archivierten Veranstaltungsstatistiken werden gezählt."
+
 #: scorekeeper/respgames.php:100
 msgid "Games in selected event"
 msgstr "Spiele im gewählten Turnier"
@@ -3022,6 +3030,10 @@ msgstr "Spiele im gewählten Turnier"
 #: user/teamplayers.php:31
 msgid "Games played in the team:"
 msgstr "Im Team gespielt:"
+
+#: lib/common.functions.php:1674
+msgid "Games played together"
+msgstr "Gemeinsam gespielte Spiele"
 
 #: admin/accreditation.php:94
 msgid "Games played without accreditation"
@@ -4015,6 +4027,10 @@ msgstr "Transfers verwalten"
 #: scorekeeper/addscoresheet.php:315
 msgid "Manual time entry"
 msgstr "Manuelle Zeiteingabe"
+
+#: statistics.php:29 statistics.php:255
+msgid "Marathon"
+msgstr "Marathon"
 
 #: poolstatus.php:301 admin/seasonstandings.php:376
 msgid "Margin"

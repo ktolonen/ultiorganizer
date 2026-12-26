@@ -26,6 +26,7 @@ $menutabs[_("Spirit Standings")] = "?view=statistics&list=spiritstandings";
 $menutabs[_("Scoring leaders")] = "?view=statistics&list=playerscoreboard";
 $menutabs[_("All-time scoring leaders")] = "?view=statistics&list=playerscoresall";
 $menutabs[_("All-time scoring pairs")] = "?view=statistics&list=playerpairsall";
+$menutabs[_("Marathon")] = "?view=statistics&list=marathon";
 $html .= pageMenu($menutabs, "", false);
 
 if ($list == "teamstandings") {
@@ -233,13 +234,13 @@ if ($list == "teamstandings") {
     }
 } elseif ($list == "playerpairsall") {
     $html .= "<h1>" . _("All-time scoring pairs") . "</h1>\n";
-    $pairs = ScoringPairsAllTime(100);
+    $pairs = ScoringPairsAllTime(100, includeGames: true);
     if (!$pairs) {
         $html .= "<p>" . _("No scoring pairs are available") . "</p>";
     } else {
         $html .= "<h2>" . _("Overall") . "</h2>\n" . ScoringPairsTable($pairs);
         $groups = [];
-        foreach (ScoringPairsAllTime(30, [], true) as $row) {
+        foreach (ScoringPairsAllTime(30, byType: true, includeGames: true) as $row) {
             $groups[$row['season_type'] ?? ''][$row['series_type'] ?? ''][] = $row;
         }
         foreach ($groups as $eventType => $divisions) {
@@ -247,6 +248,47 @@ if ($list == "teamstandings") {
             foreach ($divisions as $divisionType => $rows) {
                 $html .= "<h3>" . utf8entities($divisionType === '' ? _("Not specified") : U_($divisionType)) . "</h3>\n";
                 $html .= ScoringPairsTable($rows);
+            }
+        }
+    }
+} elseif ($list === "marathon") {
+    $html .= "<h1>" . _("Marathon") . "</h1>\n";
+    $html .= "<p>" . _("Games are counted from archived event statistics.") . "</p>\n";
+    $players = MarathonAllTime(100);
+    if (!$players) {
+        $html .= "<p>" . _("No games") . "</p>\n";
+    } else {
+        $renderMarathonTable = static function (array $rows): string {
+            $table = "<table class='statistics-table' border='1' width='100%'>";
+            $table .= ColumnLegend(['games']);
+            $table .= "<tr><th>#</th><th class='left'>" . _("Name") . "</th>";
+            $table .= "<th class='left'>" . _("First event / team") . "</th>";
+            $table .= "<th class='left'>" . _("Latest event / team") . "</th>" . ColumnAbbrCell('games') . "</tr>\n";
+            foreach ($rows as $index => $row) {
+                $profileId = (int) $row['profile_id'];
+                $name = utf8entities($row['player_name']);
+                $table .= "<tr><td>" . ($index + 1) . ".</td>";
+                $table .= "<td class='left'><a href='?view=playercard&amp;profile=$profileId'>$name</a></td>";
+                foreach (['first', 'last'] as $participation) {
+                    $event = utf8entities(U_($row[$participation . '_event']));
+                    $team = utf8entities($row[$participation . '_team'] ?? _("Not specified"));
+                    $table .= "<td class='left'>$event / $team</td>";
+                }
+                $table .= "<td class='center'>" . (int) $row['gamestotal'] . "</td></tr>\n";
+            }
+            return $table . "</table>\n";
+        };
+
+        $html .= "<h2>" . _("Overall") . "</h2>\n" . $renderMarathonTable($players);
+        $groups = [];
+        foreach (MarathonAllTime(30, true) as $row) {
+            $groups[$row['season_type']][$row['series_type']][] = $row;
+        }
+        foreach ($groups as $eventType => $divisions) {
+            $html .= "<h2>" . utf8entities($eventType === '' ? _("Not specified") : U_($eventType)) . "</h2>\n";
+            foreach ($divisions as $divisionType => $rows) {
+                $html .= "<h3>" . utf8entities($divisionType === '' ? _("Not specified") : U_($divisionType)) . "</h3>\n";
+                $html .= $renderMarathonTable($rows);
             }
         }
     }
