@@ -30,8 +30,10 @@ $include_prefix = $root . '/';
 $standard = PlayoffTemplate(5, 2);
 $historic = RenderPlayoffTemplate($legacyFive);
 $layout = PlayoffLayout(5, 2, '', true);
+$selected = PlayoffLayout(5, 2, '5_teams_2_rounds_top_seed_bye', true);
 if ($standard === '' || $standard === $historic || $layout['html'] !== $standard
     || $layout['variant'] !== $historic || $layout['moves'] !== $legacyFive['moves']
+    || $selected['html'] !== $historic || $selected['moves'] !== $layout['moves']
     || PlayoffTemplate(5, 2, '5_teams_2_rounds_top_seed_bye') !== $historic) {
     throw new RuntimeException('The historical drawing must not change default generation.');
 }
