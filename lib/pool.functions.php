@@ -3463,24 +3463,41 @@ function PlayoffBracket(array $poolInfo): array
                 }
             }
             $expected = $layout['moves'][$round - 1];
-            $matches = array_keys($sourceSlots) === $expected;
+            $saved = array_keys($sourceSlots);
+            $matches = $saved === $expected;
             if ($round < count($pools) - 1) {
                 if (!$matches) {
                     unset($layout['moves']);
                 }
-            } elseif ($matches) {
-                $template = $layout['variant'] ?? $template;
-                $templateId = $layout['variantId'] ?? $templateId;
             } else {
-                $final = PoolInfo($poolId);
-                if (!empty($final['played']) && empty($final['placementpool']) && !PoolMovedPlacings($poolId)) {
-                    $draw = PlayoffFinalsFromFixtures($layout['moves'], $sourceSlots, $bySlot, PoolGames($poolId));
-                    if ($draw !== null) {
-                        $slots = $draw['slots'];
-                        $placements = $draw['placements'];
-                        $template = $layout['variant'] ?? $template;
-                        $templateId = $layout['variantId'] ?? $templateId;
+                // Older draws may store the same final opponents in reverse order.
+                if (!$matches && count($saved) === count($expected)) {
+                    $matches = true;
+                    $positions = array_flip($saved);
+                    foreach ($expected as $position => $source) {
+                        if (!isset($positions[$source]) || intdiv($positions[$source], 2) !== intdiv($position, 2)) {
+                            $matches = false;
+                            break;
+                        }
                     }
+                    if ($matches) {
+                        $slots = array_map(static fn($source) => $sourceSlots[$source], $expected);
+                    }
+                }
+                if (!$matches) {
+                    $final = PoolInfo($poolId);
+                    if (!empty($final['played']) && empty($final['placementpool']) && !PoolMovedPlacings($poolId)) {
+                        $draw = PlayoffFinalsFromFixtures($layout['moves'], $sourceSlots, $bySlot, PoolGames($poolId));
+                        if ($draw !== null) {
+                            $slots = $draw['slots'];
+                            $placements = $draw['placements'];
+                            $matches = true;
+                        }
+                    }
+                }
+                if ($matches) {
+                    $template = $layout['variant'] ?? $template;
+                    $templateId = $layout['variantId'] ?? $templateId;
                 }
             }
         }
