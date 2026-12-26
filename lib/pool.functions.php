@@ -2652,6 +2652,32 @@ function PoolAddGame($poolId, $home, $away, $psudoteams = false, $homeresp = fal
 }
 
 
+/** Resolve the entrants and template used to generate a playoff's rounds. */
+function PlayoffGenerationTemplate(array $poolInfo): array
+{
+    $poolId = $poolInfo['pool_id'];
+    $entrants = PoolTeams($poolId, 'seed');
+    if (!$entrants) {
+        $entrants = array_values(array_filter(
+            PoolSchedulingTeams($poolId),
+            static fn($team) => $team['scheduling_id'] !== null,
+        ));
+    }
+
+    $teams = count($entrants);
+    $rounds = 0;
+    $roundsToWin = $teams === 6 ? 4 : ($teams + 1) / 2;
+    while ($roundsToWin >= 1) {
+        $roundsToWin /= 2;
+        $rounds++;
+    }
+
+    return [
+        'entrants' => $entrants,
+        'rounds' => $rounds,
+    ] + PlayoffLayout($teams, $rounds, $poolInfo['playoff_template']);
+}
+
 /**
  * Creates playoff tree according team numbers in pool and moves between sub-pools.
  *
@@ -2679,38 +2705,10 @@ function GeneratePlayoffPools($poolId, $generate = true)
 
         $pools = [];
 
-        $query = sprintf(
-            "SELECT team.team_id from uo_team_pool as tp left join uo_team team
-                on (tp.team = team.team_id) WHERE tp.pool=%d ORDER BY tp.rank",
-            (int) $poolId,
-        );
-        $result = DBQuery($query);
-
-        if (mysqli_num_rows($result) == 0) {
-            $pseudoteams = true;
-            $query = sprintf(
-                "SELECT pt.scheduling_id AS team_id from uo_scheduling_name pt
-                    LEFT JOIN uo_moveteams mt ON(pt.scheduling_id = mt.scheduling_id)
-                    WHERE mt.topool=%d ORDER BY mt.torank",
-                (int) $poolId,
-            );
-            $result = DBQuery($query);
-        }
-        $teams = mysqli_num_rows($result);
-
-
-        $rounds = 0;
-        $roundsToWin = ($teams + 1) / 2; //+1 to support odd team playoffs
-        if ($teams == 6) {
-            $roundsToWin = 4;
-        } //hardcoded quick solution
-        while ($roundsToWin >= 1) {
-            $roundsToWin = $roundsToWin / 2;
-            $rounds++;
-        }
-
-        //read layout templates
-        $html = PlayoffTemplate($teams, $rounds, $poolInfo['playoff_template']);
+        $layout = PlayoffGenerationTemplate($poolInfo);
+        $teams = count($layout['entrants']);
+        $rounds = $layout['rounds'];
+        $html = $layout['html'];
 
         // try to parse moves
         $specialmoves = false;
@@ -3302,7 +3300,9 @@ function PlayoffLayout($teams, $rounds, $id, bool $includeVariant = false): arra
                         && !empty($alternate['moves'])) {
                         try {
                             return [
+                                'id' => $id,
                                 'html' => $html,
+                                'variantId' => $variant,
                                 'variant' => RenderPlayoffTemplate($alternate),
                                 'moves' => $alternate['moves'],
                             ];
@@ -3311,16 +3311,16 @@ function PlayoffLayout($teams, $rounds, $id, bool $includeVariant = false): arra
                         }
                     }
                 }
-                return ['html' => $html];
+                return ['id' => $id, 'html' => $html];
             } catch (JsonException | InvalidArgumentException $error) {
                 error_log('Invalid playoff template ' . $id . ': ' . $error->getMessage());
             }
         }
         if (is_file($base . '.html')) {
-            return ['html' => file_get_contents($base . '.html')];
+            return ['id' => $id, 'html' => file_get_contents($base . '.html')];
         }
     }
-    return ['html' => ''];
+    return ['id' => $id, 'html' => ''];
 }
 
 /**
@@ -3438,6 +3438,7 @@ function PlayoffBracket(array $poolInfo): array
     $count = 0;
     $layout = [];
     $template = '';
+    $templateId = '';
     $placements = null;
     foreach ($pools as $round => $poolId) {
         $teams = PoolTeams($poolId, 'seed');
@@ -3446,6 +3447,7 @@ function PlayoffBracket(array $poolInfo): array
             $count = max(count($teams), count($moves));
             $layout = PlayoffLayout($count, count($pools), $poolInfo['playoff_template'], true);
             $template = $layout['html'];
+            $templateId = $layout['id'];
         }
         $slots = PlayoffSlotsForDisplay($teams, $moves, $count);
         $bySlot = array_column($teams, null, 'Rank');
@@ -3464,6 +3466,7 @@ function PlayoffBracket(array $poolInfo): array
                 }
             } elseif ($matches) {
                 $template = $layout['variant'];
+                $templateId = $layout['variantId'];
             } else {
                 $final = PoolInfo($poolId);
                 if (!empty($final['played']) && empty($final['placementpool']) && !PoolMovedPlacings($poolId)) {
@@ -3472,6 +3475,7 @@ function PlayoffBracket(array $poolInfo): array
                         $slots = $draw['slots'];
                         $placements = $draw['placements'];
                         $template = $layout['variant'];
+                        $templateId = $layout['variantId'];
                     }
                 }
             }
@@ -3507,6 +3511,7 @@ function PlayoffBracket(array $poolInfo): array
     }
     return [
         'template' => $template,
+        'templateId' => $templateId,
         'rounds' => $rounds,
         'placementPool' => end($pools),
         'placements' => $placements ?? PlayoffPlacementRanksForDisplay($teams, $count),
