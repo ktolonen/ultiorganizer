@@ -416,6 +416,8 @@ if (!$poolId || $addmore) {
                 $labels["[placement $position]"] = $position . ".";
             }
             $teams = count($layout['entrants']);
+            $moves = PlayoffTemplateMoves($layout['html'], $layout['rounds']);
+            $byeEntrant = $labels["[team $teams]"] ?? '';
             for ($round = 1; $round <= $layout['rounds']; $round++) {
                 $roundName = match ($layout['rounds'] - $round) {
                     0 => U_("Finals"),
@@ -431,7 +433,13 @@ if (!$poolId || $addmore) {
                 }
                 if ($teams % 2 === 1) {
                     $bye = intdiv($teams, 2) + 1;
-                    $labels["[winner $round/$bye]"] = $round === 1 ? $labels["[team $teams]"] : "BYE";
+                    $previousRound = $round - 1;
+                    $source = (int) ($moves[$previousRound - 1][$teams - 1] ?? $teams);
+                    if ($previousRound > 0 && $source > 0 && $source < $teams) {
+                        $token = PlayoffEntrantToken($previousRound, $teams, $source);
+                        $byeEntrant = $labels[$token] . " (" . $labels["[round $previousRound]"] . ")";
+                    }
+                    $labels["[winner $round/$bye]"] = $byeEntrant;
                 }
             }
             echo strtr($layout['html'], $labels);

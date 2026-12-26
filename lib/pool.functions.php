@@ -2678,6 +2678,21 @@ function PlayoffGenerationTemplate(array $poolInfo): array
     ] + PlayoffLayout($teams, $rounds, $poolInfo['playoff_template']);
 }
 
+/** Read the movement rows from a rendered JSON or legacy HTML template. */
+function PlayoffTemplateMoves(string $html, int $rounds): array
+{
+    $moves = [];
+    if (preg_match('/^<!--\s*corresponding moves:\s*\r?\n(.*?)\r?\n?-->/s', $html, $match)) {
+        foreach (preg_split('/\r?\n/', $match[1]) as $move) {
+            $move = trim($move);
+            if ($move !== '') {
+                $moves[] = preg_split('/\s+/', $move);
+            }
+        }
+    }
+    return count($moves) === $rounds ? $moves : [];
+}
+
 /**
  * Creates playoff tree according team numbers in pool and moves between sub-pools.
  *
@@ -2708,24 +2723,8 @@ function GeneratePlayoffPools($poolId, $generate = true)
         $layout = PlayoffGenerationTemplate($poolInfo);
         $teams = count($layout['entrants']);
         $rounds = $layout['rounds'];
-        $html = $layout['html'];
-
-        // try to parse moves
-        $specialmoves = false;
-        $moves = [];
-
-        if (preg_match('/^<!--\s*corresponding moves:\s*\r?\n(.*?)\r?\n?-->/s', $html, $cm)) {
-            foreach (preg_split('/\r?\n/', $cm[1]) as $move) {
-                $move = trim($move);
-                if ($move === '') {
-                    continue;
-                }
-                $moves[] = preg_split('/\s+/', $move);
-            }
-            if (count($moves) == $rounds) {
-                $specialmoves = true; //parsing successful
-            }
-        }
+        $moves = PlayoffTemplateMoves($layout['html'], $rounds);
+        $specialmoves = $moves !== [];
 
         $poolInfo['specialmoves'] = $specialmoves;
 
