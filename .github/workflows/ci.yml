@@ -79,6 +79,39 @@ jobs:
       - name: Lint JavaScript
         run: eslint script
 
+  css-lint:
+    name: Stylelint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Stylelint
+        # Keep these versions in sync with docs/dev/Dockerfile.dev.
+        run: |
+          npm install -g stylelint@17.16.0 stylelint-config-standard@40.0.0
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: Lint CSS
+        run: stylelint "cust/**/*.css"
+
+  php-security:
+    name: Semgrep PHP security scan
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:1.190.0@sha256:7addb2e70ff1a67e571b3b5ace219c6148b3cb0ba533008a6e1cf5d6ef164402
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Scan PHP
+        # Report findings while the initial results are being triaged.
+        run: >-
+          semgrep scan --config p/php --metrics=off --disable-version-check
+          --include '*.php' --exclude vendor
+          --exclude lib/feed_generator --exclude lib/hsvclass
+          --exclude lib/phpqrcode --exclude lib/tfpdf .
+
   repo-checkers:
     name: In-repo checker scripts
     runs-on: ubuntu-latest
