@@ -50,6 +50,7 @@ $timeError = "";
 $startTime = DefHourFormat($info['time']);
 $reservationId = (int) $info['reservation'];
 if (!empty($_POST['save'])) {
+    $backurl = SafeRedirectUrl($_POST['backurl'] ?? '', "");
     $startTime = trim($_POST['time'] ?? "");
     $reservationId = (int) $_POST['place'];
     $gp['reservation'] = $reservationId;
@@ -70,7 +71,6 @@ if (!empty($_POST['save'])) {
 }
 
 if (!empty($_POST['save']) && $timeError === "") {
-    $backurl = SafeRedirectUrl($_POST['backurl'] ?? '', "");
     if (empty($_POST['pseudo'])) {
         $gp['hometeam'] = $_POST['home'];
         $gp['visitorteam'] = $_POST['away'];
@@ -148,6 +148,29 @@ $info = GameResult($gameId);
 $pool_info = PoolInfo($info['pool']);
 $seriesId = $pool_info['series'];
 $poolId = $info['pool'];
+$form = [
+    'home' => $info['hometeam'],
+    'away' => $info['visitorteam'],
+    'pool' => $info['pool'],
+    'respteam' => $info['respteam'],
+    'userid' => '',
+    'email' => '',
+    'name' => $info['gamename'],
+    'valid' => $info['valid'],
+    'forfeit' => $info['forfeit'],
+    'islive' => isGameLive($gameId),
+    'liveurl' => GameLiveURL($gameId),
+];
+$schedulingHome = $info['scheduling_name_home'];
+$schedulingAway = $info['scheduling_name_visitor'];
+if ($timeError !== "") {
+    $form = array_replace($form, array_intersect_key(array_filter($_POST, 'is_string'), $form));
+    $form['valid'] = !empty($_POST['valid']);
+    if (!empty($_POST['pseudo'])) {
+        $schedulingHome = $form['home'];
+        $schedulingAway = $form['away'];
+    }
+}
 
 if (GameHasStarted($info)) {
     echo "<p>" . _("Game played") . ". " . _("Final scores") . ": " . $info['homescore'] . " - " . $info['visitorscore'] . "</p>";
@@ -169,12 +192,12 @@ echo "<table cellpadding='2px'>";
 
 echo "<tr><td class='infocell'>" . _("Home team") . ":</td><td>";
 //TeamSelectionList('home', $info['hometeam'], $seriesId);
-TeamSelectionListNew('home', $info['hometeam'], $info['scheduling_name_home'], $poolId);
+TeamSelectionListNew('home', $form['home'], $schedulingHome, $poolId);
 echo "</td></tr>\n";
 
 echo "<tr><td class='infocell'>" . _("Guest team") . ":</td><td>";
 //TeamSelectionList('away', $info['visitorteam'], $seriesId);
-TeamSelectionListNew('away', $info['visitorteam'], $info['scheduling_name_visitor'], $poolId);
+TeamSelectionListNew('away', $form['away'], $schedulingAway, $poolId);
 echo "</td></tr>\n";
 
 
@@ -208,7 +231,7 @@ echo "<tr><td class='infocell'>" . _("Division") . ":</td><td><select class='dro
 
 $pools = SeasonPools($season);
 foreach ($pools as $row) {
-    if ($row['pool_id'] == $info['pool']) {
+    if ($row['pool_id'] == $form['pool']) {
         echo "<option class='dropdown' selected='selected' value='" . utf8entities($row['pool_id']) . "'>" . utf8entities(U_($row['seriesname'])) . ", " . utf8entities(U_($row['poolname'])) . "</option>";
     } else {
         echo "<option class='dropdown' value='" . utf8entities($row['pool_id']) . "'>" . utf8entities(U_($row['seriesname'])) . ", " . utf8entities(U_($row['poolname'])) . "</option>";
@@ -218,27 +241,27 @@ echo "</select></td></tr>\n";
 
 echo "<tr><td class='infocell'>" . _("Responsible team") . ":</td><td>";
 //TeamSelectionList('respteam', $info['respteam'], $seriesId);
-TeamSelectionListNew('respteam', $info['respteam'], $info['respteam'], $poolId);
+TeamSelectionListNew('respteam', $form['respteam'], $form['respteam'], $poolId);
 echo "</td></tr>";
 echo "<tr><td class='infocell' style='vertical-align:text-top;'>" . _("Responsible person") . ":</td><td>";
 $users = GameAdmins($gameId);
 foreach ($users as $user) {
     echo utf8entities($user['name']) . "<br/>";
 }
-echo _("User ID") . " <input class='input' size='20' name='userid'/> " . _("or") . " ";
-echo _("Email") . " <input class='input' size='20' name='email'/>\n";
+echo _("User ID") . " <input class='input' size='20' name='userid' value='" . utf8entities($form['userid']) . "'/> " . _("or") . " ";
+echo _("Email") . " <input class='input' size='20' name='email' value='" . utf8entities($form['email']) . "'/>\n";
 echo "</td></tr>";
 
 echo "<tr><td class='infocell'>" . _("Name") . ":</td>";
-echo "<td>" . TranslatedField("name", $info['gamename']);
+echo "<td>" . TranslatedField("name", $form['name']);
 echo TranslationScript("name");
 echo "</td></tr>\n";
 
-$validChecked = intval($info['valid']) ? " checked='checked'" : "";
+$validChecked = !empty($form['valid']) ? " checked='checked'" : "";
 echo "<tr><td class='infocell'>" . _("Valid") . ":</td>
 	<td><input class='input' type='checkbox' id='valid' name='valid' value='1'" . $validChecked . "/></td></tr>";
 if (intval($info['hasstarted']) == 2) {
-    $forfeit = intval($info['forfeit']);
+    $forfeit = (int) $form['forfeit'];
     $forfeitOptions = [
         0 => _("None"),
         1 => _("Home team forfeited"),
@@ -258,9 +281,9 @@ if (intval($info['hasstarted']) == 2) {
 
 // live stream
 echo "<tr><td class='infocell'>" . _("Live Stream Number") . ":</td>
-  <td><input class='input' size='2' name='islive' value='" . isGameLive($gameId) . "' />" . _(" (enter '0' if not live)") . "</td>";
+  <td><input class='input' size='2' name='islive' value='" . utf8entities($form['islive']) . "' />" . _(" (enter '0' if not live)") . "</td>";
 echo "<tr><td class='infocell'>" . _("Live Stream URL") . ":</td>
-  <td><input class='input' size='50' name='liveurl' value='" . GameLiveURL($gameId) . "' /></td>";
+  <td><input class='input' size='50' name='liveurl' value='" . utf8entities($form['liveurl']) . "' /></td>";
 
 echo "</table>";
 

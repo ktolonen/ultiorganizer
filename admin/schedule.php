@@ -282,7 +282,7 @@ function pauseEntry($height, $duration, $gameId)
     return $html;
 }
 
-function gameEntry($gameInfo, $height, $duration, $poolname, $editable = true)
+function gameEntry($gameInfo, $height, $duration, $poolname, $editable = true, $fixedOffset = null)
 {
     $color = $gameInfo['color'];
     $textColor = textColor($color);
@@ -295,7 +295,7 @@ function gameEntry($gameInfo, $height, $duration, $poolname, $editable = true)
         $tooltip = " title='" . $tooltip . "'";
     }
     $html = "<li class='list1" . ($editable ? "" : " locked") . "' style='color:#" . $textColor . ";background-color:#" . $color . ";min-height:" . $height .
-      "px' id='game" . $gameId . "'" . $tooltip . ">";
+      "px' id='game" . $gameId . "'" . $tooltip . ($fixedOffset === null ? "" : " data-fixed-offset='$fixedOffset'") . ">";
     $html .= "<input type='hidden' id='gtime" . $gameId . "' name='gtimes[]' value='" . $duration . "'/>";
     $html .= $poolname;
     if ($editable) {
@@ -485,10 +485,12 @@ if (count($reservationData) > 0) {
                 $height = gameHeight($duration);
                 $gametitle = getGameName($gameInfo);
                 $pooltitle = gamePoolName($gameInfo);
-                if ($duration > 0 && hasEditGamesRight($gameInfo['series'])) {
+                $canEdit = hasEditGamesRight($gameInfo['series']);
+                if ($duration > 0 && $canEdit) {
                     echo gameEntry($gameInfo, $height, $duration, $pooltitle);
                 } else {
-                    echo gameEntry($gameInfo, $height, $duration, $pooltitle, false);
+                    $fixedOffset = $canEdit ? null : (int) (($gameStart - $startTime) / 60);
+                    echo gameEntry($gameInfo, $height, $duration, $pooltitle, false, $fixedOffset);
                 }
             }
             echo "</ul>\n";
@@ -551,10 +553,12 @@ if (count($reservationData) > 0) {
                 $height = gameHeight($duration);
                 $gametitle = getGameName($gameInfo);
                 $pooltitle = gamePoolName($gameInfo);
-                if ($duration > 0 && hasEditGamesRight($gameInfo['series'])) {
+                $canEdit = hasEditGamesRight($gameInfo['series']);
+                if ($duration > 0 && $canEdit) {
                     echo gameEntry($gameInfo, $height, $duration, $pooltitle);
                 } else {
-                    echo gameEntry($gameInfo, $height, $duration, $pooltitle, false);
+                    $fixedOffset = $canEdit ? null : (int) (($gameStart - $startTime) / 60);
+                    echo gameEntry($gameInfo, $height, $duration, $pooltitle, false, $fixedOffset);
                 }
             }
             echo "</ul>\n";
@@ -584,7 +588,9 @@ echo "<a href='" . utf8entities($backurl) . "'>" . _("Return") . "</a>";
 
   function hide(id) {
     var elem = document.getElementById(id);
-    elem.parentNode.removeChild(elem);
+    var list = elem.parentNode;
+    list.removeChild(elem);
+    listRequest(list);
     setModified(true);
   }
 
@@ -640,7 +646,7 @@ echo "<a href='" . utf8entities($backurl) . "'>" . _("Return") . "</a>";
   function OnEventSelect(dropdown) {
     var myindex = dropdown.selectedIndex;
     var SelValue = dropdown.options[myindex].value;
-    var event = getParam(location.href, "season");
+    var event = getParam(location.href, "season") || "";
 
     if (!redirectWithConfirm(getUrl(location.href, SelValue, 0, 0))) {
       dropdown.value = event;
@@ -668,6 +674,9 @@ echo "<a href='" . utf8entities($backurl) . "'>" . _("Return") . "</a>";
   }
 
   function redirectWithConfirm(redirecturl) {
+    if (pendingScheduleSave && pendingScheduleSave.readyState !== 4) {
+      return false;
+    }
     if (modified) {
       var answer = confirm('<?php echo _("Save changes?"); ?>');
       if (answer) {
@@ -694,7 +703,11 @@ echo "<a href='" . utf8entities($backurl) . "'>" . _("Return") . "</a>";
   makeSortableLists(scheduleLists, {
     draggable: "li.list1",
     filter: ".locked, a",
-    onChange: function() {
+    onChange: function(evt) {
+      listRequest(evt.from);
+      if (evt.to !== evt.from) {
+        listRequest(evt.to);
+      }
       setModified(true);
     }
   });
@@ -707,10 +720,18 @@ echo "<a href='" . utf8entities($backurl) . "'>" . _("Return") . "</a>";
       if (!time) {
         return;
       }
+      var duration = parseInt(time.value, 10) || 0;
+      var fixedOffset = item.getAttribute("data-fixed-offset");
       if (item.id.indexOf("game") === 0) {
-        out += ":" + item.id.substring(4) + "/" + offset;
+        var gameOffset = fixedOffset === null ? offset : Number(fixedOffset);
+        if (fixedOffset !== null) {
+          item.style.marginTop = Math.max(0, gameOffset - offset) * <?php echo MIN_HEIGHT; ?> + "px";
+        }
+        out += ":" + item.id.substring(4) + "/" + gameOffset;
+        offset = Math.max(offset, gameOffset + duration);
+      } else {
+        offset += duration;
       }
-      offset += parseInt(time.value, 10) || 0;
     });
     return out;
   }
