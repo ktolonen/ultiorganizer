@@ -276,16 +276,24 @@ function PoolPlacementString($poolId, $pos, $ordinal = true)
         $ppools = SeriesPlacementPoolIds($info['series']);
         $placementfrom = 1;
         foreach ($ppools as $ppool) {
-            $teams = PoolSchedulingTeams($ppool['pool_id']);
+            $slots = (int) DBQueryToValue(sprintf(
+                "SELECT COUNT(slot) FROM (
+                    SELECT tp.rank AS slot FROM uo_team_pool tp WHERE tp.pool=%d
+                    UNION
+                    SELECT torank AS slot FROM uo_moveteams WHERE topool=%d
+                ) AS placement_slots",
+                (int) $ppool['pool_id'],
+                (int) $ppool['pool_id'],
+            ));
             $movedPlacings = PoolMovedPlacings($ppool['pool_id']);
             if ($info['pool_id'] != $ppool['pool_id']) {
-                for ($i = 1; $i <= count($teams); $i++) {
+                for ($i = 1; $i <= $slots; $i++) {
                     if (!isset($movedPlacings[$i])) {
                         $placementfrom++;
                     }
                 }
             } else {
-                for ($i = 1; $i <= count($teams) && $i < $pos; $i++) {
+                for ($i = 1; $i <= $slots && $i < $pos; $i++) {
                     if (!isset($movedPlacings[$i])) {
                         $placementfrom++;
                     }
