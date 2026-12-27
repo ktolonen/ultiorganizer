@@ -59,17 +59,32 @@ $handledSchedule = false;
 $warningResponse = "";
 $errorResponse = "";
 $scheduledGameIdsBySeason = [];
+$reservationsToClear = [];
+$scheduleChanges = [];
 
 $places = explode("|", $body);
 foreach ($places as $placeGameStr) {
     $games = explode(":", $placeGameStr);
-    if (intval($games[0]) != 0) {
+    $reservationId = (int) $games[0];
+    if ($reservationId !== 0) {
 
-        ClearReservation($games[0]);
-        $resInfo = ReservationInfo((int) $games[0]);
-        $handledSchedule = $handledSchedule || !empty($resInfo);
+        $resInfo = ReservationInfo($reservationId);
+        if (!$resInfo) {
+            continue;
+        }
+        $reservationsToClear[] = $reservationId;
+        $handledSchedule = true;
         $firstStart = strtotime($resInfo['starttime']);
         $resEnd = strtotime($resInfo['endtime']);
+        $reservedStarts = [];
+        $fixedGames = [];
+        foreach (ReservationGames($reservationId) as $reservedGame) {
+            $reservedStart = strtotime($reservedGame['time']);
+            $reservedStarts[$reservedGame['game_id']] = $reservedStart;
+            if (!hasEditGamesRight($reservedGame['series']) || !CanScheduleGameInReservation($reservedGame['game_id'], $reservationId)) {
+                $fixedGames[] = $reservedGame;
+            }
+        }
         for ($i = 1; $i < count($games); $i++) {
             $gameArr = explode("/", $games[$i]);
             $gameInfo = GameInfo($gameArr[0]);
@@ -86,10 +101,26 @@ foreach ($places as $placeGameStr) {
             } else {
                 $gameEnd = $time + ($gameInfo['timeslot'] * 60);
             }
+            if ($time !== ($reservedStarts[$gameInfo['game_id']] ?? null)) {
+                foreach ($fixedGames as $fixedGame) {
+                    $fixedStart = $reservedStarts[$fixedGame['game_id']];
+                    $fixedDuration = empty($fixedGame['gametimeslot']) ? $fixedGame['timeslot'] : $fixedGame['gametimeslot'];
+                    if ($time < $fixedStart + ($fixedDuration * 60) && $fixedStart < $gameEnd) {
+                        $gameInfo['time'] = EpocToMysql($time);
+                        $gameInfo['placename'] = $resInfo['name'];
+                        $gameInfo['fieldname'] = $resInfo['fieldname'];
+                        $fixedGame['placename'] = $resInfo['name'];
+                        http_response_code(409);
+                        echo "<p>" . _("Warning: Scheduling conflicts detected due to overlapping game times.") . "</p><p>" .
+                            ConflictMessage(ConflictGameContext($fixedGame), ConflictGameContext($gameInfo)) . "</p>";
+                        return;
+                    }
+                }
+            }
             if ($gameEnd > $resEnd) {
                 $warningResponse .= "<p>" . sprintf(_("Game %s exceeds the reserved end time %s."), utf8entities(GameName($gameInfo)), ShortTimeFormat($resInfo['endtime'])) . "</p>";
             }
-            ScheduleGame($gameArr[0], $time, $games[0]);
+            $scheduleChanges[] = [(int) $gameArr[0], $time, $reservationId];
             $scheduledGameIdsBySeason[$gameInfo['season']][(int) $gameArr[0]] = true;
         }
     } else {
@@ -99,9 +130,20 @@ foreach ($places as $placeGameStr) {
             if (!hasEditGamesRight($gameInfo['series'])) {
                 continue;
             }
-            UnScheduleGame($gameArr[0]);
+            $scheduleChanges[] = [(int) $gameArr[0], null, null];
             $handledSchedule = true;
         }
+    }
+}
+
+foreach ($reservationsToClear as $reservationId) {
+    ClearReservation($reservationId);
+}
+foreach ($scheduleChanges as [$gameId, $time, $reservationId]) {
+    if ($reservationId === null) {
+        UnScheduleGame($gameId);
+    } else {
+        ScheduleGame($gameId, $time, $reservationId);
     }
 }
 

@@ -89,6 +89,8 @@ Game duration is `uo_game.timeslot`, else `uo_pool.timeslot`; it drives row heig
 
 `admin/saveschedule.php` is the save path. The board submits changed columns only. Reservation columns are serialized as minute offsets from reservation start, `ClearReservation()` first unschedules the games currently attached to that reservation that the user may schedule there (games of another event stay put and are reported as left unchanged), `ScheduleGame()` reapplies games with new start time and reservation id, and `UnScheduleGame()` clears rows from the unscheduled column.
 
+On a shared field, games the division admin cannot edit keep their scheduled times. If a changed game would overlap one of those games on the same reservation, the save is rejected before any columns are updated.
+
 Validation after save checks:
 
 - reservation end-time overflow
