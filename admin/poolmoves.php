@@ -117,7 +117,11 @@ if (!empty($_POST['add'])) {
             }
         }
     } else {
-        //playoff pool
+        $occupied = array_fill_keys(array_column(PoolMovingsToPool($poolId), 'torank'), true);
+        if ($poolinfo['type'] == 2) {
+            $occupied += array_fill_keys(array_column(PoolTeams($poolId, 'seed'), 'Rank'), true);
+        }
+        $moveto = 1;
         $total_teams = 8;
         if ($poolinfo['teams'] > 0) {
             $total_teams = $poolinfo['teams'];
@@ -131,8 +135,6 @@ if (!empty($_POST['add'])) {
             if (isset($_POST["frompool$i"]) && !empty($_POST["movefrom$i"])) {
                 $frompool = intval($_POST["frompool$i"]);
                 $movefrom = intval($_POST["movefrom$i"]);
-                $moves = PoolMovingsToPool($poolId);
-                $moveto = count($moves) + 1;
 
                 $pteamname = empty($_POST["pteamname$i"]) ? "" : $_POST["pteamname$i"];
                 if ($pteamname == "") {
@@ -143,7 +145,11 @@ if (!empty($_POST['add'])) {
                 }
 
                 if (empty($err)) {
+                    while (isset($occupied[$moveto])) {
+                        $moveto++;
+                    }
                     PoolAddMove($frompool, $poolId, $movefrom, $moveto, $pteamname);
+                    $moveto++;
                 }
             }
         }

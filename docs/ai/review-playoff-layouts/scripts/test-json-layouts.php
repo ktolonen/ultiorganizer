@@ -15,6 +15,14 @@ if (!str_starts_with(RenderPlayoffTemplate($base), "<!-- corresponding moves:\n1
     throw new RuntimeException('Movement data did not reach the pool-generation comment contract.');
 }
 
+$comment = RenderPlayoffTemplate($base);
+if (PlayoffTemplateMoves($comment, 2, 4)[0] !== ['1', '3', '2', '4']
+    || PlayoffTemplateMoves($comment, 2, 5) !== []
+    || PlayoffTemplateMoves(str_replace('1 2 3 4', '1 2 3 3', $comment), 2, 4) !== []
+    || PlayoffTemplateMoves(str_replace('1 3 2 4', '1 3 2 4x', $comment), 2, 4) !== []) {
+    throw new RuntimeException('Each movement row must contain every entrant position exactly once.');
+}
+
 $byeFive = json_decode(
     file_get_contents($root . '/cust/default/layouts/5_teams_2_rounds.json'),
     true,

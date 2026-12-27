@@ -410,7 +410,7 @@ if (!$poolId) {
                 $labels["[placement $position]"] = $position . ".";
             }
             $teams = count($layout['entrants']);
-            $moves = PlayoffTemplateMoves($layout['html'], $layout['rounds']);
+            $moves = PlayoffTemplateMoves($layout['html'], $layout['rounds'], $teams);
             $byeEntrant = $labels["[team $teams]"] ?? '';
             for ($round = 1; $round <= $layout['rounds']; $round++) {
                 $roundName = match ($layout['rounds'] - $round) {

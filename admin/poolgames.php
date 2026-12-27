@@ -268,15 +268,11 @@ foreach ($reservations as $res) {
             }
 
             $html .= "<td style='width:10%'>" . DefHourFormat($row['time']) . "</td>";
-            if ($usepseudoteams) {
-                $html .= "<td style='width:30%'>" . utf8entities($row['phometeamname']) . "</td>";
-                $html .= "<td>-</td>";
-                $html .= "<td style='width:30%'>" . utf8entities($row['pvisitorteamname']) . "</td>";
-            } else {
-                $html .= "<td style='width:30%'>" . utf8entities($row['hometeamname']) . "</td>";
-                $html .= "<td>-</td>";
-                $html .= "<td style='width:30%'>" . utf8entities($row['visitorteamname']) . "</td>";
-            }
+            $home = $row['hometeam'] ? $row['hometeamname'] : U_($row['phometeamname']);
+            $away = $row['visitorteam'] ? $row['visitorteamname'] : U_($row['pvisitorteamname']);
+            $html .= "<td style='width:30%'>" . utf8entities($home) . "</td>";
+            $html .= "<td>-</td>";
+            $html .= "<td style='width:30%'>" . utf8entities($away) . "</td>";
             if (empty($row['gamename'])) {
                 $html .= "<td>&nbsp;</td>";
             } else {

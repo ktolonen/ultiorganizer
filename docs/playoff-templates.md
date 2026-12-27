@@ -76,7 +76,9 @@ rounds, the preview uses the **Pool standings** layout, including historical
 variants that match the saved moves or completed games.
 
 Playoff generation orders directly seeded teams and incoming qualifiers by
-their pool slots. A team already in a reserved slot takes that slot's place.
+their pool slots. **Manage moves** assigns each new playoff qualifier to the
+first slot without a seeded team or an existing move. When a qualifier
+advances, the team replaces its scheduling name in that slot.
 Some sizes, such as ten teams, cannot use the default round splits. Supply a
 matching template with movement rules before generating those brackets.
 
