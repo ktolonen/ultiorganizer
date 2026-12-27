@@ -1544,22 +1544,19 @@ function DeletePool($poolId)
 {
     $poolInfo = PoolInfo($poolId);
     if (hasEditSeasonSeriesRight($poolInfo['season'])) {
-        Log2("pool", "delete", PoolName($poolId));
-        $query = sprintf(
-            "DELETE FROM uo_pool WHERE pool_id=%d",
-            (int) $poolId,
-        );
-
-        DBQuery($query);
-
-        $query = sprintf(
-            "DELETE FROM uo_moveteams WHERE frompool=%d OR topool=%d",
-            (int) $poolId,
-            (int) $poolId,
-        );
-
-        DBQuery($query);
+        $poolId = (int) $poolId;
+        DBTransactionBegin();
+        try {
+            DBQuery("UPDATE uo_pool SET follower=NULL WHERE follower=$poolId");
+            DBQuery("DELETE FROM uo_pool WHERE pool_id=$poolId");
+            DBQuery("DELETE FROM uo_moveteams WHERE frompool=$poolId OR topool=$poolId");
+            DBTransactionCommit();
+        } catch (Throwable $error) {
+            DBTransactionRollback();
+            throw $error;
+        }
         CacheForgetNamespace('pool_moved_placings');
+        Log2("pool", "delete", U_($poolInfo['name']));
     } else {
         die('Insufficient rights to delete pool');
     }
@@ -2712,43 +2709,50 @@ function GeneratePlayoffPools($poolId, $generate = true)
     $poolInfo = PoolInfo($poolId);
     if (hasEditTeamsRight($poolInfo['series'])) {
 
-        if (!empty($poolInfo['follower'])) {
-            $pools = [];
-            $nextId = (int) $poolInfo['follower'];
-            while ($nextId > 0) {
-                $nextInfo = PoolInfo($nextId);
-                if (empty($nextInfo)) {
-                    break;
-                }
-                $pools[] = $nextInfo;
-                $nextId = !empty($nextInfo['follower']) ? (int) $nextInfo['follower'] : 0;
+        $pools = [];
+        $previous = $poolInfo;
+        $seen = [(int) $poolId => true];
+        while (!empty($previous['follower'])) {
+            $nextId = (int) $previous['follower'];
+            $next = PoolInfo($nextId);
+            if (!$next) {
+                break;
             }
-            return $pools;
+            if (isset($seen[$nextId]) || $next['series'] !== $poolInfo['series'] || (int) $next['type'] !== 2) {
+                return $pools;
+            }
+            $pools[] = $previous = $next;
+            $seen[$nextId] = true;
         }
 
-        $pools = [];
-
+        if ($pools && $previous['placementpool']) {
+            return $pools;
+        }
         $layout = PlayoffGenerationTemplate($poolInfo);
         $teams = count($layout['entrants']);
         $rounds = $layout['rounds'];
+        $nextRound = count($pools) + 1;
+        $prevpoolId = $previous['pool_id'];
+        if ($nextRound >= $rounds || PoolMovingsFromPool($prevpoolId)) {
+            return $pools;
+        }
         $moves = PlayoffTemplateMoves($layout['html'], $rounds);
         $specialmoves = $moves !== [];
 
         $poolInfo['specialmoves'] = $specialmoves;
 
         //echo "<p>rounds to win $rounds</p>";
-        $prevpoolId = $poolId;
         $realteams = $teams; // real number of teams
         if (is_odd($teams)) { // support for odd number of teams in playoff
             $teams--; // pretend that there is an even number of teams
         }
-        $offset = $teams;
+        $offset = $teams / (2 ** ($nextRound - 1));
         $name = "Round 1";
         $prevname = "R1";
         $poolname = $poolInfo['name'];
 
         //first round is played in master pool
-        for ($i = 1; $i < $rounds; $i++) {
+        for ($i = $nextRound; $i < $rounds; $i++) {
 
             if ($rounds - $i == 1) {
                 $name = "Finals";
@@ -2831,8 +2835,7 @@ function GeneratePlayoffPools($poolId, $generate = true)
                 $pools[] = PoolInfo($id);
                 $prevpoolId = $id;
             } else {
-                $pools[] = $poolInfo;
-                $pools[$i - 1]['name'] = $poolname . " " . $name;
+                $pools[] = ['pool_id' => null, 'name' => $poolname . " " . $name] + $poolInfo;
             }
             $offset = $offset / 2;
         }
@@ -2840,6 +2843,54 @@ function GeneratePlayoffPools($poolId, $generate = true)
         return $pools;
     } else {
         die('Insufficient rights to add games');
+    }
+}
+
+/** Whether the playoff has fixtures or follower rounds still to generate. */
+function CanGeneratePlayoffGames(int $poolId): bool
+{
+    if (CanGenerateGames($poolId)) {
+        return true;
+    }
+    if ((int) PoolPlayoffRoot($poolId) !== $poolId || !hasEditTeamsRight(PoolInfo($poolId)['series'])) {
+        return false;
+    }
+    foreach (GeneratePlayoffPools($poolId, false) as $round) {
+        if ($round['pool_id'] === null || CanGenerateGames($round['pool_id'])) {
+            return true;
+        }
+    }
+    return false;
+}
+
+/** Generate absent playoff rounds and fixtures without replacing existing games. */
+function GeneratePlayoffGames(int $poolId, int $rounds, bool $homeresp = false): bool
+{
+    $pool = PoolInfo($poolId);
+    if (!hasEditTeamsRight($pool['series'])) {
+        die('Insufficient rights to add games');
+    }
+    $rootId = (int) PoolPlayoffRoot($poolId);
+    DBTransactionBegin();
+    try {
+        DBQueryToValueUncached("SELECT pool_id FROM uo_pool WHERE pool_id=$rootId FOR UPDATE");
+        $generated = CanGenerateGames($poolId);
+        if ($generated) {
+            GenerateGames($poolId, $rounds, true, false, $homeresp);
+        }
+        if ($rootId === $poolId) {
+            foreach (GeneratePlayoffPools($poolId) as $round) {
+                if (CanGenerateGames($round['pool_id'])) {
+                    GenerateGames($round['pool_id'], $rounds);
+                    $generated = true;
+                }
+            }
+        }
+        DBTransactionCommit();
+        return $generated;
+    } catch (Throwable $error) {
+        DBTransactionRollback();
+        throw $error;
     }
 }
 

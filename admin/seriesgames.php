@@ -53,6 +53,10 @@ if (!empty($_POST['generate'])) {
     $pools = SeriesPools($seriesId);
 
     foreach ($pools as $pool) {
+        if ($pool['type'] == 2) {
+            GeneratePlayoffGames((int) $pool['pool_id'], (int) $matches);
+            continue;
+        }
         if (!CanGenerateGames($pool['pool_id'])) {
             continue;
         }
@@ -64,18 +68,6 @@ if (!empty($_POST['generate'])) {
             } else {
                 GenerateGames($pool['pool_id'], $rounds, true, false, $homeresp);
             }
-        } elseif ($info['type'] == 2) {
-            GenerateGames($pool['pool_id'], $matches, true);
-            //generate pools needed to solve standings
-            $generatedpools = GeneratePlayoffPools($pool['pool_id'], true);
-
-            //generate games into generated pools
-            foreach ($generatedpools as $gpool) {
-                if (CanGenerateGames($gpool['pool_id'])) {
-                    GenerateGames($gpool['pool_id'], $matches, true);
-                }
-            }
-            // crossmatch
         } elseif ($info['type'] == 4) {
             GenerateGames($pool['pool_id'], $rounds, true, false, $homeresp);
         }
