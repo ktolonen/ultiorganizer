@@ -6241,6 +6241,10 @@ msgstr "Rankkaus"
 msgid "Seeding"
 msgstr "Rankkaus"
 
+#: admin/editgame.php:65
+msgid "Select a field reservation to set a starting time."
+msgstr "Valitse kenttävaraus, jotta voit asettaa aloitusajan."
+
 #: admin/eventdataexport.php:51 admin/finalstandings.php:28
 #: admin/privacyplayer.php:99 admin/privacyuser.php:100
 #: admin/seasonpoints.php:29 admin/seasonpoints.php:186

@@ -46,9 +46,31 @@ $gp = [
 ];
 
 //process itself on submit
+$timeError = "";
+$startTime = DefHourFormat($info['time']);
+$reservationId = (int) $info['reservation'];
 if (!empty($_POST['save'])) {
+    $startTime = trim($_POST['time'] ?? "");
+    $reservationId = (int) $_POST['place'];
+    $gp['reservation'] = $reservationId;
+    if ($startTime !== "") {
+        if ($reservationId === 0 || ($reservationId === (int) $info['reservation'] && !isEmptyDate($info['time']))) {
+            $date = $info['time'];
+        } else {
+            $date = ReservationInfo($reservationId)['starttime'] ?? null;
+        }
+        if (!preg_match('/^([01]?[0-9]|2[0-3]):([0-5][0-9])$/D', $startTime, $timeParts)) {
+            $timeError = _("The start time is not in a valid format.");
+        } elseif (isEmptyDate($date)) {
+            $timeError = _("Select a field reservation to set a starting time.");
+        } else {
+            $gp['time'] = sprintf('%s %02d:%02d:00', ShortEnDate($date), (int) $timeParts[1], (int) $timeParts[2]);
+        }
+    }
+}
+
+if (!empty($_POST['save']) && $timeError === "") {
     $backurl = SafeRedirectUrl($_POST['backurl'] ?? '', "");
-    $ok = true;
     if (empty($_POST['pseudo'])) {
         $gp['hometeam'] = $_POST['home'];
         $gp['visitorteam'] = $_POST['away'];
@@ -56,17 +78,6 @@ if (!empty($_POST['save'])) {
         $gp['scheduling_name_home'] = $_POST['home'];
         $gp['scheduling_name_visitor'] = $_POST['away'];
     }
-    $gp['reservation'] = $_POST['place'];
-
-    $res = ReservationInfo($gp['reservation']);
-    if (!empty($_POST['time'])) {
-        $gp['time'] = ToInternalTimeFormat((ShortDate($res['starttime']) . " " . $_POST['time']));
-    } else {
-        // Chris: I don't see why we want to do that
-        //		$gp['time'] = ToInternalTimeFormat($res['starttime']);
-    }
-
-
     $gp['pool'] = $_POST['pool'];
 
     if (!empty($_POST['valid'])) {
@@ -129,6 +140,9 @@ contentStart();
 //echo "<form method='post' action='" . $_SERVER[ 'PHP_SELF' ]. "'>";
 
 echo "<h2>" . _("Edit game") . "</h2>\n";
+if ($timeError !== "") {
+    echo "<p class='warning'>" . utf8entities($timeError) . "</p>";
+}
 echo "<form method='post' action='?view=admin/editgame&amp;season=$season&amp;game=$gameId'>";
 $info = GameResult($gameId);
 $pool_info = PoolInfo($info['pool']);
@@ -174,7 +188,7 @@ $places = SeasonReservations($season);
 
 foreach ($places as $row) {
     $placeLabel = ReservationPlaceText(U_($row['name']), U_($row['fieldname']));
-    if ($row['id'] == $info['reservation']) {
+    if ((int) $row['id'] === $reservationId) {
         echo "<option class='dropdown' selected='selected' value='" . utf8entities($row['id']) . "'>";
         echo utf8entities($row['reservationgroup']) . " " . utf8entities($placeLabel) . " (" . JustDate($row['starttime']) . ")";
         echo "</option>";
@@ -187,7 +201,7 @@ foreach ($places as $row) {
 echo "</select></td></tr>\n";
 
 echo "<tr><td class='infocell'>" . _("Starting time") . " (hh:mm):</td>
-<td><input class='input' id='time' name='time' value='" . DefHourFormat($info['time']) . "'/></td></tr>\n";
+<td><input class='input' id='time' name='time' value='" . utf8entities($startTime) . "'/></td></tr>\n";
 
 
 echo "<tr><td class='infocell'>" . _("Division") . ":</td><td><select class='dropdown' name='pool'>\n";

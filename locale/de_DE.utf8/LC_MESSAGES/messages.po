@@ -6281,6 +6281,10 @@ msgstr "Setzliste"
 msgid "Seeding"
 msgstr "Setzliste"
 
+#: admin/editgame.php:65
+msgid "Select a field reservation to set a starting time."
+msgstr "Wählen Sie eine Platzreservierung aus, um die Startzeit festzulegen."
+
 #: admin/eventdataexport.php:51 admin/finalstandings.php:28
 #: admin/privacyplayer.php:99 admin/privacyuser.php:100
 #: admin/seasonpoints.php:29 admin/seasonpoints.php:186
