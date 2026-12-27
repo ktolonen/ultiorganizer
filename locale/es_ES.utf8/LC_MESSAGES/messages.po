@@ -216,6 +216,10 @@ msgstr ""
 "Un empate no decide un juego de play-off: el equipo mejor sembrado avanza "
 "hasta que se corrija el resultado."
 
+#: admin/poolgames.php:29 admin/seriesgames.php:60
+msgid "A playoff template is required for this number of teams."
+msgstr "Se necesita una plantilla de playoffs para este número de equipos."
+
 #: allclubs.php:31 allclubs.php:33 allplayers.php:36 allplayers.php:38
 #: allteams.php:32 allteams.php:34
 msgid "ALL"
@@ -5859,6 +5863,10 @@ msgstr "La regla A requiere 5 o 7 jugadores por equipo."
 #: admin/serieformats.php:21
 msgid "Rule template not found"
 msgstr "No se encontró la plantilla de reglas"
+
+#: admin/addseasonpools.php:250
+msgid "Rule template"
+msgstr "Plantilla de reglas"
 
 #: menufunctions.php:392 admin/serieformats.php:10 admin/serieformats.php:37
 msgid "Rule templates"

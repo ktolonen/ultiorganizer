@@ -23,8 +23,6 @@ if ($series_id <= 0) {
     die;
 }
 
-$seriesinfo = SeriesInfo($series_id);
-
 //pool parameters
 $pp = [
     "name" => "no name",
@@ -50,19 +48,6 @@ if (!empty($_POST['clone_x'])) {
     PoolFromAnotherPool($series_id, $poolinfo['name'], $poolinfo['ordering'], $id);
 }
 
-//add
-if (!empty($_POST['add'])) {
-    $pp['name'] = !empty($_POST['name0']) ? $_POST['name0'] : "no name";
-    $pp['type'] = intval($_POST["type0"]);
-    $pp['ordering'] = !empty($_POST['ordering0']) ? $_POST['ordering0'] : "A";
-    $pp['visible'] = isset($_POST["visible0"]) ? 1 : 0;
-    $pp['continuingpool'] = isset($_POST["continuation0"]) ? 1 : 0;
-    $pp['placementpool'] = isset($_POST["placement0"]) ? 1 : 0;
-
-    $poolId = PoolFromPoolTemplate($series_id, $pp['name'], $pp['ordering'], $_POST['new_pool_template']);
-    SetPoolDetails($poolId, $pp);
-}
-
 //save
 if (!empty($_POST['save'])) {
     $pools = SeriesPools($series_id);
@@ -70,11 +55,11 @@ if (!empty($_POST['save'])) {
         $pool_id = $pool['pool_id'];
         $pool_info = PoolInfo($pool_id);
         $pp['name'] = !empty($_POST["name$pool_id"]) ? $_POST["name$pool_id"] : "no name";
-        $pp['type'] = intval($_POST["type$pool_id"]);
         $pp['ordering'] = !empty($_POST["ordering$pool_id"]) ? $_POST["ordering$pool_id"] : "A";
         // Disabled checkboxes are not submitted; for non-root playoff pools these fields
         // are disabled in the form and controlled by the root pool, so preserve existing values.
         $isPlayoffFollower = $pool_info['type'] == 2 && PoolPlayoffRoot($pool_id) != $pool_id;
+        $pp['type'] = $isPlayoffFollower ? (int) $pool_info['type'] : (int) $_POST["type$pool_id"];
         if ($isPlayoffFollower) {
             $pp['visible'] = intval($pool_info['visible']);
             $pp['continuingpool'] = intval($pool_info['continuingpool']);
@@ -98,8 +83,7 @@ $pools = SeriesPools($series_id);
 
 //common page
 pageTopHeadOpen($title);
-$setFocus = "onload=\"document.getElementById('name0').focus();\"";
-pageTopHeadClose($title, false, $setFocus);
+pageTopHeadClose($title);
 leftMenu($LAYOUT_ID);
 contentStart();
 
@@ -127,7 +111,6 @@ $html .= "<tr><th>" . _("Name") . "</th>
 			</tr>\n";
 $movestotal = 0;
 $cangenerateallgames = true;
-$last_ordering = 0;
 $is_continuation = "";
 $is_placement = "";
 $is_visible = "";
@@ -208,7 +191,8 @@ foreach ($pools as $pool) {
     $html .= "<td class='center'><input class='input' type='checkbox' name='continuation$id' $is_continuation/></td>";
     $html .= "<td><input class='input' type='checkbox' name='placement$id' $is_placement/> <span style='vertical-align:top;font-size:80%'>$placements</span></td>";
 
-    $html .= "<td><select class='dropdown' name='type$id'>\n";
+    $disabled = $is_root ? "" : " disabled='disabled'";
+    $html .= "<td><select class='dropdown' name='type$id'$disabled>\n";
 
 
     foreach ($types as $type => $value) {
@@ -272,47 +256,14 @@ foreach ($pools as $pool) {
     $html .= "</td>";
 
     $html .= "</tr>\n";
-    $last_ordering = $info['ordering'];
 }
 
-if (!$last_ordering) {
-    $last_ordering = 'A';
-} elseif (ctype_alnum($last_ordering)) {
-    $last_ordering = str_increment($last_ordering);
-}
-
-$html .=  "<tr>";
-$html .=  "<td style='padding-top:15px'><input class='input' size='20' maxlength='50' id='name0' name='name0'/></td>";
-$html .= "<td style='padding-top:15px'><input class='input' size='3' maxlength='20' name='ordering0' value='$last_ordering'/></td>";
-$html .= "<td class='center' style='padding-top:15px'><input class='input' type='checkbox' name='visible0'/></td>";
-$html .= "<td class='center' style='padding-top:15px'><input class='input' type='checkbox' name='continuation0'/></td>";
-$html .= "<td class='center' style='padding-top:15px'><input class='input' type='checkbox' name='placement0'/></td>";
-$html .= "<td style='padding-top:15px'><select class='dropdown' name='type0'>\n";
-
-foreach ($types as $type => $value) {
-    $html .=   "<option class='dropdown' value='" . utf8entities($value) . "'>" . U_($type) . "</option>";
-}
-
-$html .=  "</select></td>";
-
-$html .= "<td colspan='2' style='padding-top:15px'><select class='dropdown' name='new_pool_template'>\n";
-$templates = PoolTemplates();
-foreach ($templates as $template) {
-    if ($template['template_id'] == $seriesinfo['pool_template']) {
-        $html .= "<option class='dropdown' selected='selected' value='" . utf8entities($template['template_id']) . "'>" . utf8entities(U_($template['name'])) . "</option>";
-    } else {
-        $html .= "<option class='dropdown' value='" . utf8entities($template['template_id']) . "'>" . utf8entities(U_($template['name'])) . "</option>";
-    }
-}
-$html .=  "</select>";
-
-$html .=  " <input  style='margin-left:15px' id='add' class='button' name='add' type='submit' value='" . _("Add") . "'/>";
-$html .=  "</td></tr>\n";
 $html .= "</table>\n";
 $html .=  "<p>";
 $html .=  "<input id='save' class='button' name='save' type='submit' value='" . _("Save") . "'/> ";
 $html .=  "<input id='cancel' class='button' name='cancel' type='submit' value='" . _("Cancel") . "'/>";
 $html .=  "</p>";
+$html .= "<p><a class='button' href='?view=admin/addseasonpools&amp;series=$series_id'>" . _("Add pool") . "</a></p>";
 $html .= "<hr/>";
 $html .= "<p>";
 $html .= "<a href='?view=admin/seasonmoves&amp;series=" . $series_id . "'>" . _("Show all moves") . "</a> ";

@@ -5,8 +5,6 @@ include_once 'lib/series.functions.php';
 include_once 'lib/pool.functions.php';
 $LAYOUT_ID = ADDSEASONPOOLS;
 $html = "";
-$template = 0;
-$addmore = false;
 
 $poolId = intval($_GET["pool"] ?? 0);
 $info = $poolId ? PoolInfo($poolId) : null;
@@ -22,6 +20,22 @@ if ($info) {
         exit();
     }
 }
+$poolsUrl = "?view=admin/seasonpools&season=$season&series=$seriesId";
+$poolTypes = [
+    1 => _("Round Robin"),
+    2 => _("Playoff"),
+    3 => _("Swiss-draw"),
+    4 => _("Crossmatch"),
+];
+$isPlayoff = (int) ($info['type'] ?? 0) === 2;
+$playoffFollower = $isPlayoff && (int) PoolPlayoffRoot($poolId) !== $poolId;
+$swissRound = false;
+if ((int) ($info['type'] ?? 0) === 3) {
+    $fromPool = PoolGetMoveFrom($poolId, 1);
+    $previous = isset($fromPool['frompool']) ? PoolInfo($fromPool['frompool']) : null;
+    $swissRound = $previous && rtrim($previous['ordering'], "0..9") === rtrim($info['ordering'], "0..9");
+}
+$inheritsRoundSettings = $playoffFollower || $swissRound;
 
 //pool parameters
 $pp = [
@@ -56,23 +70,40 @@ $pp = [
 ];
 
 //process itself on submit
-if (!empty($_POST['add'])) {
-    if (!empty($_POST['name'])) {
-        $ordering = 'A';
-        if (!empty($_POST['ordering'])) {
-            $ordering = $_POST['ordering'];
+if (!$poolId) {
+    $templates = PoolTemplates();
+    $division = SeriesInfo($seriesId);
+    $template = (int) ($_POST['template'] ?? $division['pool_template'] ?? $templates[0]['template_id'] ?? 0);
+    $pp['name'] = trim($_POST['name'] ?? '');
+    $pp['type'] = (int) ($_POST['type'] ?? 1);
+    $pp['continuingpool'] = !empty($_POST['continuationserie']);
+
+    $pools = SeriesPools($seriesId);
+    $last = end($pools);
+    if ($last) {
+        $ordering = (string) (PoolInfo($last['pool_id'])['ordering'] ?? '');
+        if (ctype_alnum($ordering)) {
+            $pp['ordering'] = str_increment($ordering);
         }
-        $template = $_POST['template'];
-        $poolId = PoolFromPoolTemplate($seriesId, $_POST['name'], $ordering, $template);
-        $html .= "<p>" . _("Pool added") . ": " . utf8entities(U_($_POST['name'])) . "</p>";
-        $html .= "<hr/>";
-        $addmore = true;
-    } else {
+    }
+
+    if (!empty($_POST['add']) && $pp['name'] === '') {
         $html .= "<p class='warning'>" . _("Pool name is mandatory!") . "</p>";
+    } elseif (!empty($_POST['add']) && $templates) {
+        $type = isset($poolTypes[$pp['type']]) ? $pp['type'] : 1;
+        $added = PoolFromPoolTemplate($seriesId, $pp['name'], $pp['ordering'], $template, [
+            'type' => $type,
+            'continuingpool' => $pp['continuingpool'],
+        ]);
+        if ($added) {
+            header("Location: ?view=admin/addseasonpools&pool=$added&created=1", true, 303);
+            exit();
+        }
+        $html .= "<p class='warning'>" . _("Rule template not found") . "</p>";
     }
 }
 
-if (!empty($_POST['save'])) {
+if ($poolId && !empty($_POST['save'])) {
     $pp += PoolPlayingFormat($_POST);
     $pp['name'] = $_POST['name'];
     $pp['series'] = $seriesId;
@@ -90,7 +121,7 @@ if (!empty($_POST['save'])) {
     $pp['timeoutsovertime'] = intval($_POST['timeoutsOnOvertime']);
     $pp['timeoutstimecap'] = intval($_POST['timeoutsOnOvertime']);
     $pp['betweenpointslen'] = intval($_POST['timebetweenPoints']);
-    $pp['type'] = intval($_POST['type']);
+    $pp['type'] = $playoffFollower ? (int) $info['type'] : intval($_POST['type']);
     if (empty($_POST['playoff_template'])) {
         $pp['playoff_template'] = null;
     } else {
@@ -103,11 +134,7 @@ if (!empty($_POST['save'])) {
     $pp['forfeitscore'] = intval($_POST['forfeitscore']);
     $pp['forfeitagainst'] = intval($_POST['forfeitagainst']);
 
-    if (!empty($_POST['visible'])) {
-        $pp['visible'] = 1;
-    } else {
-        $pp['visible'] = 0;
-    }
+    $pp['visible'] = $inheritsRoundSettings ? (int) $info['visible'] : (int) !empty($_POST['visible']);
 
     if (!empty($_POST['played'])) {
         $pp['played'] = 1;
@@ -115,11 +142,7 @@ if (!empty($_POST['save'])) {
         $pp['played'] = 0;
     }
 
-    if (!empty($_POST['continuationserie'])) {
-        $pp['continuingpool'] = 1;
-    } else {
-        $pp['continuingpool'] = 0;
-    }
+    $pp['continuingpool'] = $inheritsRoundSettings ? (int) $info['continuingpool'] : (int) !empty($_POST['continuationserie']);
 
     if (!empty($_POST['placementpool'])) {
         $pp['placementpool'] = 1;
@@ -137,8 +160,11 @@ if (!empty($_POST['save'])) {
         $html .= "<p class='warning'>" . _("Rule A requires 5 or 7 players per side.") . "</p>";
     } else {
         SetPoolDetails($poolId, $pp, $comment);
-        session_write_close();
-        header("location:?view=admin/seasonpools&season=$season");
+        if ($isPlayoff && !$playoffFollower && (int) $info['visible'] !== $pp['visible']) {
+            SetPoolFollowersVisibility($poolId, $pp['visible']);
+        }
+        header("Location: $poolsUrl", true, 303);
+        exit();
     }
 }
 if ($poolId) {
@@ -205,41 +231,46 @@ contentStart();
 
 echo $html;
 
-//if poolId is empty, then add new pool
-if (!$poolId || $addmore) {
+if (!$poolId) {
     echo "<h2>" . _("Add pool") . "</h2>\n";
-    echo "<form method='post' action='?view=admin/addseasonpools&amp;season=$season&amp;series=$seriesId'>";
-    echo "<table cellpadding='2'>
-			<tr>
-			<td class='infocell'>" . _("Name") . ":</td>
-			<td>" . TranslatedField("name", $pp['name']) . "</td>
-			</tr>\n";
-    echo "<tr>
-			<td class='infocell'>" . _("Order") . " (A,B,C,D ...):</td>
-			<td><input class='input' id='ordering' name='ordering' value='" . utf8entities($pp['ordering']) . "'/></td>
-		</tr>\n";
-    echo "<tr>
-			<td class='infocell'>" . _("Template") . ":</td>
-			<td><select class='dropdown' name='template'>";
-
-    $templates = PoolTemplates();
-
-    foreach ($templates as $row) {
-        if ($template == $row['template_id']) {
-            echo "<option class='dropdown' selected='selected' value='" . utf8entities($row['template_id']) . "'>" . utf8entities($row['name']) . "</option>";
-        } else {
-            echo "<option class='dropdown' value='" . utf8entities($row['template_id']) . "'>" . utf8entities($row['name']) . "</option>";
-        }
+    if (!$templates) {
+        echo "<p class='warning'>" . _("No rule templates available.") . " <a href='?view=admin/serieformats'>"
+            . _("Rule templates") . "</a></p>";
     }
-    echo "</select></td>
-		</tr>";
-
-    echo "</table>
-		  <p><input class='button' name='add' type='submit' value='" . _("Add") . "'/>
-		  <input class='button' type='button' name='back'  value='" . _("Return") . "' onclick=\"window.location.href='?view=admin/seasonpools&amp;season=$season'\"/></p>
-		  </form>";
+    echo "<form method='post' action='?view=admin/addseasonpools&amp;series=$seriesId'>";
+    echo "<table cellpadding='2'>";
+    echo "<tr><td class='infocell'>" . _("Name") . ":</td><td>" . TranslatedField("name", $pp['name']) . "</td></tr>";
+    echo "<tr><td class='infocell'><label for='type'>" . _("Type") . "</label>:</td>";
+    echo "<td><select class='dropdown' id='type' name='type'>";
+    foreach ($poolTypes as $type => $label) {
+        $selected = $pp['type'] === $type ? " selected='selected'" : "";
+        echo "<option value='$type'$selected>" . utf8entities($label) . "</option>";
+    }
+    echo "</select></td></tr>";
+    echo "<tr><td class='infocell'><label for='template'>" . _("Rule template") . "</label>:</td>";
+    echo "<td><select class='dropdown' id='template' name='template'>";
+    foreach ($templates as $row) {
+        $id = (int) $row['template_id'];
+        $selected = $template === $id ? " selected='selected'" : "";
+        echo "<option value='$id'$selected>" . utf8entities(U_($row['name'])) . "</option>";
+    }
+    echo "</select></td></tr>";
+    $checked = $pp['continuingpool'] ? " checked='checked'" : "";
+    echo "<tr><td class='infocell'><label for='continuationserie'>" . _("Continuing pool") . "</label>:</td>";
+    echo "<td><input class='input' type='checkbox' id='continuationserie' name='continuationserie'$checked/></td></tr>";
+    echo "</table>";
+    $disabled = $templates ? "" : " disabled='disabled'";
+    echo "<p><input class='button' name='add' type='submit' value='" . _("Add") . "'$disabled/> ";
+    echo "<a href='" . utf8entities($poolsUrl) . "'>" . _("Return") . "</a></p></form>";
 } else {
     echo "<h2>" . _("Edit pool") . ":</h2>\n";
+    if (!empty($_GET['created'])) {
+        echo "<p>" . _("Pool added") . ": " . utf8entities(U_($pp['name'])) . "</p>";
+        $nextView = $pp['continuingpool'] ? 'poolmoves' : 'serieteams';
+        $nextLabel = $pp['continuingpool'] ? _("Manage moves") : _("Select teams");
+        echo "<p><a href='?view=admin/$nextView&amp;season=$season&amp;series=$seriesId&amp;pool=$poolId'>"
+            . $nextLabel . "</a></p>";
+    }
     echo "<form method='post' action='?view=admin/addseasonpools&amp;pool=$poolId&amp;season=$season'>";
 
     echo "<table cellpadding='2'>
@@ -261,33 +292,13 @@ if (!$poolId || $addmore) {
             <td></td></tr>";
 */
 
-    echo "<tr><td class='infocell'>" . _("Type") . ":</td><td>";
-
-    echo "<select class='dropdown' name='type'>";
-    if ($pp['type'] == "1") {
-        echo "<option class='dropdown' selected='selected' value='1'>" . _("Round Robin") . "</option>";
-    } else {
-        echo "<option class='dropdown' value='1'>" . _("Division") . "</option>";
+    echo "<tr><td class='infocell'><label for='type'>" . _("Type") . "</label>:</td><td>";
+    $disabled = $playoffFollower ? " disabled='disabled'" : "";
+    echo "<select class='dropdown' id='type' name='type'$disabled>";
+    foreach ($poolTypes as $type => $label) {
+        $selected = (int) $pp['type'] === $type ? " selected='selected'" : "";
+        echo "<option value='$type'$selected>" . utf8entities($label) . "</option>";
     }
-
-    if ($pp['type'] == "2") {
-        echo "<option class='dropdown' selected='selected' value='2'>" . _("Playoff") . "</option>";
-    } else {
-        echo "<option class='dropdown' value='2'>" . _("Playoff") . "</option>";
-    }
-
-    if ($pp['type'] == "3") {
-        echo "<option class='dropdown' selected='selected' value='3'>" . _("Swiss-draw") . "</option>";
-    } else {
-        echo "<option class='dropdown' value='3'>" . _("Swiss-draw") . "</option>";
-    }
-
-    if ($pp['type'] == "4") {
-        echo "<option class='dropdown' selected='selected' value='4'>" . _("Crossmatch") . "</option>";
-    } else {
-        echo "<option class='dropdown' value='4'>" . _("Crossmatch") . "</option>";
-    }
-
     echo "</select></td></tr>";
     echo "<tr><td class='infocell'><label for='playoff_template'>" . _("Special playoff template") . "</label>:</td>
 		<td><input class='input' id='playoff_template' name='playoff_template' value='" . utf8entities($pp['playoff_template']) . "'/></td></tr>";
@@ -317,19 +328,9 @@ if (!$poolId || $addmore) {
 
     echo "<tr><td class='infocell'>" . _("Visible") . ":</td>";
 
-    $frompool = PoolGetMoveFrom($info['pool_id'], 1);
-    $frompoolValue = isset($frompool['frompool']) ? $frompool['frompool'] : 0;
-    $frompoolinfo = PoolInfo($frompoolValue);
-    // CS: Sometimes you want to change the visibility setting in Swissdraw
-    if (isset($frompoolinfo['ordering']) && rtrim($frompoolinfo['ordering'], "0..9") == rtrim($pp['ordering'], "0..9")) { // Playoff or Swissdraw
-        echo "<td><input class='input' disabled='disabled' type='checkbox' id='visible' name='visible'/></td>";
-    } else {
-        if (intval($pp['visible'])) {
-            echo "<td><input class='input' type='checkbox' id='visible' name='visible' checked='checked'/></td>";
-        } else {
-            echo "<td><input class='input' type='checkbox' id='visible' name='visible' /></td>";
-        }
-    }
+    $disabled = $inheritsRoundSettings ? " disabled='disabled'" : "";
+    $checked = !empty($pp['visible']) ? " checked='checked'" : "";
+    echo "<td><input class='input' type='checkbox' id='visible' name='visible'$checked$disabled/></td>";
     echo "<td></td></tr>";
 
     echo "<tr><td class='infocell'>" . _("Played") . ":</td>";
@@ -342,15 +343,8 @@ if (!$poolId || $addmore) {
 
 
     echo "<tr><td class='infocell'>" . _("Continuing pool") . ":</td>";
-    if (isset($frompoolinfo['ordering']) && rtrim($frompoolinfo['ordering'], "0..9") == rtrim($pp['ordering'], "0..9")) { // Playoff or Swissdraw
-        echo "<td><input class='input' disabled='disabled' type='checkbox' id='continuationserie' name='continuationserie' checked='checked'/></td>";
-    } else {
-        if (intval($pp['continuingpool'])) {
-            echo "<td><input class='input' type='checkbox' id='continuationserie' name='continuationserie' checked='checked'/></td>";
-        } else {
-            echo "<td><input class='input' type='checkbox' id='continuationserie' name='continuationserie' /></td>";
-        }
-    }
+    $checked = !empty($pp['continuingpool']) ? " checked='checked'" : "";
+    echo "<td><input class='input' type='checkbox' id='continuationserie' name='continuationserie'$checked$disabled/></td>";
     echo "<td></td></tr>";
 
 
@@ -559,7 +553,7 @@ if (!$poolId || $addmore) {
     echo "</table>";
 
     echo "<p><input class='button' name='save' type='submit' value='" . _("Save") . "'/>";
-    echo "<input class='button' type='button' name='back'  value='" . _("Return") . "' onclick=\"window.location.href='?view=admin/seasonpools&amp;season=$season'\"/></p>";
+    echo " <a href='" . utf8entities($poolsUrl) . "'>" . _("Return") . "</a></p>";
     echo "</form>\n";
 }
 echo TranslationScript("name");

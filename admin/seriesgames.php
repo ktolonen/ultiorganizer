@@ -54,6 +54,12 @@ if (!empty($_POST['generate'])) {
 
     foreach ($pools as $pool) {
         if ($pool['type'] == 2) {
+            if ((int) PoolPlayoffRoot($pool['pool_id']) === (int) $pool['pool_id']
+                && PlayoffGenerationTemplate(PoolInfo($pool['pool_id']))['needsTemplate']) {
+                $html .= "<p class='warning'>" . utf8entities(U_($pool['name'])) . " &ndash; "
+                    . _("A playoff template is required for this number of teams.") . "</p>";
+                continue;
+            }
             GeneratePlayoffGames((int) $pool['pool_id'], (int) $matches);
             continue;
         }
@@ -72,8 +78,10 @@ if (!empty($_POST['generate'])) {
             GenerateGames($pool['pool_id'], $rounds, true, false, $homeresp);
         }
     }
-    session_write_close();
-    header("location:?view=admin/seasonpools&season=$season");
+    if ($html === "") {
+        header("location:?view=admin/seasonpools&season=$season&series=$seriesId", true, 303);
+        exit();
+    }
 }
 
 //common page

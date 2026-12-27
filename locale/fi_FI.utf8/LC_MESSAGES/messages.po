@@ -207,6 +207,10 @@ msgstr ""
 "Tasapeli ei ratkaise pudotuspeliä: paremmin sijoitettu joukkue etenee, "
 "kunnes tulos on korjattu."
 
+#: admin/poolgames.php:29 admin/seriesgames.php:60
+msgid "A playoff template is required for this number of teams."
+msgstr "Tälle joukkuemäärälle tarvitaan playoff-pohja."
+
 #: allclubs.php:31 allclubs.php:33 allplayers.php:36 allplayers.php:38
 #: allteams.php:32 allteams.php:34
 msgid "ALL"
@@ -5811,6 +5815,10 @@ msgstr "Sääntö A edellyttää 5:tä tai 7:ää pelaajaa kentällä joukkuetta
 #: admin/serieformats.php:21
 msgid "Rule template not found"
 msgstr "Sääntöpohjaa ei löydy"
+
+#: admin/addseasonpools.php:250
+msgid "Rule template"
+msgstr "Sääntöpohja"
 
 #: menufunctions.php:392 admin/serieformats.php:10 admin/serieformats.php:37
 msgid "Rule templates"
