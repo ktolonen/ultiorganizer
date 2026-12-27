@@ -76,6 +76,9 @@ foreach ($places as $placeGameStr) {
                 $errorResponse .= "<p>" . sprintf(_("Game %s belongs to another event and was left unchanged."), utf8entities(GameName($gameInfo))) . "</p>";
                 continue;
             }
+            if (!hasEditGamesRight($gameInfo['series'])) {
+                continue;
+            }
             $season = $gameInfo['season'];
             $time = $firstStart + (60 * (int) $gameArr[1]);
             if (!empty($gameInfo['gametimeslot'])) {
@@ -93,6 +96,9 @@ foreach ($places as $placeGameStr) {
         for ($i = 1; $i < count($games); $i++) {
             $gameArr = explode("/", $games[$i]);
             $gameInfo = GameInfo($gameArr[0]);
+            if (!hasEditGamesRight($gameInfo['series'])) {
+                continue;
+            }
             $season = $gameInfo['season'];
             UnScheduleGame($gameArr[0]);
         }
