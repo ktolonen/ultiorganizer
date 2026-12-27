@@ -1684,7 +1684,7 @@ function PoolPickColor($seriesId, $poolId, $randomize = false)
  * @param int $poolTemplateId - Pool template
  * @return int id of the created pool.
  */
-function PoolFromPoolTemplate($seriesId, $name, $ordering, $poolTemplateId)
+function PoolFromPoolTemplate($seriesId, $name, $ordering, $poolTemplateId, array $settings = [])
 {
     $seriesinfo = SeriesInfo($seriesId);
     if (hasEditSeasonSeriesRight($seriesinfo['season'])) {
@@ -1693,10 +1693,12 @@ function PoolFromPoolTemplate($seriesId, $name, $ordering, $poolTemplateId)
             (type, timeoutlen, halftime, winningscore, drawsallowed, timecap, scorecap, addscore, halftimescore, timeouts,
             timeoutsper, timeoutsovertime, timeoutstimecap,betweenpointslen, continuingpool, forfeitagainst, forfeitscore, visible, played,
             mvgames, ordering, teams, timeslot, name, series, players_per_side, mixed_ratio_rule, majority_pull)
-            SELECT type, timeoutlen, halftime, winningscore, drawsallowed, timecap, scorecap, addscore, halftimescore, timeouts,
-            timeoutsper, timeoutsovertime, timeoutstimecap,betweenpointslen, continuingpool, forfeitagainst, forfeitscore, 0, 0,
+            SELECT COALESCE(NULLIF(%d, 0), type), timeoutlen, halftime, winningscore, drawsallowed, timecap, scorecap, addscore, halftimescore, timeouts,
+            timeoutsper, timeoutsovertime, timeoutstimecap,betweenpointslen, COALESCE(NULLIF(%d, -1), continuingpool), forfeitagainst, forfeitscore, 0, 0,
             mvgames, '%s', teams, timeslot, '%s', %d, players_per_side, mixed_ratio_rule, majority_pull
             FROM uo_pooltemplate WHERE template_id=%d",
+            (int) ($settings['type'] ?? 0),
+            (int) ($settings['continuingpool'] ?? -1),
             DBEscapeString($ordering),
             DBEscapeString($name),
             (int) $seriesId,
@@ -1704,6 +1706,9 @@ function PoolFromPoolTemplate($seriesId, $name, $ordering, $poolTemplateId)
         );
 
         $newId = DBQueryInsert($query);
+        if (!$newId) {
+            return 0;
+        }
         $color = PoolPickColor($seriesId, $newId);
         $query = "UPDATE uo_pool SET color='" . $color . "' WHERE pool_id=" . $newId;
 
@@ -2657,17 +2662,27 @@ function PoolAddGame($poolId, $home, $away, $psudoteams = false, $homeresp = fal
 }
 
 
+function PlayoffGenerationEntrants($poolId): array
+{
+    $entrants = PoolTeams($poolId, 'seed');
+    $occupied = array_fill_keys(array_column($entrants, 'Rank'), true);
+    foreach (PoolMovingsToPool($poolId) as $move) {
+        if ($move['scheduling_id'] !== null && !isset($occupied[$move['torank']])) {
+            $entrants[] = [
+                'Rank' => $move['torank'],
+                'name' => $move['sname'],
+                'scheduling_id' => $move['scheduling_id'],
+            ];
+        }
+    }
+    usort($entrants, static fn($a, $b) => (int) $a['Rank'] <=> (int) $b['Rank']);
+    return $entrants;
+}
+
 /** Resolve the entrants and template used to generate a playoff's rounds. */
 function PlayoffGenerationTemplate(array $poolInfo): array
 {
-    $poolId = $poolInfo['pool_id'];
-    $entrants = PoolTeams($poolId, 'seed');
-    if (!$entrants) {
-        $entrants = array_values(array_filter(
-            PoolSchedulingTeams($poolId),
-            static fn($team) => $team['scheduling_id'] !== null,
-        ));
-    }
+    $entrants = PlayoffGenerationEntrants($poolInfo['pool_id']);
 
     $teams = count($entrants);
     $rounds = 0;
@@ -2677,10 +2692,17 @@ function PlayoffGenerationTemplate(array $poolInfo): array
         $rounds++;
     }
 
+    $layout = PlayoffLayout($teams, $rounds, $poolInfo['playoff_template']);
+    $moves = PlayoffTemplateMoves($layout['html'], $rounds);
+    // The fallback splits the even part of the draw in half each round.
+    // Every slice must contain complete pairs before it can be split again.
+    $balanced = $rounds < 2 || ($teams - ($teams % 2)) % (2 ** ($rounds - 1)) === 0;
     return [
         'entrants' => $entrants,
         'rounds' => $rounds,
-    ] + PlayoffLayout($teams, $rounds, $poolInfo['playoff_template']);
+        'moves' => $moves,
+        'needsTemplate' => !$moves && !$balanced,
+    ] + $layout;
 }
 
 /** Read the movement rows from a rendered JSON or legacy HTML template. */
@@ -2733,10 +2755,10 @@ function GeneratePlayoffPools($poolId, $generate = true)
         $rounds = $layout['rounds'];
         $nextRound = count($pools) + 1;
         $prevpoolId = $previous['pool_id'];
-        if ($nextRound >= $rounds || PoolMovingsFromPool($prevpoolId)) {
+        if ($nextRound >= $rounds || $layout['needsTemplate'] || PoolMovingsFromPool($prevpoolId)) {
             return $pools;
         }
-        $moves = PlayoffTemplateMoves($layout['html'], $rounds);
+        $moves = $layout['moves'];
         $specialmoves = $moves !== [];
 
         $poolInfo['specialmoves'] = $specialmoves;
@@ -2849,6 +2871,9 @@ function GeneratePlayoffPools($poolId, $generate = true)
 /** Whether the playoff has fixtures or follower rounds still to generate. */
 function CanGeneratePlayoffGames(int $poolId): bool
 {
+    if ((int) PoolPlayoffRoot($poolId) === $poolId && PlayoffGenerationTemplate(PoolInfo($poolId))['needsTemplate']) {
+        return false;
+    }
     if (CanGenerateGames($poolId)) {
         return true;
     }
@@ -2874,6 +2899,10 @@ function GeneratePlayoffGames(int $poolId, int $rounds, bool $homeresp = false):
     DBTransactionBegin();
     try {
         DBQueryToValueUncached("SELECT pool_id FROM uo_pool WHERE pool_id=$rootId FOR UPDATE");
+        if ($rootId === $poolId && PlayoffGenerationTemplate($pool)['needsTemplate']) {
+            DBTransactionCommit();
+            return false;
+        }
         $generated = CanGenerateGames($poolId);
         if ($generated) {
             GenerateGames($poolId, $rounds, true, false, $homeresp);
@@ -2910,36 +2939,44 @@ function GenerateGames($poolId, $rounds = 1, $generate = true, $nomutual = false
         if (CanGenerateGames($poolId)) {
 
             $pseudoteams = false;
-
             $poolInfo = PoolInfo($poolId);
-            $query = sprintf(
-                "SELECT team.team_id from uo_team_pool as tp left join uo_team team
-                on (tp.team = team.team_id) WHERE tp.pool=%d ORDER BY tp.rank",
-                (int) $poolId,
-            );
-            $result = DBQuery($query);
-
-            if (mysqli_num_rows($result) == 0) {
-                $pseudoteams = true;
+            $poolType = (int) $poolInfo['type'];
+            if ($poolType === 2) {
+                $entrants = PlayoffGenerationEntrants($poolId);
+                $teams = array_keys($entrants);
+                $schedulingCount = count(array_column($entrants, 'scheduling_id'));
+                $pseudoteams = $schedulingCount > 0 && $schedulingCount === count($entrants);
+                $mixed = $schedulingCount > 0 && !$pseudoteams;
+            } else {
                 $query = sprintf(
-                    "SELECT pt.scheduling_id AS team_id from uo_scheduling_name pt
-                    LEFT JOIN uo_moveteams mt ON(pt.scheduling_id = mt.scheduling_id)
-                    WHERE mt.topool=%d ORDER BY mt.torank",
+                    "SELECT team.team_id from uo_team_pool as tp left join uo_team team
+                    on (tp.team = team.team_id) WHERE tp.pool=%d ORDER BY tp.rank",
                     (int) $poolId,
                 );
                 $result = DBQuery($query);
-            }
 
-            $teams = [];
-            while ($row = mysqli_fetch_row($result)) {
-                $teams[] = $row[0];
+                if (mysqli_num_rows($result) == 0) {
+                    $pseudoteams = true;
+                    $query = sprintf(
+                        "SELECT pt.scheduling_id AS team_id from uo_scheduling_name pt
+                        LEFT JOIN uo_moveteams mt ON(pt.scheduling_id = mt.scheduling_id)
+                        WHERE mt.topool=%d ORDER BY mt.torank",
+                        (int) $poolId,
+                    );
+                    $result = DBQuery($query);
+                }
+
+                $teams = [];
+                while ($row = mysqli_fetch_row($result)) {
+                    $teams[] = $row[0];
+                }
             }
 
             $games = [];
             $homeTeamMode = isset($poolInfo['season']) ? (int) SeasonHomeTeamMode($poolInfo['season']) : 0;
 
             // Pool type 1 = round robin.
-            if ($poolInfo['type'] == 1) {
+            if ($poolType === 1) {
                 for ($r = 0; $r < $rounds; $r++) {
                     for ($i = 0; $i < count($teams); $i++) {
                         $skipped = 0;
@@ -2969,19 +3006,27 @@ function GenerateGames($poolId, $rounds = 1, $generate = true, $nomutual = false
                     }
                 }
                 // Pool type 2 = playoff.
-            } elseif ($poolInfo['type'] == 2) {
+            } elseif ($poolType === 2) {
                 for ($r = 0; $r < $rounds; $r++) {
                     for ($i = 0; $i < count($teams); $i += 2) {
 
                         //support for odd numbers of team
                         if ($i + 1 < count($teams)) {
                             $game = ResolveGeneratedGameHomeAway($poolInfo['type'], $homeTeamMode, $teams[$i], $teams[$i + 1], $r);
+                            $home = $entrants[$game['home']];
+                            $away = $entrants[$game['away']];
+                            $game['home'] = (int) ($home['scheduling_id'] ?? $home['team_id']);
+                            $game['away'] = (int) ($away['scheduling_id'] ?? $away['team_id']);
+                            if ($mixed) {
+                                $game['homeScheduling'] = isset($home['scheduling_id']);
+                                $game['awayScheduling'] = isset($away['scheduling_id']);
+                            }
                             $games[] = $game;
                         }
                     }
                 }
                 // Pool type 3 = Swiss draw.
-            } elseif ($poolInfo['type'] == 3) {
+            } elseif ($poolType === 3) {
                 if (count($teams) % 2 == 1) {
                     $games[] = false;
                 } else {
@@ -3002,7 +3047,7 @@ function GenerateGames($poolId, $rounds = 1, $generate = true, $nomutual = false
                     }
                 }
                 // Pool type 4 = crossmatch.
-            } elseif ($poolInfo['type'] == 4) {
+            } elseif ($poolType === 4) {
                 for ($r = 0; $r < $rounds; $r++) {
                     for ($i = 0; $i < count($teams); $i += 2) {
 
@@ -3017,41 +3062,14 @@ function GenerateGames($poolId, $rounds = 1, $generate = true, $nomutual = false
 
             if ($generate) {
                 foreach ($games as $game) {
-                    if ($homeresp) {
-                        if ($pseudoteams) {
-                            $query = sprintf(
-                                "INSERT INTO uo_game (scheduling_name_home, scheduling_name_visitor, valid, respteam)
-                                    values (%d, %d, 1, %d)",
-                                (int) $game['home'],
-                                (int) $game['away'],
-                                (int) $game['home'],
-                            );
-                        } else {
-                            $query = sprintf(
-                                "INSERT INTO uo_game (hometeam, visitorteam, valid, respteam)
-                                    values (%d, %d, 1, %d)",
-                                (int) $game['home'],
-                                (int) $game['away'],
-                                (int) $game['home'],
-                            );
-                        }
-                    } else {
-                        if ($pseudoteams) {
-                            $query = sprintf(
-                                "INSERT INTO uo_game (scheduling_name_home, scheduling_name_visitor, valid)
-                                    values (%d, %d, 1)",
-                                (int) $game['home'],
-                                (int) $game['away'],
-                            );
-                        } else {
-                            $query = sprintf(
-                                "INSERT INTO uo_game (hometeam, visitorteam, valid)
-                                    values (%d, %d, 1)",
-                                (int) $game['home'],
-                                (int) $game['away'],
-                            );
-                        }
-                    }
+                    $homeColumn = ($game['homeScheduling'] ?? $pseudoteams) ? 'scheduling_name_home' : 'hometeam';
+                    $awayColumn = ($game['awayScheduling'] ?? $pseudoteams) ? 'scheduling_name_visitor' : 'visitorteam';
+                    $query = sprintf(
+                        "INSERT INTO uo_game ($homeColumn, $awayColumn, valid, respteam) VALUES (%d, %d, 1, %s)",
+                        (int) $game['home'],
+                        (int) $game['away'],
+                        $homeresp ? (string) (int) $game['home'] : 'NULL',
+                    );
                     $gameId = DBQueryInsert($query);
                     $query = sprintf(
                         "INSERT INTO uo_game_pool (game, pool, timetable) VALUES (%d, %d, 1)",

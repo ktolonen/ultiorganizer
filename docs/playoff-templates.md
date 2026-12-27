@@ -75,6 +75,11 @@ moves. Save and reopen the editor to refresh the preview. For generated
 rounds, the preview uses the **Pool standings** layout, including historical
 variants that match the saved moves or completed games.
 
+Playoff generation orders directly seeded teams and incoming qualifiers by
+their pool slots. A team already in a reserved slot takes that slot's place.
+Some sizes, such as ten teams, cannot use the default round splits. Supply a
+matching template with movement rules before generating those brackets.
+
 A JSON layout can name a sibling JSON layout in `historicalVariant`.
 For display, the variant must have the same size and round count. The
 renderer compares its advancement permutations with the saved moves in

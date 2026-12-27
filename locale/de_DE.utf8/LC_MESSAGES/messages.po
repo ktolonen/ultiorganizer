@@ -211,6 +211,10 @@ msgstr ""
 "Ein Unentschieden entscheidet ein K.O.-Spiel nicht: Das höher gesetzte Team "
 "kommt weiter, bis das Ergebnis korrigiert wird."
 
+#: admin/poolgames.php:29 admin/seriesgames.php:60
+msgid "A playoff template is required for this number of teams."
+msgstr "Für diese Anzahl von Teams ist eine Playoff-Vorlage erforderlich."
+
 #: allclubs.php:31 allclubs.php:33 allplayers.php:36 allplayers.php:38
 #: allteams.php:32 allteams.php:34
 msgid "ALL"
@@ -5848,6 +5852,10 @@ msgstr "Regel A erfordert 5 oder 7 Spielende pro Team."
 #: admin/serieformats.php:21
 msgid "Rule template not found"
 msgstr "Regel-Vorlage nicht gefunden"
+
+#: admin/addseasonpools.php:250
+msgid "Rule template"
+msgstr "Regel-Vorlage"
 
 #: menufunctions.php:392 admin/serieformats.php:10 admin/serieformats.php:37
 msgid "Rule templates"

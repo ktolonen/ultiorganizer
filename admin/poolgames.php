@@ -21,9 +21,12 @@ if (!$poolInfo) {
 $rounds = 1;
 $title = utf8entities(U_(PoolSeriesName($poolId)) . ", " . U_(PoolName($poolId))) . ": " . _("Games");
 $usepseudoteams = PseudoTeamsOnly($poolId);
+$needsPlayoffTemplate = (int) $poolInfo['type'] === 2
+    && (int) PoolPlayoffRoot($poolId) === $poolId
+    && PlayoffGenerationTemplate($poolInfo)['needsTemplate'];
 $generatedgames = [];
 $nomutual = 0;
-$html = "";
+$html = $needsPlayoffTemplate ? "<p class='warning'>" . _("A playoff template is required for this number of teams.") . "</p>" : "";
 
 //common page
 pageTopHeadOpen($title);
@@ -86,11 +89,9 @@ if (!empty($_POST['remove_x'])) {
         $generatedpools = GeneratePlayoffPools($poolId, false);
         $fakegames .= "<p><b>" . utf8entities($poolInfo['name']) . "</b></p>";
         foreach ($generatedgames as $game) {
-            if ($usepseudoteams) {
-                $fakegames .= "<p>" . utf8entities(TeamPseudoName($game['home'])) . " - " . utf8entities(TeamPseudoName($game['away'])) . "</p>";
-            } else {
-                $fakegames .= "<p>" . utf8entities(TeamName($game['home'])) . " - " . utf8entities(TeamName($game['away'])) . "</p>";
-            }
+            $home = ($game['homeScheduling'] ?? $usepseudoteams) ? TeamPseudoName($game['home']) : TeamName($game['home']);
+            $away = ($game['awayScheduling'] ?? $usepseudoteams) ? TeamPseudoName($game['away']) : TeamName($game['away']);
+            $fakegames .= "<p>" . utf8entities($home) . " - " . utf8entities($away) . "</p>";
         }
         foreach ($generatedpools as $gpool) {
             $fakegames .= "<p><b>" . utf8entities($gpool['name']) . "</b></p>";
@@ -105,10 +106,9 @@ if (!empty($_POST['remove_x'])) {
         }
     } elseif ($poolInfo['type'] == 3) {
         // Swiss-draw:
-        if ($generatedgames[0] == false) {
+        if (($generatedgames[0] ?? null) === false) {
             $fakegames .= "<p>The number of teams in a Swiss-draw pool should be even. Please add or remove a team.</p>";
         } else {
-            $generatedpools = GenerateSwissdrawPools($poolId, $rounds, false);
             $fakegames .= "<p><b>" . utf8entities($poolInfo['name']) . "</b></p>";
             foreach ($generatedgames as $game) {
                 if ($usepseudoteams) {
@@ -118,10 +118,8 @@ if (!empty($_POST['remove_x'])) {
                 }
             }
             if ($rounds > 2) {
-                $generatedgames = GenerateGames($poolId, $rounds, false);
                 $fakegames .= "<p><b> and " . ($rounds - 1) . " extra Swissdraw pools with " . count($generatedgames) . " games each</b></p>";
-            } elseif ($rounds = 2) {
-                $generatedgames = GenerateGames($poolId, $rounds, false);
+            } elseif ((int) $rounds === 2) {
                 $fakegames .= "<p><b> and " . ($rounds - 1) . " extra Swissdraw pool with " . count($generatedgames) . " games each</b></p>";
             }
         }
@@ -141,7 +139,7 @@ if (!empty($_POST['remove_x'])) {
     $homeresp = isset($_POST["homeresp"]);
     $nomutual = isset($_POST["nomutual"]);
     if ($poolInfo['type'] == 2) {
-        if (!GeneratePlayoffGames($poolId, (int) $rounds, $homeresp)) {
+        if (!$needsPlayoffTemplate && !GeneratePlayoffGames($poolId, (int) $rounds, $homeresp)) {
             $html .= "<p class='warning'>" . _("Games already exist.") . "</p>";
         }
     } elseif (CanGenerateGames($poolId)) {

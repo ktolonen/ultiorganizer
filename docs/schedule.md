@@ -65,6 +65,8 @@ Info-cell logic:
 
 ## Scheduling Workflow
 
+Create pools from the division's **Pools** page. **Add pool** preselects the division's rule template and assigns the next pool order. After saving, use **Select teams** for directly seeded teams or **Manage moves** for a continuing pool. The pool editor holds visibility, placement, and rule overrides.
+
 Reservations are created and edited through `admin/addreservation.php` with `AddReservation()` and `SetReservation()`. Relevant fields are season, location, field name, reservation group, start time, and end time. Field input supports comma-separated fields and numeric ranges, so adding multiple fields creates multiple `uo_reservation` rows.
 
 `admin/poolgames.php` is the admin hub for generating games, previewing pairings, manually adding games, listing scheduled games by reservation, listing unscheduled games, listing moved games, and linking into drag-and-drop scheduling and manual editing. The main helpers here are `GenerateGames()`, `PoolAddGame()`, `PoolGames()`, `PoolGamesNotScheduled()`, and `PoolMovedGames()`.
