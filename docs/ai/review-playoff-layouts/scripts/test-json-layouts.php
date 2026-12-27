@@ -15,27 +15,27 @@ if (!str_starts_with(RenderPlayoffTemplate($base), "<!-- corresponding moves:\n1
     throw new RuntimeException('Movement data did not reach the pool-generation comment contract.');
 }
 
-$legacyFive = json_decode(
-    file_get_contents($root . '/cust/default/layouts/5_teams_2_rounds_top_seed_bye.json'),
+$byeFive = json_decode(
+    file_get_contents($root . '/cust/default/layouts/5_teams_2_rounds.json'),
     true,
     32,
     JSON_THROW_ON_ERROR,
 );
-if (!str_starts_with(RenderPlayoffTemplate($legacyFive), "<!-- corresponding moves:\n1 5 2 3 4\n1 2 3 4 5\n-->")) {
+if (!str_starts_with(RenderPlayoffTemplate($byeFive), "<!-- corresponding moves:\n1 5 2 3 4\n1 2 3 4 5\n-->")) {
     throw new RuntimeException('The first-place-bye layout must route the final entrants in slot order.');
 }
 
 define('CUSTOMIZATIONS', 'default');
 $include_prefix = $root . '/';
 $standard = PlayoffTemplate(5, 2);
-$historic = RenderPlayoffTemplate($legacyFive);
+$legacy = PlayoffTemplate(5, 2, '5_teams_2_rounds_legacy');
 $layout = PlayoffLayout(5, 2, '', true);
 $selected = PlayoffLayout(5, 2, '5_teams_2_rounds_top_seed_bye', true);
-if ($standard === '' || $standard === $historic || $layout['html'] !== $standard
-    || $layout['variant'] !== $historic || $layout['moves'] !== $legacyFive['moves']
-    || $selected['html'] !== $historic || $selected['moves'] !== $layout['moves']
-    || PlayoffTemplate(5, 2, '5_teams_2_rounds_top_seed_bye') !== $historic) {
-    throw new RuntimeException('The historical drawing must not change default generation.');
+if ($standard !== RenderPlayoffTemplate($byeFive) || $layout['html'] !== $standard
+    || $layout['moves'] !== $byeFive['moves'] || $selected['html'] !== $standard
+    || $selected['moves'] !== $layout['moves'] || $layout['variant']['html'] !== $legacy
+    || $layout['variant']['moves'] !== [[1, 3, 2, 4, 5], [1, 2, 3, 4, 5]]) {
+    throw new RuntimeException('Default and named five-team layouts must use the top-seed bye, with the old drawing available for saved draws.');
 }
 
 // Finals were manually paired as 5 vs 1 and 2 vs 3, with slot 4 sitting out.
@@ -64,13 +64,13 @@ if ($resolve($fixtures) !== null) {
 }
 
 $tokens = [];
-foreach ($legacyFive['moves'][0] as $index => $source) {
+foreach ($byeFive['moves'][0] as $index => $source) {
     $tokens[] = PlayoffEntrantToken(1, $index + 1, $source);
 }
 if ($tokens !== ['[winner 1/1]', '[winner 1/3]', '[loser 1/1]', '[winner 1/2]', '[loser 1/2]']) {
     throw new RuntimeException('A reordered bye must not renumber other outcomes.');
 }
-$finals = array_map(static fn($row) => $row[1]['text'], $legacyFive['rows']);
+$finals = array_map(static fn($row) => $row[1]['text'], $byeFive['rows']);
 $entrants = array_values(array_filter($finals, static fn($text) => preg_match('/^\[(team|winner|loser) /', $text)));
 $tokens[1] = '[team 5]';
 if ($entrants !== $tokens) {

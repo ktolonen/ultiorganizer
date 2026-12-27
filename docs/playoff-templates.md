@@ -103,9 +103,10 @@ stored slot numbers and standings.
 
 ### Five-team playoff with a first-place bye
 
-Select `5_teams_2_rounds_top_seed_bye` before generating the playoff pools and
-fixtures. Assign the incoming teams to slots 1 through 5 in this order by
-qualifying-pool finish: **2nd, 4th, 3rd, 5th, 1st**.
+The default five-team template, `5_teams_2_rounds`, gives the top seed a
+first-round bye. Earlier settings that name `5_teams_2_rounds_top_seed_bye`
+resolve to the same bundled template. Before generating games, assign the
+qualifiers to slots 1 through 5 in this order: **2nd, 4th, 3rd, 5th, 1st**.
 
 | Round | Game 1 | Game 2 | Bye |
 |---|---|---|---|
@@ -198,7 +199,9 @@ Templates handle byes in two ways:
 - **Carry-over only.** Templates for 3, 5, and 7 teams place the bye team's `[team N]` token directly into a column or rely on `[winner 1/⌈N/2⌉]` substitution to label the round-2 slot. They contain no `BYE` literal and no `[game R/G]` for the bye pair.
 - **Visible BYE marker.** The 9-team template uses an explicit `BYE` literal in cells where the bye team's "opponent" would sit, and reserves slots in pool 2 and pool 3 for the bye carry-over. Cells that pair an actual team with `BYE` must not contain a `[game R/G]` token, because no game is generated for the pair and `str_replace` cannot fill the cell with a real score.
 
-The default five-team layout pairs the two semifinal winners for gold and the two semifinal losers for bronze. The team with the bye finishes fifth without playing a game in the bracket.
+Older five-team draws paired the two semifinal winners for gold and the two
+semifinal losers for bronze. Their original fifth-place bye is preserved in
+the historical layout when the saved fixtures or advancement match it.
 
 The validator allows `[winner R/⌈N/2⌉]` to exist without a matching `[game R/⌈N/2⌉]` in odd-team templates: the renderer uses the same source position rule as for game winners.
 
