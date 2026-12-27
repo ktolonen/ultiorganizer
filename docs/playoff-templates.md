@@ -91,6 +91,11 @@ placement role and all active ranks still equal to the incoming slots.
 Both views then show the results and bye in the matching layout's placement order.
 Stored fixtures, rankings and event standings remain unchanged.
 
+Deleting a follower pool clears its link from the prior round. In the first
+round's **Playoff games** page, **Generate all games** can restore missing
+rounds or fixtures while keeping the games already created. This also handles
+links left behind by earlier deletions.
+
 If an archived follower link points to a missing pool, the views can use the
 saved movements to recover a single next playoff pool in the same division.
 Older slot sequences with gaps are rendered in slot order while keeping their

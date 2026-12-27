@@ -72,7 +72,7 @@ if (!empty($_POST['remove_x'])) {
     $nomutual = isset($_POST["nomutual"]);
     $homeresp = isset($_POST["homeresp"]);
     $fakegames = "";
-    $generatedgames = GenerateGames($poolId, $rounds, false, $nomutual, $homeresp);
+    $generatedgames = GenerateGames($poolId, $rounds, false, $nomutual, $homeresp) ?? [];
 
     if ($poolInfo['type'] == 1) {
         foreach ($generatedgames as $game) {
@@ -94,10 +94,12 @@ if (!empty($_POST['remove_x'])) {
         }
         foreach ($generatedpools as $gpool) {
             $fakegames .= "<p><b>" . utf8entities($gpool['name']) . "</b></p>";
-            $generatedgames = GenerateGames($poolId, $rounds, false);
-            $fakegames .= "<p>" . count($generatedgames) . " " . _("games") . ". " . _("Previous round winner vs. winners and losers vs. losers") . "</p>";
+            $gameCount = $gpool['pool_id'] === null
+                ? intdiv(count(PlayoffGenerationTemplate($poolInfo)['entrants']), 2) * (int) $rounds
+                : count(GenerateGames($gpool['pool_id'], $rounds, false) ?? PoolGames($gpool['pool_id']));
+            $fakegames .= "<p>" . $gameCount . " " . _("games") . ". " . _("Previous round winner vs. winners and losers vs. losers") . "</p>";
             //			debugVar($gpool);
-            if ($gpool['specialmoves']) {
+            if (!empty($gpool['specialmoves'])) {
                 $fakegames .= "<p>playoff layout with moves found, using special moves.</p>";
             }
         }
@@ -138,22 +140,14 @@ if (!empty($_POST['remove_x'])) {
     }
     $homeresp = isset($_POST["homeresp"]);
     $nomutual = isset($_POST["nomutual"]);
-    if (CanGenerateGames($poolId)) {
+    if ($poolInfo['type'] == 2) {
+        if (!GeneratePlayoffGames($poolId, (int) $rounds, $homeresp)) {
+            $html .= "<p class='warning'>" . _("Games already exist.") . "</p>";
+        }
+    } elseif (CanGenerateGames($poolId)) {
         $generatedgames = GenerateGames($poolId, $rounds, true, $nomutual, $homeresp);
 
-        //in case of playoff pool create all pools and games for playoffs
-        if ($poolInfo['type'] == 2) {
-            //generate pools needed to solve standings
-            $generatedpools = GeneratePlayoffPools($poolId, true);
-
-            //generate games into generated pools
-            foreach ($generatedpools as $gpool) {
-                //echo "<p>Generate games for ".$gpool['pool_id']."</p>";
-                if (CanGenerateGames($gpool['pool_id'])) {
-                    GenerateGames($gpool['pool_id'], $rounds, true);
-                }
-            }
-        } elseif ($poolInfo['type'] == 3) { //in case of Swissdraw, create pools and moves
+        if ($poolInfo['type'] == 3) {
             if ($generatedgames[0] == false) {
                 echo "<p>The number of teams in a Swiss-draw pool should be even. Please add or remove a team.</p>";
             } else {
@@ -173,7 +167,7 @@ if (!empty($_POST['remove_x'])) {
 
 $html .= "<form method='post' action='?view=admin/poolgames&amp;season=$season&amp;pool=$poolId'>";
 
-if (CanGenerateGames($poolId)) {
+if ($poolInfo['type'] == 2 ? CanGeneratePlayoffGames($poolId) : CanGenerateGames($poolId)) {
     $html .= "<h2>" . _("Creation of pool games") . "</h2>\n";
 
     if ($poolInfo['type'] == "1") {
