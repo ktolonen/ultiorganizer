@@ -96,7 +96,7 @@ Validation after save checks:
 - inter-pool conflicts
 - move-time constraints from `uo_movingtime`
 
-Only pairs including a game on the saved board are reported; the other game may be outside it, but unrelated pre-existing conflicts are not reported. Pairs are not reordered: `TimetableIntraPoolConflicts()` returns them chronologically (`g1.time <= g2.time`), and `TimetableInterPoolConflicts()` returns source-pool game then destination-pool game as a dependency, so a destination game before its source is reported even without overlap.
+Conflict checks run for each event with a game scheduled by the save. Only pairs including one of those games are reported; the other game may be outside the saved columns. Pairs are not reordered: `TimetableIntraPoolConflicts()` returns them chronologically (`g1.time <= g2.time`), and `TimetableInterPoolConflicts()` returns source-pool game then destination-pool game as a dependency, so a destination game before its source is reported even without overlap.
 
 `admin/editgame.php` is the direct edit path for one game row. It can change teams, placeholders, reservation, time, pool, validity, responsible team, translated game name, and live-stream fields.
 
