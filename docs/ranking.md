@@ -107,6 +107,9 @@ An unresolved placeholder (a `uo_scheduling_name` moved in through `uo_moveteams
 - `TeamPoolStanding($teamId, $poolId)`: returns the stored `activerank` for a team in a pool.
 - `TeamSeriesStanding($teamId)`: walks the series' placement pools (`SeriesPlacementPoolIds`) in order and counts un-moved teams to derive the team's final placement. If the team is not found in any placement pool, it falls back to `TeamPoolStanding` for the team's home pool.
 
+Playoff placement labels count both directly seeded entrants and slots reserved
+by incoming moves. A team that has filled its reserved slot counts once.
+
 ## Event final standings (`teams.php` `bystandings`)
 
 `?view=teams&list=bystandings` renders one table with a placement column (`Gold`, `Silver`, `Bronze` in bold, then `4th`, `5th`, ...) and one column per series, from `SeriesFinalStandings($series_id)`. Per division it is all-or-nothing: confirmed manual placements are used when they cover every team (`HasCompleteManualFinalStandings`), otherwise the live order from `SeriesRanking($series_id)` with an "Automatic final standings, not confirmed" note in the header. Teams may share a placement cell. Disqualified teams go in a last row, shown only when there are any. International seasons show country flags.
