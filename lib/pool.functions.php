@@ -2693,7 +2693,7 @@ function PlayoffGenerationTemplate(array $poolInfo): array
     }
 
     $layout = PlayoffLayout($teams, $rounds, $poolInfo['playoff_template']);
-    $moves = PlayoffTemplateMoves($layout['html'], $rounds);
+    $moves = PlayoffTemplateMoves($layout['html'], $rounds, $teams);
     // The fallback splits the even part of the draw in half each round.
     // Every slice must contain complete pairs before it can be split again.
     $balanced = $rounds < 2 || ($teams - ($teams % 2)) % (2 ** ($rounds - 1)) === 0;
@@ -2706,14 +2706,21 @@ function PlayoffGenerationTemplate(array $poolInfo): array
 }
 
 /** Read the movement rows from a rendered JSON or legacy HTML template. */
-function PlayoffTemplateMoves(string $html, int $rounds): array
+function PlayoffTemplateMoves(string $html, int $rounds, ?int $teams = null): array
 {
     $moves = [];
     if (preg_match('/^<!--\s*corresponding moves:\s*\r?\n(.*?)\r?\n?-->/s', $html, $match)) {
         foreach (preg_split('/\r?\n/', $match[1]) as $move) {
             $move = trim($move);
             if ($move !== '') {
-                $moves[] = preg_split('/\s+/', $move);
+                $positions = preg_split('/\s+/', $move);
+                $teams ??= count($positions);
+                $sorted = $positions;
+                sort($sorted, SORT_NUMERIC);
+                if ($sorted !== array_map('strval', range(1, $teams))) {
+                    return [];
+                }
+                $moves[] = $positions;
             }
         }
     }
