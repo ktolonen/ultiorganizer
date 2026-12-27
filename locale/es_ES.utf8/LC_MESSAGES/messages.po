@@ -7300,6 +7300,10 @@ msgstr ""
 "El equipo local es el equipo BYE. Debe utilizar el resultado sugerido: %s - "
 "%s"
 
+#: admin/addreservation.php:89
+msgid "The first field number in a range cannot be greater than the last."
+msgstr "El primer número de campo de un intervalo no puede ser mayor que el último."
+
 #: admin/eventdataimport.php:210
 #, php-format
 msgid "The import file contains event %1$s (%2$s), which already exists."
