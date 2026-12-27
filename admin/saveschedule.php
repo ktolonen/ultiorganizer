@@ -56,6 +56,7 @@ if ($body === false) {
 }
 
 $season = "";
+$hasReservation = false;
 $warningResponse = "";
 $errorResponse = "";
 $scheduledGameIds = [];
@@ -67,6 +68,7 @@ foreach ($places as $placeGameStr) {
 
         ClearReservation($games[0]);
         $resInfo = ReservationInfo((int) $games[0]);
+        $hasReservation = $hasReservation || !empty($resInfo);
         $firstStart = strtotime($resInfo['starttime']);
         $resEnd = strtotime($resInfo['endtime']);
         for ($i = 1; $i < count($games); $i++) {
@@ -187,7 +189,7 @@ if ($season) {
         }
         $warningResponse .= "</ul>";
     }
-} else {
+} elseif (!$hasReservation) {
     $errorResponse .= "<p>" . _("Error: unknown event.") . "</p>";
 }
 

@@ -76,4 +76,5 @@ function postSortedLists(url, body, statusEl, options) {
     statusEl.textContent = request.statusText || options.errorText || "";
   };
   request.send(body);
+  return request;
 }

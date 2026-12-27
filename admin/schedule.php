@@ -687,6 +687,8 @@ echo "<a href='" . utf8entities($backurl) . "'>" . _("Return") . "</a>";
   }
 
   var scheduleLists = document.querySelectorAll("ul.draglist");
+  var savedLists = Array.prototype.map.call(scheduleLists, listRequest);
+  var pendingScheduleSave;
   var pauseIndex = 1;
 
   makeSortableLists(scheduleLists, {
@@ -714,12 +716,26 @@ echo "<a href='" . utf8entities($backurl) . "'>" . _("Return") . "</a>";
   }
 
   function saveSchedule(redirecturl) {
+    if (pendingScheduleSave && pendingScheduleSave.readyState !== 4) {
+      return;
+    }
     var savedGeneration = modifiedGeneration;
-    var request = Array.prototype.map.call(scheduleLists, listRequest).join("|");
-    postSortedLists("index.php?view=admin/saveschedule", request, document.getElementById("responseStatus"), {
+    var currentLists = Array.prototype.map.call(scheduleLists, listRequest);
+    var request = currentLists.filter(function(list, index) {
+      return list !== savedLists[index];
+    }).join("|");
+    if (request === "") {
+      setModified(false);
+      if (redirecturl) {
+        location.href = redirecturl;
+      }
+      return;
+    }
+    pendingScheduleSave = postSortedLists("index.php?view=admin/saveschedule", request, document.getElementById("responseStatus"), {
       html: true,
       errorText: "<?php echo _("Saving failed. Please try again."); ?>",
       onSuccess: function() {
+        savedLists = currentLists;
         if (savedGeneration !== modifiedGeneration) {
           return;
         }

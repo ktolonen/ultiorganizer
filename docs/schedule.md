@@ -87,7 +87,7 @@ It affects previews and newly generated games only.
 
 Game duration is `uo_game.timeslot`, else `uo_pool.timeslot`; it drives row height, offsets, and overflow and conflict checks.
 
-`admin/saveschedule.php` is the save path. Reservation columns are serialized as minute offsets from reservation start, `ClearReservation()` first unschedules the games currently attached to that reservation that the user may schedule there (games of another event stay put and are reported as left unchanged), `ScheduleGame()` reapplies games with new start time and reservation id, and `UnScheduleGame()` clears rows from the unscheduled column.
+`admin/saveschedule.php` is the save path. The board submits changed columns only. Reservation columns are serialized as minute offsets from reservation start, `ClearReservation()` first unschedules the games currently attached to that reservation that the user may schedule there (games of another event stay put and are reported as left unchanged), `ScheduleGame()` reapplies games with new start time and reservation id, and `UnScheduleGame()` clears rows from the unscheduled column.
 
 Validation after save checks:
 
