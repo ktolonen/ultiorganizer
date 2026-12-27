@@ -55,11 +55,10 @@ if ($body === false) {
     $body = '';
 }
 
-$season = "";
-$hasReservation = false;
+$handledSchedule = false;
 $warningResponse = "";
 $errorResponse = "";
-$scheduledGameIds = [];
+$scheduledGameIdsBySeason = [];
 
 $places = explode("|", $body);
 foreach ($places as $placeGameStr) {
@@ -68,7 +67,7 @@ foreach ($places as $placeGameStr) {
 
         ClearReservation($games[0]);
         $resInfo = ReservationInfo((int) $games[0]);
-        $hasReservation = $hasReservation || !empty($resInfo);
+        $handledSchedule = $handledSchedule || !empty($resInfo);
         $firstStart = strtotime($resInfo['starttime']);
         $resEnd = strtotime($resInfo['endtime']);
         for ($i = 1; $i < count($games); $i++) {
@@ -81,7 +80,6 @@ foreach ($places as $placeGameStr) {
             if (!hasEditGamesRight($gameInfo['series'])) {
                 continue;
             }
-            $season = $gameInfo['season'];
             $time = $firstStart + (60 * (int) $gameArr[1]);
             if (!empty($gameInfo['gametimeslot'])) {
                 $gameEnd = $time + ($gameInfo['gametimeslot'] * 60);
@@ -92,7 +90,7 @@ foreach ($places as $placeGameStr) {
                 $warningResponse .= "<p>" . sprintf(_("Game %s exceeds the reserved end time %s."), utf8entities(GameName($gameInfo)), ShortTimeFormat($resInfo['endtime'])) . "</p>";
             }
             ScheduleGame($gameArr[0], $time, $games[0]);
-            $scheduledGameIds[(int) $gameArr[0]] = true;
+            $scheduledGameIdsBySeason[$gameInfo['season']][(int) $gameArr[0]] = true;
         }
     } else {
         for ($i = 1; $i < count($games); $i++) {
@@ -101,17 +99,16 @@ foreach ($places as $placeGameStr) {
             if (!hasEditGamesRight($gameInfo['series'])) {
                 continue;
             }
-            $season = $gameInfo['season'];
             UnScheduleGame($gameArr[0]);
+            $handledSchedule = true;
         }
     }
 }
 
-if ($season) {
-
+$gameOverlapMessages = [];
+$transferOverlapMessages = [];
+foreach ($scheduledGameIdsBySeason as $season => $scheduledGameIds) {
     $movetimes = TimetableMoveTimes($season);
-    $gameOverlapMessages = [];
-    $transferOverlapMessages = [];
     $seenConflicts = [];
     $conflicts = TimetableIntraPoolConflicts($season);
 
@@ -173,23 +170,25 @@ if ($season) {
             }
         }
     }
+}
 
-    if (!empty($gameOverlapMessages)) {
-        $warningResponse .= "<p>" . _("Warning: Scheduling conflicts detected due to overlapping game times.") . "</p>\n<ul style='margin: 0; padding-left: 1.5em; list-style-position: outside;'>";
-        foreach ($gameOverlapMessages as $conflictMessage) {
-            $warningResponse .= "<li style='white-space: nowrap; margin: 0; padding: 0;'>" . $conflictMessage . "</li>";
-        }
-        $warningResponse .= "</ul>";
+if (!empty($gameOverlapMessages)) {
+    $warningResponse .= "<p>" . _("Warning: Scheduling conflicts detected due to overlapping game times.") . "</p>\n<ul style='margin: 0; padding-left: 1.5em; list-style-position: outside;'>";
+    foreach ($gameOverlapMessages as $conflictMessage) {
+        $warningResponse .= "<li style='white-space: nowrap; margin: 0; padding: 0;'>" . $conflictMessage . "</li>";
     }
+    $warningResponse .= "</ul>";
+}
 
-    if (!empty($transferOverlapMessages)) {
-        $warningResponse .= "<p>" . _("Warning: Scheduling conflicts detected based on transfer times.") . "</p>\n<ul style='margin: 0; padding-left: 1.5em; list-style-position: outside;'>";
-        foreach ($transferOverlapMessages as $conflictMessage) {
-            $warningResponse .= "<li style='white-space: nowrap; margin: 0; padding: 0;'>" . $conflictMessage . "</li>";
-        }
-        $warningResponse .= "</ul>";
+if (!empty($transferOverlapMessages)) {
+    $warningResponse .= "<p>" . _("Warning: Scheduling conflicts detected based on transfer times.") . "</p>\n<ul style='margin: 0; padding-left: 1.5em; list-style-position: outside;'>";
+    foreach ($transferOverlapMessages as $conflictMessage) {
+        $warningResponse .= "<li style='white-space: nowrap; margin: 0; padding: 0;'>" . $conflictMessage . "</li>";
     }
-} elseif (!$hasReservation) {
+    $warningResponse .= "</ul>";
+}
+
+if (!$handledSchedule) {
     $errorResponse .= "<p>" . _("Error: unknown event.") . "</p>";
 }
 
