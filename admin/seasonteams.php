@@ -75,18 +75,25 @@ if (!empty($_POST['add'])) {
 //set
 if (!empty($_POST['save'])) {
     $teams = SeriesTeams($series_id, true);
+    if (!empty($seasonInfo['isnationalteams'])) {
+        unset($tp['club']);
+    }
     foreach ($teams as $team) {
         $team_id = $team['team_id'];
         $tp['team_id'] = $team_id;
+        $tp['pool'] = TeamInfo($team_id)['pool'] ?? null;
+        $tp['valid'] = $team['valid'];
         $tp['name'] = !empty($_POST["name$team_id"]) ? $_POST["name$team_id"] : "no name";
-        $tp['club'] = !empty($_POST["club$team_id"]) ? $_POST["club$team_id"] : "";
         $tp['rank'] = !empty($_POST["seed$team_id"]) ? $_POST["seed$team_id"] : "0";
-        if (!empty($tp['club'])) {
-            $clubId = ClubId($tp['club']);
-            if ($clubId === null) {
-                $clubId = AddClub($series_id, $tp['club']);
+        if (empty($seasonInfo['isnationalteams'])) {
+            $tp['club'] = !empty($_POST["club$team_id"]) ? $_POST["club$team_id"] : "";
+            if (!empty($tp['club'])) {
+                $clubId = ClubId($tp['club']);
+                if ($clubId === null) {
+                    $clubId = AddClub($series_id, $tp['club']);
+                }
+                $tp['club'] = $clubId;
             }
-            $tp['club'] = $clubId;
         }
         $tp['country'] = !empty($_POST["country$team_id"]) ? $_POST["country$team_id"] : "";
         $tp['abbreviation'] = !empty($_POST["abbrev$team_id"]) ? $_POST["abbrev$team_id"] : "";
