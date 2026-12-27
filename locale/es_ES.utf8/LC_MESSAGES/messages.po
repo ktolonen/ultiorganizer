@@ -6293,6 +6293,10 @@ msgstr "Sembrado"
 msgid "Seeding"
 msgstr "Sembrados"
 
+#: admin/editgame.php:65
+msgid "Select a field reservation to set a starting time."
+msgstr "Seleccione una reserva de campo para establecer la hora de inicio."
+
 #: admin/eventdataexport.php:51 admin/finalstandings.php:28
 #: admin/privacyplayer.php:99 admin/privacyuser.php:100
 #: admin/seasonpoints.php:29 admin/seasonpoints.php:186
