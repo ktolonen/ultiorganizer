@@ -7233,6 +7233,10 @@ msgid ""
 "The home team is the BYE team. You should use the suggested result: %s - %s"
 msgstr "Kotijoukkue on BYE-joukkue. Kayta ehdotettua tulosta: %s - %s"
 
+#: admin/addreservation.php:89
+msgid "The first field number in a range cannot be greater than the last."
+msgstr "Kenttänumerovälin ensimmäinen numero ei voi olla viimeistä suurempi."
+
 #: admin/eventdataimport.php:210
 #, php-format
 msgid "The import file contains event %1$s (%2$s), which already exists."

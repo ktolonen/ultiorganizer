@@ -7287,6 +7287,10 @@ msgid ""
 msgstr ""
 "Das Heimteam ist das BYE-Team. Verwende das vorgeschlagene Resultat: %s - %s"
 
+#: admin/addreservation.php:89
+msgid "The first field number in a range cannot be greater than the last."
+msgstr "Die erste Feldnummer in einem Bereich darf nicht größer als die letzte sein."
+
 #: admin/eventdataimport.php:210
 #, php-format
 msgid "The import file contains event %1$s (%2$s), which already exists."

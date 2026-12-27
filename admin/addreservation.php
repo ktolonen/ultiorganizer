@@ -76,7 +76,28 @@ if (isset($_POST['save']) || isset($_POST['add'])) {
     } elseif ((int) $res['location'] > 0 && empty($locationInfo)) {
         $html .= "<p>" . _("Select a valid location from the list or add it first.") . "</p>";
         $keepInput = true;
-    } else {
+    }
+
+    $fields = [];
+    if (!$keepInput && $res['id'] <= 0) {
+        foreach (explode(",", $res['fieldname']) as $field) {
+            if (!preg_match('/^\s*([0-9]+)\s*-\s*([0-9]+)\s*$/D', $field, $bounds)) {
+                $fields[] = $field;
+                continue;
+            }
+            if ($bounds[1] > $bounds[2]) {
+                $html .= "<p class='warning'>" . _("The first field number in a range cannot be greater than the last.") . "</p>";
+                $keepInput = true;
+                break;
+            }
+            for ($i = $bounds[1]; $i < $bounds[2]; $i++) {
+                $fields[] = $i;
+            }
+            $fields[] = $i;
+        }
+    }
+
+    if (!$keepInput) {
         $res['starttime'] = ToInternalTimeFormat($res['date'] . " " . $res['starttime']);
         $res['endtime'] = ToInternalTimeFormat($res['date'] . " " . $res['endtime']);
         $res['date'] = ToInternalTimeFormat($res['date']);
@@ -85,23 +106,6 @@ if (isset($_POST['save']) || isset($_POST['add'])) {
     if (!$keepInput && $res['id'] > 0) {
         SetReservation($res['id'], $res);
     } elseif (!$keepInput) {
-        //check if adding more than 1 field
-        $fields = [];
-        $tmpfields = explode(",", $res['fieldname']);
-        foreach ($tmpfields as $field) {
-            $morefields = explode("-", $field);
-            if (count($morefields) > 1) {
-                for ($i = $morefields[0]; $i <= $morefields[1]; $i++) {
-                    $fields[] = $i;
-                }
-            } else {
-                $fields[] = $morefields[0];
-            }
-        }
-        if (count($fields) == 0) {
-            $fields[] = $res['fieldname'];
-        }
-        $i = 0;
         $html .= "<p>" . _("Reservations added") . ":</p>";
         $html .= "<ul>";
         $locinfo = $locationInfo;
