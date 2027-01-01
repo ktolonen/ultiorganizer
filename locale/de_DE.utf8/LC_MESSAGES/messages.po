@@ -1236,6 +1236,16 @@ msgstr "%d verwaiste Zeilen bereinigt."
 msgid "Clear"
 msgstr "Löschen"
 
+#: admin/dbequalize.php:258
+msgid "Clear all eligible references"
+msgstr "Alle bereinigbaren Referenzen leeren"
+
+#: admin/dbequalize.php:256
+msgid "Clear all eligible stale references in this category across all pages?"
+msgstr ""
+"Alle bereinigbaren ungültigen Referenzen dieser Kategorie auf allen Seiten "
+"leeren?"
+
 #: admin/serverconf.php:453
 msgid "Clear cache"
 msgstr "Cache leeren"
@@ -1743,6 +1753,15 @@ msgstr "Defensivaktionen"
 #: admin/users.php:95 scorekeeper/deletescore.php:44 user/teamplayers.php:181
 msgid "Delete"
 msgstr "Löschen"
+
+#: admin/dbequalize.php:257
+msgid "Delete all eligible orphan rows in this category across all pages?"
+msgstr ""
+"Alle löschbaren verwaisten Zeilen dieser Kategorie auf allen Seiten löschen?"
+
+#: admin/dbequalize.php:258
+msgid "Delete all eligible rows"
+msgstr "Alle löschbaren Zeilen löschen"
 
 #: scorekeeper/addcomment.php:39 spiritkeeper/editgame.php:119
 #: spiritkeeper/submitsotg.php:94 user/addscoresheet.php:725

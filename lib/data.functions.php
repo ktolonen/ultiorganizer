@@ -1946,8 +1946,12 @@ class EventSnapshotService
 function DatabaseOrphanChecks()
 {
     $checks = [];
-    $add = static function ($name, $table, $where, $columns, $action = null) use (&$checks) {
-        $checks[$name] = compact('table', 'where', 'columns', 'action');
+    $add = static function ($name, $table, $where, $columns, $action = null, $join = '') use (&$checks) {
+        $from = "uo_$table c$join";
+        $eligible = $action === 'url'
+            ? "NOT EXISTS (SELECT 1 FROM uo_gameevent e WHERE e.type='media' AND e.info=CAST(c.url_id AS CHAR))"
+            : (int) ($action !== null);
+        $checks[$name] = compact('table', 'from', 'where', 'columns', 'action', 'eligible');
     };
     $identifiers = [
         'team_pool' => ['team', 'pool'],
@@ -2069,12 +2073,18 @@ function DatabaseOrphanChecks()
     $add(
         'scheduling_name (unreferenced)',
         'scheduling_name',
-        "NOT EXISTS (SELECT 1 FROM uo_moveteams m WHERE m.scheduling_id=c.scheduling_id)
-        AND NOT EXISTS (SELECT 1 FROM uo_specialranking r WHERE r.scheduling_id=c.scheduling_id)
-        AND NOT EXISTS (SELECT 1 FROM uo_game g WHERE c.scheduling_id
-            IN (g.name,g.scheduling_name_home,g.scheduling_name_visitor,IF(g.hometeam IS NULL,g.respteam,NULL)))",
+        'used.scheduling_id IS NULL',
         ['scheduling_id'],
         'delete',
+        // Materialize the references once for this report or cleanup.
+        " LEFT JOIN (
+            SELECT name AS scheduling_id FROM uo_game WHERE name IS NOT NULL
+            UNION SELECT scheduling_name_home FROM uo_game WHERE scheduling_name_home IS NOT NULL
+            UNION SELECT scheduling_name_visitor FROM uo_game WHERE scheduling_name_visitor IS NOT NULL
+            UNION SELECT respteam FROM uo_game WHERE hometeam IS NULL AND respteam IS NOT NULL
+            UNION SELECT scheduling_id FROM uo_moveteams WHERE scheduling_id IS NOT NULL
+            UNION SELECT scheduling_id FROM uo_specialranking WHERE scheduling_id IS NOT NULL
+        ) used ON used.scheduling_id=c.scheduling_id",
     );
     $add(
         'game -> game_pool (timetable)',
@@ -2098,7 +2108,7 @@ function DatabaseOrphanCounts()
     $queries = [];
     foreach (DatabaseOrphanChecks() as $name => $check) {
         $name = DBEscapeString($name);
-        $queries[] = "SELECT '$name' AS reference_name, COUNT(*) AS row_count FROM uo_{$check['table']} c WHERE {$check['where']}";
+        $queries[] = "SELECT '$name' AS reference_name, COUNT(*) AS row_count FROM {$check['from']} WHERE {$check['where']}";
     }
     return DBQueryToArrayUncached(implode(" UNION ALL ", $queries) . " ORDER BY row_count DESC, reference_name");
 }
@@ -2115,27 +2125,66 @@ function DatabaseOrphanRows($reference, int $page)
     }
     $fields = 'c.' . implode(', c.', $check['columns']);
     $offset = $page * 100;
-    $eligible = $check['action'] === 'url'
-        ? "NOT EXISTS (SELECT 1 FROM uo_gameevent e WHERE e.type='media' AND e.info=CAST(c.url_id AS CHAR))"
-        : (int) ($check['action'] !== null);
-    $rows = DBQueryToArrayUncached("SELECT $fields, $eligible AS can_clean
-        FROM uo_{$check['table']} c WHERE {$check['where']} ORDER BY $fields LIMIT 101 OFFSET $offset");
-    return ['rows' => array_slice($rows, 0, 100), 'more' => count($rows) > 100, 'action' => $check['action']];
+    $rows = DBQueryToArrayUncached("SELECT $fields, {$check['eligible']} AS can_clean
+        FROM {$check['from']} WHERE {$check['where']} ORDER BY $fields LIMIT 101 OFFSET $offset");
+    $visible = array_slice($rows, 0, 100);
+    $eligibleCount = $check['action'] === null ? 0 : (int) DBQueryToValueUncached(
+        "SELECT COUNT(*) FROM {$check['from']} WHERE ({$check['where']}) AND ({$check['eligible']})",
+    );
+    $table = $check['table'];
+    $targets = [
+        'team' => ['team', 'team_id'],
+        'team_id' => ['team', 'team_id'],
+        'hometeam' => ['team', 'team_id'],
+        'visitorteam' => ['team', 'team_id'],
+        'pool' => ['pool', 'pool_id'],
+        'pool_id' => ['pool', 'pool_id'],
+        'frompool' => ['pool', 'pool_id'],
+        'follower' => ['pool', 'pool_id'],
+        'series' => ['series', 'series_id'],
+        'series_id' => ['series', 'series_id'],
+        'season' => ['season', 'season_id'],
+        'scheduling_id' => ['scheduling_name', 'scheduling_id'],
+        'scheduling_name_home' => ['scheduling_name', 'scheduling_id'],
+        'scheduling_name_visitor' => ['scheduling_name', 'scheduling_id'],
+    ];
+    if ($table === 'game') {
+        $targets['name'] = ['scheduling_name', 'scheduling_id'];
+    }
+
+    $names = [];
+    foreach (array_intersect_key($targets, array_flip($check['columns'])) as $column => [$parent, $key]) {
+        $values = array_unique(array_filter(array_column($visible, $column), fn($value) => $value !== null));
+        if ($values === []) {
+            continue;
+        }
+        $ids = "'" . implode("','", array_map('DBEscapeString', $values)) . "'";
+        $names[$column] = array_column(DBQueryToArrayUncached(
+            "SELECT $key, name FROM uo_$parent WHERE $key IN ($ids)",
+        ), 'name', $key);
+    }
+    return [
+        'rows' => $visible,
+        'more' => count($rows) > 100,
+        'action' => $check['action'],
+        'eligible_count' => $eligibleCount,
+        'names' => $names,
+    ];
 }
 
-/** Apply an allowlisted action to selected rows that still match the missing-reference check. */
-function CleanDatabaseOrphans($reference, array $selected)
+/** Clean the selected rows, or the whole category when selection is null. */
+function CleanDatabaseOrphans($reference, ?array $selected)
 {
     if (!isSuperAdmin()) {
         die('Insufficient rights to clean database references');
     }
     $check = DatabaseOrphanChecks()[$reference] ?? null;
-    if (!$check || $check['action'] === null || count($selected) > 100) {
+    if (!$check || $check['action'] === null || ($selected !== null && count($selected) > 100)) {
         return 0;
     }
     $matches = [];
-    $profileIds = [];
-    foreach ($selected as $selection) {
+    $profileIds = $selected === null ? null : [];
+    foreach ($selected ?? [] as $selection) {
         $row = is_string($selection) ? json_decode($selection, true) : null;
         if (!is_array($row) || array_keys($row) !== $check['columns']) {
             continue;
@@ -2157,11 +2206,14 @@ function CleanDatabaseOrphans($reference, array $selected)
             }
         }
     }
-    if ($matches === []) {
+    if ($selected !== null && $matches === []) {
         return 0;
     }
 
-    $where = "{$check['where']} AND (" . implode(' OR ', $matches) . ')';
+    $where = "({$check['where']}) AND ({$check['eligible']})";
+    if ($selected !== null) {
+        $where .= ' AND (' . implode(' OR ', $matches) . ')';
+    }
     if ($check['action'] === 'profile') {
         $profiles = DBRunTransaction(fn() => DeleteUnreferencedPlayerProfiles($profileIds));
         foreach ($profiles as $profile) {
@@ -2172,10 +2224,7 @@ function CleanDatabaseOrphans($reference, array $selected)
         DBExecute("UPDATE uo_pool c SET c.follower=NULL WHERE $where");
         $count = DBAffectedRows();
     } else {
-        if ($check['action'] === 'url') {
-            $where .= " AND NOT EXISTS (SELECT 1 FROM uo_gameevent e WHERE e.type='media' AND e.info=CAST(c.url_id AS CHAR))";
-        }
-        DBExecute("DELETE c FROM uo_{$check['table']} c WHERE $where");
+        DBExecute("DELETE c FROM {$check['from']} WHERE $where");
         $count = DBAffectedRows();
     }
     if ($count > 0) {

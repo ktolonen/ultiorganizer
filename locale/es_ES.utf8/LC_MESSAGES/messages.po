@@ -1248,6 +1248,16 @@ msgstr "Se limpiaron %d filas huérfanas."
 msgid "Clear"
 msgstr "Borrar"
 
+#: admin/dbequalize.php:258
+msgid "Clear all eligible references"
+msgstr "Borrar todas las referencias aptas para limpieza"
+
+#: admin/dbequalize.php:256
+msgid "Clear all eligible stale references in this category across all pages?"
+msgstr ""
+"¿Borrar todas las referencias obsoletas de esta categoría aptas para "
+"limpieza en todas las páginas?"
+
 #: admin/serverconf.php:453
 msgid "Clear cache"
 msgstr "Borrar caché"
@@ -1757,6 +1767,16 @@ msgstr "Jugadas defensivas"
 #: admin/users.php:95 scorekeeper/deletescore.php:44 user/teamplayers.php:181
 msgid "Delete"
 msgstr "Borrar"
+
+#: admin/dbequalize.php:257
+msgid "Delete all eligible orphan rows in this category across all pages?"
+msgstr ""
+"¿Eliminar todas las filas huérfanas de esta categoría aptas para eliminación "
+"en todas las páginas?"
+
+#: admin/dbequalize.php:258
+msgid "Delete all eligible rows"
+msgstr "Eliminar todas las filas aptas para eliminación"
 
 #: scorekeeper/addcomment.php:39 spiritkeeper/editgame.php:119
 #: spiritkeeper/submitsotg.php:94 user/addscoresheet.php:725

@@ -37,8 +37,12 @@ if ($filter === 'orphans' && isset($_POST['cleanorphans'])) {
         $result .= "<p class='warning'>" . _("Deletion failed.") . "</p>";
     } else {
         unset($_SESSION['orphanCleanupToken']);
-        $selected = is_array($_POST['rows'] ?? null) ? $_POST['rows'] : [];
+        $all = $_POST['cleanorphans'] === 'all';
+        $selected = $all ? null : (is_array($_POST['rows'] ?? null) ? $_POST['rows'] : []);
         $count = CleanDatabaseOrphans($reference, $selected);
+        if ($all) {
+            $page = 0;
+        }
         $result .= "<p>" . sprintf(_("Cleaned up %d orphan rows."), $count) . "</p>";
     }
 } elseif (isset($_POST['deleteorphan']) && isSuperAdmin() && $filter == 'profiles') {
@@ -241,19 +245,31 @@ if ($filter === 'orphans') {
         $html .= "<p><a href='" . utf8entities($orphanUrl) . "'>" . _("Back") . "</a></p>";
         $html .= "<h3>" . utf8entities($reference) . "</h3>";
         $canClean = in_array(true, array_map(fn($row) => (bool) $row['can_clean'], $details['rows']), true);
+        $clearsFollower = $details['action'] === 'follower';
+        $formUrl = utf8entities($detailUrl . "&page=$page");
+        $token = '';
+        if ($canClean || $details['eligible_count'] > 0) {
+            $_SESSION['orphanCleanupToken'] ??= bin2hex(random_bytes(16));
+            $token = "<input type='hidden' name='orphanCleanupToken' value='" . utf8entities($_SESSION['orphanCleanupToken']) . "'/>";
+        }
+        if ($details['eligible_count'] > 0) {
+            $confirmAll = utf8entities(json_encode($clearsFollower
+                ? _("Clear all eligible stale references in this category across all pages?")
+                : _("Delete all eligible orphan rows in this category across all pages?")));
+            $label = $clearsFollower ? _("Clear all eligible references") : _("Delete all eligible rows");
+            $html .= "<form method='post' action='$formUrl' onsubmit='return confirm($confirmAll)'>$token"
+                . "<p><button class='button' type='submit' name='cleanorphans' value='all'>"
+                . utf8entities($label) . " (" . $details['eligible_count'] . ")</button></p></form>";
+        }
         if ($details['rows'] === []) {
             $html .= "<p>" . _("No orphan rows found.") . "</p>";
         } elseif (!$canClean) {
             $html .= "<p>" . _("These rows require manual review.") . "</p>";
         } else {
-            $_SESSION['orphanCleanupToken'] ??= bin2hex(random_bytes(16));
-            $clearsFollower = $details['action'] === 'follower';
             $confirm = utf8entities(json_encode($clearsFollower
                 ? _("Clear the selected stale references?")
                 : _("Delete the selected orphan rows?")));
-            $html .= "<form id='orphan-rows' method='post' action='" . utf8entities($detailUrl . "&page=$page")
-                . "' onsubmit='return confirm($confirm)'>";
-            $html .= "<input type='hidden' name='orphanCleanupToken' value='" . utf8entities($_SESSION['orphanCleanupToken']) . "'/>";
+            $html .= "<form id='orphan-rows' method='post' action='$formUrl' onsubmit='return confirm($confirm)'>$token";
             $label = $clearsFollower ? _("Clear selected references") : _("Delete selected");
             $html .= "<p><button class='button' type='submit' name='cleanorphans' value='1'>" . $label . "</button></p>";
         }
@@ -270,7 +286,9 @@ if ($filter === 'orphans') {
                 unset($row['can_clean']);
                 $label = [];
                 foreach ($row as $column => $value) {
-                    $label[] = utf8entities($column . '=' . ($value ?? 'NULL'));
+                    $name = $value === null ? '' : ($details['names'][$column][$value] ?? '');
+                    $label[] = utf8entities($column . '=' . ($value ?? 'NULL'))
+                        . ($name === '' ? '' : ' (' . utf8entities(U_($name)) . ')');
                 }
                 $html .= "<tr>";
                 if ($canClean) {

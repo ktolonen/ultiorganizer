@@ -95,9 +95,11 @@ Only non-allowlisted `forbidden-mysqli` and `forbidden-low-level-db-call` findin
 Superadmins can open **Orphan check** from **Database equalization**. It counts
 missing targets for legacy references, including pool membership, links,
 comments, delegated access, scheduling names and game roster references. Open a
-count to inspect the records and select rows for cleanup where that action is
-available. Cleanup rechecks the missing reference before changing a selected
-row. Stale pool followers are cleared on surviving pools. Games, scoresheet
+count to inspect the records. The details show names for scheduling entries
+and for teams, pools, divisions and events that can still be resolved. Select
+individual rows or clean up all eligible rows in the category across pages.
+Cleanup rechecks the missing reference before each write. Stale pool
+followers are cleared on surviving pools. Games, scoresheet
 references and other records that require a decision stay available for manual
 review. A row can appear under more than one relationship.
 

@@ -1225,6 +1225,16 @@ msgstr "Siivottiin %d orpoa riviä."
 msgid "Clear"
 msgstr "Tyhjennä"
 
+#: admin/dbequalize.php:258
+msgid "Clear all eligible references"
+msgstr "Tyhjennä kaikki siivottavissa olevat viittaukset"
+
+#: admin/dbequalize.php:256
+msgid "Clear all eligible stale references in this category across all pages?"
+msgstr ""
+"Tyhjennetäänkö tämän luokan kaikki siivottavissa olevat vanhentuneet "
+"viittaukset kaikilta sivuilta?"
+
 #: admin/serverconf.php:453
 msgid "Clear cache"
 msgstr "Tyhjennä välimuisti"
@@ -1727,6 +1737,16 @@ msgstr "Puolustuspisteet"
 #: admin/users.php:95 scorekeeper/deletescore.php:44 user/teamplayers.php:181
 msgid "Delete"
 msgstr "Poista"
+
+#: admin/dbequalize.php:257
+msgid "Delete all eligible orphan rows in this category across all pages?"
+msgstr ""
+"Poistetaanko tämän luokan kaikki poistettavissa olevat orvot rivit kaikilta "
+"sivuilta?"
+
+#: admin/dbequalize.php:258
+msgid "Delete all eligible rows"
+msgstr "Poista kaikki poistettavissa olevat rivit"
 
 #: scorekeeper/addcomment.php:39 spiritkeeper/editgame.php:119
 #: spiritkeeper/submitsotg.php:94 user/addscoresheet.php:725
