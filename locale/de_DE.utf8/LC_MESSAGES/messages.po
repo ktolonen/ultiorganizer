@@ -887,8 +887,8 @@ msgid "BULA"
 msgstr "BULA"
 
 #: admin/addserieformats.php:158 admin/addtimekeepertemplate.php:152
-#: admin/select_teams.php:160 spiritkeeper/editgame.php:99
-#: spiritkeeper/teamgames.php:127
+#: admin/dbequalize.php:241 admin/select_teams.php:160
+#: spiritkeeper/editgame.php:99 spiritkeeper/teamgames.php:127
 msgid "Back"
 msgstr "Zurück"
 
@@ -1226,6 +1226,11 @@ msgstr ""
 "Bereinige verwaiste Eintraege, indem nullable Fremdschluessel auf NULL "
 "gesetzt oder untergeordnete Zeilen geloescht bzw. neu zugewiesen werden."
 
+#: admin/dbequalize.php:42
+#, php-format
+msgid "Cleaned up %d orphan rows."
+msgstr "%d verwaiste Zeilen bereinigt."
+
 #: admin/dbequalize.php:239 scorekeeper/addhalftime.php:116
 #: user/addresult.php:126
 msgid "Clear"
@@ -1250,6 +1255,14 @@ msgstr "Endplatzierungen löschen"
 #: admin/finalstandings.php:154
 msgid "Clear saved final standings for this division?"
 msgstr "Gespeicherte Endplatzierungen für diese Division löschen?"
+
+#: admin/dbequalize.php:257
+msgid "Clear selected references"
+msgstr "Ausgewählte Referenzen leeren"
+
+#: admin/dbequalize.php:252
+msgid "Clear the selected stale references?"
+msgstr "Die ausgewählten ungültigen Referenzen leeren?"
 
 #: lib/data.functions.php:690
 #, php-format
@@ -1783,13 +1796,17 @@ msgid "Delete scoresheet change history after archiving statistics"
 msgstr ""
 "Änderungsverlauf des Spielberichts nach dem Archivieren der Statistik löschen"
 
-#: admin/dbequalize.php:237
+#: admin/dbequalize.php:257 admin/dbequalize.php:327
 msgid "Delete selected"
 msgstr "Ausgewähltes löschen"
 
 #: user/addspirit.php:67
 msgid "Delete spirit score"
 msgstr "Spirit-Wertung loeschen"
+
+#: admin/dbequalize.php:253
+msgid "Delete the selected orphan rows?"
+msgstr "Die ausgewählten verwaisten Zeilen löschen?"
 
 #: admin/seasonpoints.php:204
 msgid "Delete this round?"
@@ -1834,8 +1851,8 @@ msgstr ""
 "Administratorrechte, Spielerprofilrechte, Pool-Sichtbarkeit und Sichtbarkeit "
 "im Administrationsmenü werden nicht geändert."
 
-#: admin/poolgames.php:50 admin/poolgames.php:63 admin/reservations.php:33
-#: admin/seasongames.php:69 admin/seasons.php:56
+#: admin/dbequalize.php:37 admin/poolgames.php:50 admin/poolgames.php:63
+#: admin/reservations.php:33 admin/seasongames.php:69 admin/seasons.php:56
 #: plugins/lisence_modifier.php:94
 msgid "Deletion failed."
 msgstr "Löschen fehlgeschlagen."
@@ -3831,10 +3848,6 @@ msgstr "Verknüpfte Spielerzeilen: %d"
 msgid "Links"
 msgstr "Links"
 
-#: admin/dbequalize.php:203
-msgid "List"
-msgstr "Liste"
-
 #: games.php:328
 msgid "List (PDF)"
 msgstr "Liste (PDF)"
@@ -4365,7 +4378,7 @@ msgstr "Neue Übersetzung"
 msgid "New user?"
 msgstr "Neuer Benutzer?"
 
-#: admin/eventviewer.php:133
+#: admin/dbequalize.php:296 admin/eventviewer.php:133
 msgid "Next"
 msgstr "Weiter"
 
@@ -4483,6 +4496,10 @@ msgstr "Kein Name"
 #: admin/dbequalize.php:47
 msgid "No orphan profiles found"
 msgstr "Keine verwaisten Profile gefunden"
+
+#: admin/dbequalize.php:245
+msgid "No orphan rows found."
+msgstr "Keine verwaisten Zeilen gefunden."
 
 #: admin/spirit.php:530 admin/spirit.php:551
 msgid "No played games found missing Spiritkeeper submissions!"
@@ -5316,7 +5333,7 @@ msgstr "Vorheriges Team"
 msgid "Preview bulk translations"
 msgstr "Vorschau der Massenübersetzungen"
 
-#: admin/eventviewer.php:124
+#: admin/dbequalize.php:293 admin/eventviewer.php:124
 msgid "Previous"
 msgstr "Zurueck"
 
@@ -5467,7 +5484,7 @@ msgstr "Neu berechnen"
 msgid "Recalculated"
 msgstr "Neu berechnet"
 
-#: admin/dbequalize.php:213
+#: admin/dbequalize.php:231 admin/dbequalize.php:267
 msgid "Reference"
 msgstr "Referenz"
 
@@ -5839,7 +5856,7 @@ msgstr "Rundenpunkte"
 msgid "Rounds"
 msgstr "Runden"
 
-#: admin/dbadmin.php:101 admin/dbbackup.php:106
+#: admin/dbadmin.php:101 admin/dbbackup.php:106 admin/dbequalize.php:231
 msgid "Rows"
 msgstr "Zeilen"
 
@@ -6330,9 +6347,19 @@ msgstr ""
 "Wähle einen Schlüssel und bearbeite jede unterstützte Sprache in einer "
 "eigenen Zeile."
 
+#: admin/dbequalize.php:230
+msgid "Select a nonzero count to inspect its rows."
+msgstr ""
+"Wählen Sie eine Anzahl größer als null aus, um die zugehörigen Zeilen zu "
+"prüfen."
+
 #: admin/addreservation.php:77
 msgid "Select a valid location from the list or add it first."
 msgstr "Waehle einen gueltigen Ort aus der Liste oder fuege ihn zuerst hinzu."
+
+#: admin/dbequalize.php:263
+msgid "Select all"
+msgstr "Alle auswählen"
 
 #: ext/index.php:190
 msgid "Select and Update"
@@ -7435,6 +7462,10 @@ msgstr ""
 msgid "There are %d players without a profile id. Run statistics anyway?"
 msgstr "Es gibt %d Spieler ohne Profil-ID. Statistiken trotzdem berechnen?"
 
+#: admin/dbequalize.php:247
+msgid "These rows require manual review."
+msgstr "Diese Zeilen müssen manuell geprüft werden."
+
 #: admin/spiritsettings.php:60
 msgid ""
 "These settings control how spirit scores are collected, shown, and locked "
@@ -7513,10 +7544,6 @@ msgstr ""
 "wurde. Benutzerkonten, globale Administratorrechte, Spielerprofilrechte, "
 "Pool-Sichtbarkeit und Sichtbarkeit im Administrationsmenü werden nicht "
 "geändert."
-
-#: admin/dbequalize.php:212
-msgid "This report counts rows that reference missing records."
-msgstr "Dieser Bericht zählt Zeilen, die auf fehlende Datensätze verweisen."
 
 #: user/scoresheethistory.php:757
 msgid "This saved state could not be read"

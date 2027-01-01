@@ -879,8 +879,8 @@ msgid "BULA"
 msgstr "BULA"
 
 #: admin/addserieformats.php:158 admin/addtimekeepertemplate.php:152
-#: admin/select_teams.php:160 spiritkeeper/editgame.php:99
-#: spiritkeeper/teamgames.php:127
+#: admin/dbequalize.php:241 admin/select_teams.php:160
+#: spiritkeeper/editgame.php:99 spiritkeeper/teamgames.php:127
 msgid "Back"
 msgstr "Takaisin"
 
@@ -1215,6 +1215,11 @@ msgstr ""
 "Siivoa orvot rivit asettamalla tyhjät vierasavaimet arvoon NULL tai poista/"
 "siirrä alirivit toiseen kohteeseen."
 
+#: admin/dbequalize.php:42
+#, php-format
+msgid "Cleaned up %d orphan rows."
+msgstr "Siivottiin %d orpoa riviä."
+
 #: admin/dbequalize.php:239 scorekeeper/addhalftime.php:116
 #: user/addresult.php:126
 msgid "Clear"
@@ -1239,6 +1244,14 @@ msgstr "Tyhjennä lopulliset sijoitukset"
 #: admin/finalstandings.php:154
 msgid "Clear saved final standings for this division?"
 msgstr "Tyhjennetäänkö tämän sarjan tallennetut lopulliset sijoitukset?"
+
+#: admin/dbequalize.php:257
+msgid "Clear selected references"
+msgstr "Tyhjennä valitut viittaukset"
+
+#: admin/dbequalize.php:252
+msgid "Clear the selected stale references?"
+msgstr "Tyhjennetäänkö valitut vanhentuneet viittaukset?"
 
 #: lib/data.functions.php:690
 #, php-format
@@ -1766,13 +1779,17 @@ msgstr "Poista rekisteröidyn käyttäjän tiedot"
 msgid "Delete scoresheet change history after archiving statistics"
 msgstr "Poista pöytäkirjan muutoshistoria tilastojen arkistoinnin jälkeen"
 
-#: admin/dbequalize.php:237
+#: admin/dbequalize.php:257 admin/dbequalize.php:327
 msgid "Delete selected"
 msgstr "Poista valitut"
 
 #: user/addspirit.php:67
 msgid "Delete spirit score"
 msgstr "Poista spirit-pisteet"
+
+#: admin/dbequalize.php:253
+msgid "Delete the selected orphan rows?"
+msgstr "Poistetaanko valitut orvot rivit?"
 
 #: admin/seasonpoints.php:204
 msgid "Delete this round?"
@@ -1817,8 +1834,8 @@ msgstr ""
 "oikeuksia, pelaajaprofiilin oikeuksia, lohkojen näkyvyyttä ja "
 "hallintavalikon näkyvyyttä ei muuteta."
 
-#: admin/poolgames.php:50 admin/poolgames.php:63 admin/reservations.php:33
-#: admin/seasongames.php:69 admin/seasons.php:56
+#: admin/dbequalize.php:37 admin/poolgames.php:50 admin/poolgames.php:63
+#: admin/reservations.php:33 admin/seasongames.php:69 admin/seasons.php:56
 #: plugins/lisence_modifier.php:94
 msgid "Deletion failed."
 msgstr "Poistaminen epäonnistui."
@@ -3806,10 +3823,6 @@ msgstr "Liitettyjä pelaajarivejä: %d"
 msgid "Links"
 msgstr "Linkit"
 
-#: admin/dbequalize.php:203
-msgid "List"
-msgstr "Listaus"
-
 #: games.php:328
 msgid "List (PDF)"
 msgstr "Listaus (PDF)"
@@ -4339,7 +4352,7 @@ msgstr "Uusi käännös"
 msgid "New user?"
 msgstr "Uusi käyttäjä?"
 
-#: admin/eventviewer.php:133
+#: admin/dbequalize.php:296 admin/eventviewer.php:133
 msgid "Next"
 msgstr "Seuraava"
 
@@ -4457,6 +4470,10 @@ msgstr "Ei nimeä"
 #: admin/dbequalize.php:47
 msgid "No orphan profiles found"
 msgstr "Yksinäisiä profiileja ei löytnyt"
+
+#: admin/dbequalize.php:245
+msgid "No orphan rows found."
+msgstr "Orpoja rivejä ei löytynyt."
 
 #: admin/spirit.php:530 admin/spirit.php:551
 msgid "No played games found missing Spiritkeeper submissions!"
@@ -5281,7 +5298,7 @@ msgstr "Edel. Joukkue"
 msgid "Preview bulk translations"
 msgstr "Esikatsele massakäännökset"
 
-#: admin/eventviewer.php:124
+#: admin/dbequalize.php:293 admin/eventviewer.php:124
 msgid "Previous"
 msgstr "Edellinen"
 
@@ -5431,7 +5448,7 @@ msgstr "Laske uudelleen"
 msgid "Recalculated"
 msgstr "Laskettu uudelleen"
 
-#: admin/dbequalize.php:213
+#: admin/dbequalize.php:231 admin/dbequalize.php:267
 msgid "Reference"
 msgstr "Viittaus"
 
@@ -5802,7 +5819,7 @@ msgstr "Kierroksen pisteet"
 msgid "Rounds"
 msgstr "Kierrokset"
 
-#: admin/dbadmin.php:101 admin/dbbackup.php:106
+#: admin/dbadmin.php:101 admin/dbbackup.php:106 admin/dbequalize.php:231
 msgid "Rows"
 msgstr "Rivejä"
 
@@ -6288,9 +6305,17 @@ msgstr ""
 msgid "Select a key and edit each supported language on its own row."
 msgstr "Valitse avain ja muokkaa jokaista tuettua kieltä omalla rivillään."
 
+#: admin/dbequalize.php:230
+msgid "Select a nonzero count to inspect its rows."
+msgstr "Valitse nollaa suurempi luku, niin näet sen rivit."
+
 #: admin/addreservation.php:77
 msgid "Select a valid location from the list or add it first."
 msgstr "Valitse pelipaikka listasta tai lisää se ensin."
+
+#: admin/dbequalize.php:263
+msgid "Select all"
+msgstr "Valitse kaikki"
 
 #: ext/index.php:190
 msgid "Select and Update"
@@ -7374,6 +7399,10 @@ msgstr "%d pelaajalta puuttuu profiili. Pelaajatilastoja ei luoda heille."
 msgid "There are %d players without a profile id. Run statistics anyway?"
 msgstr "%d pelaajalta puuttuu profiili. Tee tilastointi silti?"
 
+#: admin/dbequalize.php:247
+msgid "These rows require manual review."
+msgstr "Nämä rivit on tarkistettava käsin."
+
 #: admin/spiritsettings.php:60
 msgid ""
 "These settings control how spirit scores are collected, shown, and locked "
@@ -7447,11 +7476,6 @@ msgstr ""
 "Tämä estää vahinkomuutokset tapahtuman arkistoinnin jälkeen. Käyttäjätilejä, "
 "globaaleja ylläpitäjän oikeuksia, pelaajaprofiilin oikeuksia, lohkojen "
 "näkyvyyttä ja hallintavalikon näkyvyyttä ei muuteta."
-
-#: admin/dbequalize.php:212
-msgid "This report counts rows that reference missing records."
-msgstr ""
-"Tässä raportissa lasketaan rivit, jotka viittaavat puuttuviin tietueisiin."
 
 #: user/scoresheethistory.php:757
 msgid "This saved state could not be read"

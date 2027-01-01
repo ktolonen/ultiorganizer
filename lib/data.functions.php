@@ -1939,24 +1939,42 @@ class EventSnapshotService
     }
 }
 
-/** Count missing parents for legacy and polymorphic references in the admin report. */
-function DatabaseOrphanCounts()
+/** Definitions shared by the orphan report, row preview, and selected cleanup. */
+function DatabaseOrphanChecks()
 {
-    if (!isSuperAdmin()) {
-        die('Insufficient rights to check database references');
-    }
-    $queries = [];
+    $checks = [];
+    $add = static function ($name, $table, $where, $columns, $action = null) use (&$checks) {
+        $checks[$name] = compact('table', 'where', 'columns', 'action');
+    };
+    $identifiers = [
+        'team_pool' => ['team', 'pool'],
+        'specialranking' => ['frompool', 'fromplacing'],
+        'pool' => ['pool_id'],
+        'series' => ['series_id'],
+        'reservation' => ['id'],
+        'season_stats' => ['season'],
+        'series_stats' => ['series_id'],
+        'spirit_timeout' => ['spirit_timeout_id'],
+        'team_final_standing' => ['team_id'],
+        'team_spirit_stats' => ['team_id', 'category_id'],
+        'accreditationlog' => ['game', 'team', 'player', 'time'],
+        'userproperties' => ['prop_id', 'userid', 'name'],
+        'scorekeeper_grant' => ['grant_id', 'token_id'],
+        'passwordresetrequest' => ['userid', 'requested'],
+        'urls' => ['url_id', 'owner', 'owner_id'],
+        'game' => ['game_id'],
+    ];
     $relations = [
-        ['team_pool', 'pool', 'pool', 'pool_id'],
-        ['team_pool', 'team', 'team', 'team_id'],
-        ['specialranking', 'frompool', 'pool', 'pool_id'],
+        ['team_pool', 'pool', 'pool', 'pool_id', 'delete'],
+        ['team_pool', 'team', 'team', 'team_id', 'delete'],
+        ['specialranking', 'frompool', 'pool', 'pool_id', 'delete'],
         ['specialranking', 'scheduling_id', 'scheduling_name', 'scheduling_id'],
-        ['pool', 'follower', 'pool', 'pool_id', 'c.follower>0'],
+        ['pool', 'follower', 'pool', 'pool_id', 'follower', 'c.follower>0'],
         ['pool', 'series', 'series', 'series_id'],
         ['series', 'season', 'season', 'season_id'],
         ['reservation', 'season', 'season', 'season_id'],
-        ['season_stats', 'season', 'season', 'season_id'],
-        ['series_stats', 'series_id', 'series', 'series_id'],
+        ['season_stats', 'season', 'season', 'season_id', 'delete'],
+        ['series_stats', 'series_id', 'series', 'series_id', 'delete'],
         ['spirit_timeout', 'game', 'game', 'game_id'],
         ['team_final_standing', 'team_id', 'team', 'team_id'],
         ['team_final_standing', 'series', 'series', 'series_id'],
@@ -1965,25 +1983,30 @@ function DatabaseOrphanCounts()
         ['team_spirit_stats', 'series', 'series', 'series_id'],
         ['team_spirit_stats', 'season', 'season', 'season_id'],
         ['team_spirit_stats', 'category_id', 'spirit_category', 'category_id'],
-        ['accreditationlog', 'game', 'game', 'game_id', 'c.game>0'],
-        ['accreditationlog', 'player', 'player', 'player_id', 'c.player>0'],
-        ['accreditationlog', 'team', 'team', 'team_id', 'c.team>0'],
+        ['accreditationlog', 'game', 'game', 'game_id', null, 'c.game>0'],
+        ['accreditationlog', 'player', 'player', 'player_id', null, 'c.player>0'],
+        ['accreditationlog', 'team', 'team', 'team_id', null, 'c.team>0'],
         ['accreditationlog', 'userid', 'users', 'userid'],
-        ['userproperties', 'userid', 'users', 'userid'],
-        ['scorekeeper_grant', 'userid', 'users', 'userid'],
-        ['passwordresetrequest', 'userid', 'users', 'userid'],
-        ['urls', 'publisher_id', 'users', 'id', 'c.publisher_id>0'],
-        ['game', 'respteam', 'team', 'team_id', 'c.hometeam IS NOT NULL AND c.respteam>0'],
-        ['game', 'respteam', 'scheduling_name', 'scheduling_id', 'c.hometeam IS NULL AND c.respteam>0'],
-        ['game', 'scheduling_name_home', 'scheduling_name', 'scheduling_id', 'c.scheduling_name_home>0'],
-        ['game', 'scheduling_name_visitor', 'scheduling_name', 'scheduling_id', 'c.scheduling_name_visitor>0'],
-        ['game', 'name', 'scheduling_name', 'scheduling_id', 'c.name>0'],
+        ['userproperties', 'userid', 'users', 'userid', 'delete', "c.userid<>'anonymous'"],
+        ['scorekeeper_grant', 'userid', 'users', 'userid', 'delete'],
+        ['passwordresetrequest', 'userid', 'users', 'userid', 'delete'],
+        ['urls', 'publisher_id', 'users', 'id', null, 'c.publisher_id>0'],
+        ['game', 'respteam', 'team', 'team_id', null, 'c.hometeam IS NOT NULL AND c.respteam>0'],
+        ['game', 'respteam', 'scheduling_name', 'scheduling_id', null, 'c.hometeam IS NULL AND c.respteam>0'],
+        ['game', 'scheduling_name_home', 'scheduling_name', 'scheduling_id', null, 'c.scheduling_name_home>0'],
+        ['game', 'scheduling_name_visitor', 'scheduling_name', 'scheduling_id', null, 'c.scheduling_name_visitor>0'],
+        ['game', 'name', 'scheduling_name', 'scheduling_id', null, 'c.name>0'],
     ];
     foreach ($relations as $relation) {
         [$table, $field, $parent, $key] = $relation;
-        $where = $relation[4] ?? "c.$field IS NOT NULL";
-        $queries[] = "SELECT '$table.$field -> $parent' AS reference_name, COUNT(*) AS row_count FROM uo_$table c
-            WHERE $where AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE p.$key=c.$field)";
+        $where = $relation[5] ?? "c.$field IS NOT NULL";
+        $add(
+            "$table.$field -> $parent",
+            $table,
+            "$where AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE p.$key=c.$field)",
+            array_values(array_unique([...$identifiers[$table], $field])),
+            $relation[4] ?? null,
+        );
     }
 
     $targets = [
@@ -1996,42 +2019,165 @@ function DatabaseOrphanCounts()
         ['player', 'player_profile', 'profile_id', 'player', '', ['playeradmin']],
         ['reservation', 'reservation', 'id', '', '', ['resadmin', 'resgameadmin']],
     ];
+    $properties = ['prop_id', 'userid', 'value'];
     foreach ($targets as [$type, $parent, $key, $owner, $comments, $roles]) {
         if ($owner !== '') {
-            $queries[] = "SELECT 'urls.owner_id ($type)', COUNT(*) FROM uo_urls c
-                WHERE c.owner='$owner' AND c.owner_id IS NOT NULL
+            $add(
+                "urls.owner_id ($type)",
+                'urls',
+                "c.owner='$owner' AND c.owner_id IS NOT NULL
                 AND (c.owner<>'ultiorganizer' OR c.owner_id<>'0')
-                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CAST(p.$key AS CHAR)=c.owner_id)";
+                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CAST(p.$key AS CHAR)=c.owner_id)",
+                $identifiers['urls'],
+                'url',
+            );
         }
         if ($comments !== '') {
-            $queries[] = "SELECT 'comment.id ($type)', COUNT(*) FROM uo_comment c WHERE c.type IN ($comments)
-                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CAST(p.$key AS CHAR)=c.id)";
+            $add("comment.id ($type)", 'comment', "c.type IN ($comments)
+                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CAST(p.$key AS CHAR)=c.id)", ['type', 'id'], 'delete');
         }
         foreach ($roles as $role) {
-            $queries[] = "SELECT 'userrole ($role)', COUNT(*) FROM uo_userproperties c
-                WHERE c.name='userrole' AND c.value LIKE '$role:%'
-                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CONCAT('$role:',p.$key)=c.value)";
+            $add("userrole ($role)", 'userproperties', "c.name='userrole' AND c.value LIKE '$role:%'
+                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CONCAT('$role:',p.$key)=c.value)", $properties, 'delete');
         }
         if (in_array($type, ['season', 'series', 'pool', 'team'], true)) {
-            $queries[] = "SELECT 'poolselector ($type)', COUNT(*) FROM uo_userproperties c
-                WHERE c.name='poolselector' AND c.value LIKE '$type:%'
-                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CONCAT('$type:',p.$key)=c.value)";
+            $add("poolselector ($type)", 'userproperties', "c.name='poolselector' AND c.value LIKE '$type:%'
+                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CONCAT('$type:',p.$key)=c.value)", $properties, 'delete');
         }
     }
 
-    $queries[] = "SELECT 'editseason', COUNT(*) FROM uo_userproperties c WHERE c.name='editseason'
-        AND NOT EXISTS (SELECT 1 FROM uo_season p WHERE p.season_id=c.value)";
-    $queries[] = "SELECT 'api_token.scope_id (season)', COUNT(*) FROM uo_api_token c WHERE c.scope_type='season'
-        AND NOT EXISTS (SELECT 1 FROM uo_season p WHERE p.season_id=c.scope_id)";
-    $queries[] = "SELECT 'api_token.scope_id (user)', COUNT(*) FROM uo_api_token c WHERE c.scope_type='user'
-        AND NOT EXISTS (SELECT 1 FROM uo_users p WHERE p.userid=c.scope_id)";
-    $queries[] = "SELECT 'gameevent.info (media)', COUNT(*) FROM uo_gameevent c WHERE c.type='media'
-        AND NOT EXISTS (SELECT 1 FROM uo_urls p WHERE CAST(p.url_id AS CHAR)=c.info)";
-    $queries[] = "SELECT 'game -> game_pool (timetable)', COUNT(*) FROM uo_game c
-        WHERE NOT EXISTS (SELECT 1 FROM uo_game_pool p WHERE p.game=c.game_id AND p.timetable=1)";
+    $add('editseason', 'userproperties', "c.name='editseason' AND c.value IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM uo_season p WHERE p.season_id=c.value)", $properties, 'delete');
+    foreach (['season' => 'season_id', 'user' => 'userid'] as $scope => $key) {
+        $parent = $scope === 'user' ? 'users' : 'season';
+        $add("api_token.scope_id ($scope)", 'api_token', "c.scope_type='$scope'
+            AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE p.$key=c.scope_id)", ['token_id', 'scope_id']);
+    }
+    $add('gameevent.info (media)', 'gameevent', "c.type='media'
+        AND NOT EXISTS (SELECT 1 FROM uo_urls p WHERE CAST(p.url_id AS CHAR)=c.info)", ['game', 'num', 'info']);
+    $add(
+        'player_profile (unreferenced)',
+        'player_profile',
+        "NOT EXISTS (SELECT 1 FROM uo_player p WHERE p.profile_id=c.profile_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_player_stats p WHERE p.profile_id=c.profile_id)",
+        ['profile_id'],
+        'profile',
+    );
+    $add(
+        'scheduling_name (unreferenced)',
+        'scheduling_name',
+        "NOT EXISTS (SELECT 1 FROM uo_moveteams m WHERE m.scheduling_id=c.scheduling_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_specialranking r WHERE r.scheduling_id=c.scheduling_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_game g WHERE c.scheduling_id
+            IN (g.name,g.scheduling_name_home,g.scheduling_name_visitor,IF(g.hometeam IS NULL,g.respteam,NULL)))",
+        ['scheduling_id'],
+        'delete',
+    );
+    $add(
+        'game -> game_pool (timetable)',
+        'game',
+        "NOT EXISTS (SELECT 1 FROM uo_game_pool p WHERE p.game=c.game_id AND p.timetable=1)",
+        ['game_id', 'hometeam', 'visitorteam'],
+    );
     foreach ([['goal', 'scorer'], ['goal', 'assist'], ['defense', 'author']] as [$table, $field]) {
-        $queries[] = "SELECT '$table.$field -> played', COUNT(*) FROM uo_$table c WHERE c.$field>0
-            AND NOT EXISTS (SELECT 1 FROM uo_played p WHERE p.game=c.game AND p.player=c.$field)";
+        $add("$table.$field -> played", $table, "c.$field>0
+            AND NOT EXISTS (SELECT 1 FROM uo_played p WHERE p.game=c.game AND p.player=c.$field)", ['game', 'num', $field]);
+    }
+    return $checks;
+}
+
+/** Count missing references for each report entry. */
+function DatabaseOrphanCounts()
+{
+    if (!isSuperAdmin()) {
+        die('Insufficient rights to check database references');
+    }
+    $queries = [];
+    foreach (DatabaseOrphanChecks() as $name => $check) {
+        $name = DBEscapeString($name);
+        $queries[] = "SELECT '$name' AS reference_name, COUNT(*) AS row_count FROM uo_{$check['table']} c WHERE {$check['where']}";
     }
     return DBQueryToArrayUncached(implode(" UNION ALL ", $queries) . " ORDER BY row_count DESC, reference_name");
+}
+
+/** Preview up to 100 rows without exposing credentials or free-text record contents. */
+function DatabaseOrphanRows($reference, int $page)
+{
+    if (!isSuperAdmin()) {
+        die('Insufficient rights to check database references');
+    }
+    $check = DatabaseOrphanChecks()[$reference] ?? null;
+    if (!$check) {
+        return null;
+    }
+    $fields = 'c.' . implode(', c.', $check['columns']);
+    $offset = $page * 100;
+    $eligible = $check['action'] === 'url'
+        ? "NOT EXISTS (SELECT 1 FROM uo_gameevent e WHERE e.type='media' AND e.info=CAST(c.url_id AS CHAR))"
+        : (int) ($check['action'] !== null);
+    $rows = DBQueryToArrayUncached("SELECT $fields, $eligible AS can_clean
+        FROM uo_{$check['table']} c WHERE {$check['where']} ORDER BY $fields LIMIT 101 OFFSET $offset");
+    return ['rows' => array_slice($rows, 0, 100), 'more' => count($rows) > 100, 'action' => $check['action']];
+}
+
+/** Apply an allowlisted action to selected rows that still match the missing-reference check. */
+function CleanDatabaseOrphans($reference, array $selected)
+{
+    if (!isSuperAdmin()) {
+        die('Insufficient rights to clean database references');
+    }
+    $check = DatabaseOrphanChecks()[$reference] ?? null;
+    if (!$check || $check['action'] === null || count($selected) > 100) {
+        return 0;
+    }
+    $matches = [];
+    $profileIds = [];
+    foreach ($selected as $selection) {
+        $row = is_string($selection) ? json_decode($selection, true) : null;
+        if (!is_array($row) || array_keys($row) !== $check['columns']) {
+            continue;
+        }
+        $parts = [];
+        foreach ($row as $column => $value) {
+            if ($value !== null && !is_string($value) && !is_int($value)) {
+                continue 2;
+            }
+            $parts[] = $value === null
+                ? "c.$column IS NULL"
+                : "BINARY c.$column=BINARY '" . DBEscapeString($value) . "'";
+        }
+        $matches[] = '(' . implode(' AND ', $parts) . ')';
+        if ($check['action'] === 'profile') {
+            $id = (int) $row['profile_id'];
+            if ($id > 0 && (string) $id === (string) $row['profile_id']) {
+                $profileIds[] = $id;
+            }
+        }
+    }
+    if ($matches === []) {
+        return 0;
+    }
+
+    $where = "{$check['where']} AND (" . implode(' OR ', $matches) . ')';
+    if ($check['action'] === 'profile') {
+        $profiles = DBRunTransaction(fn() => DeleteUnreferencedPlayerProfiles($profileIds));
+        foreach ($profiles as $profile) {
+            DeleteProfileUpload('players', $profile['profile_id'], $profile['profile_image']);
+        }
+        $count = count($profiles);
+    } elseif ($check['action'] === 'follower') {
+        DBExecute("UPDATE uo_pool c SET c.follower=NULL WHERE $where");
+        $count = DBAffectedRows();
+    } else {
+        if ($check['action'] === 'url') {
+            $where .= " AND NOT EXISTS (SELECT 1 FROM uo_gameevent e WHERE e.type='media' AND e.info=CAST(c.url_id AS CHAR))";
+        }
+        DBExecute("DELETE c FROM uo_{$check['table']} c WHERE $where");
+        $count = DBAffectedRows();
+    }
+    if ($count > 0) {
+        CacheForgetNamespace('pool_moved_placings');
+        Log2('database', 'cleanup', "$reference ($count)");
+    }
+    return $count;
 }
