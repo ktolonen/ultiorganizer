@@ -311,7 +311,10 @@ if ($filter === 'orphans') {
                 unset($row['can_clean']);
                 $preview = $details['previews'][$index];
                 $fields = [];
-                foreach ($preview['fields'] as [$label, $value]) {
+                foreach ($preview['fields'] as [$label, $value, $name]) {
+                    if ($name !== null && $name !== '') {
+                        $value = U_($name) . ($value === null ? '' : " ($value)");
+                    }
                     $fields[] = utf8entities($label . ' ' . $value);
                 }
                 $html .= "<tr>";

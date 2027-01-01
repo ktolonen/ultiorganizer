@@ -6,7 +6,6 @@ require_once __DIR__ . '/player.functions.php';
 require_once __DIR__ . '/season.functions.php';
 require_once __DIR__ . '/spirit.functions.php';
 require_once __DIR__ . '/statistical.functions.php';
-require_once __DIR__ . '/translation.functions.php';
 denyDirectLibAccess(__FILE__);
 
 define('EVENT_SNAPSHOT_FORMAT', 'ultiorganizer.event-snapshot');
@@ -2305,16 +2304,19 @@ function DatabaseOrphanRows($reference, int $page)
             }
             $value = $row[$column];
             $type = $rowTargets[$index][$column] ?? null;
+            $name = null;
             if ($type !== null) {
                 $name = trim((string) ($names[$type][$value] ?? ''));
-                $value = $name === '' ? "#$value" : U_($name) . " (#$value)";
+                $value = "#$value";
             } elseif ($table === 'urls' && $column === 'name') {
-                $value = U_($value);
+                $name = $value;
+                $value = null;
             }
             $fields[] = [
                 ($column === 'owner_id' && $type !== null ? $entities[$type][0] : null)
                     ?? $labels[$column] ?? ($type === null ? _("ID") : $entities[$type][0]),
                 $value,
+                $name,
             ];
         }
         $title = match (true) {
