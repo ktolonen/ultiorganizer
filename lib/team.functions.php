@@ -1272,21 +1272,24 @@ function GetTeamPlayers()
 
 function RemovePlayer($playerId)
 {
+    $playerId = (int) $playerId;
     $playerInfo = PlayerInfo($playerId);
     if (!$playerInfo) {
         return false;
     }
-    if (hasEditPlayersRight($playerInfo['team'])) {
-        Log2("player", "delete", PlayerName($playerId));
-
-        $query = sprintf(
-            "DELETE FROM uo_player WHERE player_id='%s'",
-            DBEscapeString($playerId),
-        );
-        return DBQuery($query);
-    } else {
+    if (!hasEditPlayersRight($playerInfo['team'])) {
         die('Insufficient rights to remove player');
     }
+    $teamId = (int) $playerInfo['team'];
+    return DBRunTransaction(function () use ($playerId, $teamId) {
+        if (!DBQueryToValueUncached("SELECT player_id FROM uo_player WHERE player_id=$playerId AND team=$teamId FOR UPDATE")
+            || !CanDeletePlayer($playerId)) {
+            return false;
+        }
+        Log2("player", "delete", PlayerName($playerId));
+        DBExecute("DELETE FROM uo_accreditationlog WHERE player=$playerId");
+        return DBExecute("DELETE FROM uo_player WHERE player_id=$playerId");
+    });
 }
 
 function AddPlayer($teamId, $firstname, $lastname, $profileId, $num = -1, $regId = null)
@@ -1361,12 +1364,11 @@ function AddPlayer($teamId, $firstname, $lastname, $profileId, $num = -1, $regId
 
 function CanDeletePlayer($playerId)
 {
-    $query = sprintf(
-        "SELECT count(*) FROM uo_played WHERE player='%s'",
-        DBEscapeString($playerId),
-    );
-    $count = DBQueryToValue($query);
-    return ($count == 0);
+    $playerId = (int) $playerId;
+    return (bool) DBQueryToValueUncached("SELECT 1 FROM uo_player p WHERE p.player_id=$playerId
+        AND NOT EXISTS (SELECT 1 FROM uo_played WHERE player=p.player_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_goal WHERE scorer=p.player_id OR assist=p.player_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_defense WHERE author=p.player_id)");
 }
 
 function SetTeamProfile($profile)
@@ -1737,36 +1739,29 @@ function SetTeamSeeding($seriesId, $teamId, $seed)
 
 function DeleteTeam($teamId)
 {
-    $series = getTeamSeries($teamId);
-    if (hasEditTeamsRight($series)) {
-        if (!CanDeleteTeam($teamId)) {
-            return false;
-        }
-
-        Log2("team", "delete", TeamName($teamId));
-        $query = sprintf(
-            "DELETE FROM uo_userproperties WHERE value='teamadmin:%d'",
-            (int) $teamId,
-        );
-
-        DBQuery($query);
-
-        $query = sprintf(
-            "DELETE FROM uo_team_pool WHERE team='%s'",
-            DBEscapeString($teamId),
-        );
-
-        DBQuery($query);
-
-        $query = sprintf(
-            "DELETE FROM uo_team WHERE team_id=%d",
-            (int) $teamId,
-        );
-
-        DBQuery($query);
-    } else {
+    $teamId = (int) $teamId;
+    if (!hasEditTeamsRight(getTeamSeries($teamId))) {
         die('Insufficient rights to delete team');
     }
+    $deleted = DBRunTransaction(function () use ($teamId) {
+        $team = DBQueryToRowUncached("SELECT name FROM uo_team WHERE team_id=$teamId FOR UPDATE");
+        if (!$team || !CanDeleteTeam($teamId)) {
+            return null;
+        }
+        $image = DBQueryToValueUncached("SELECT profile_image FROM uo_team_profile WHERE team_id=$teamId");
+        DeleteTargetUserProperties('team', [$teamId]);
+        DeleteOwnedUrls('team', [$teamId]);
+        DBExecute("DELETE FROM uo_accreditationlog WHERE team=$teamId");
+        DBExecute("DELETE FROM uo_team_pool WHERE team=$teamId");
+        DBExecute("DELETE FROM uo_team WHERE team_id=$teamId");
+        Log2("team", "delete", $team['name']);
+        return ['image' => $image];
+    });
+    if ($deleted === null) {
+        return false;
+    }
+    DeleteProfileUpload('teams', $teamId, $deleted['image']);
+    return true;
 }
 
 function TeamHasConfirmedEnrollment($teamId)
@@ -1783,22 +1778,12 @@ function TeamHasConfirmedEnrollment($teamId)
 
 function CanDeleteTeam($teamId)
 {
-    $query = sprintf(
-        "SELECT count(*) FROM uo_game WHERE hometeam=%d OR visitorteam=%d",
-        (int) $teamId,
-        (int) $teamId,
-    );
-    $count = DBQueryToValue($query);
-    if ($count == 0) {
-        $query = sprintf(
-            "SELECT count(*) FROM uo_player WHERE team=%d",
-            (int) $teamId,
-        );
-        $count = DBQueryToValue($query);
-        return $count == 0 && !TeamHasConfirmedEnrollment($teamId);
-    } else {
-        return false;
-    }
+    $teamId = (int) $teamId;
+    $unused = DBQueryToValueUncached("SELECT 1 FROM uo_team t WHERE t.team_id=$teamId
+        AND NOT EXISTS (SELECT 1 FROM uo_game g
+            WHERE g.hometeam=t.team_id OR g.visitorteam=t.team_id OR (g.hometeam IS NOT NULL AND g.respteam=t.team_id))
+        AND NOT EXISTS (SELECT 1 FROM uo_player p WHERE p.team=t.team_id)");
+    return (bool) $unused && !TeamHasConfirmedEnrollment($teamId);
 }
 
 function AddTeamProfileUrl($teamId, $type, $url, $name)
@@ -1822,12 +1807,7 @@ function AddTeamProfileUrl($teamId, $type, $url, $name)
 function RemoveTeamProfileUrl($teamId, $urlId)
 {
     if (isSuperAdmin() || hasEditPlayersRight($teamId)) {
-        $query = sprintf(
-            "DELETE FROM uo_urls WHERE url_id=%d AND owner='team' AND owner_id='%s'",
-            (int) $urlId,
-            DBEscapeString($teamId),
-        );
-        return DBQuery($query);
+        return DBRunTransaction(fn() => DeleteOwnedUrls('team', [$teamId], (int) $urlId));
     } else {
         die('Insufficient rights to remove url');
     }

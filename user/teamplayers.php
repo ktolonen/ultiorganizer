@@ -23,14 +23,11 @@ if (!$teaminfo) {
 
 if (!empty($_POST['remove_x'])) {
     $id = $_POST['hiddenDeleteId'];
-    $games = PlayerSeasonPlayedGames($id, $teaminfo['season']);
-    if ($games) {
-        $playerInfo = PlayerInfo($id);
+    $playerInfo = PlayerInfo($id);
+    if ($playerInfo && (int) $playerInfo['team'] === (int) $teamId && !RemovePlayer($id)) {
         echo "<div style='width:100%'>
-			<p class='warning'><i>" . utf8entities($playerInfo['firstname'] . " " . $playerInfo['lastname']) . "</i> " . _("cannot be removed from the roster") . ".
-			" . _("Games played in the team:") . " " . $games . "</p></div>";
-    } else {
-        RemovePlayer($id);
+                <p class='warning'><i>" . utf8entities($playerInfo['firstname'] . " " . $playerInfo['lastname']) . "</i> "
+            . _("cannot be removed from the roster") . ".</p></div>";
     }
 } elseif (!empty($_POST['add'])) {
     // An empty field means no jersey number. 0 is a number of its own, so it

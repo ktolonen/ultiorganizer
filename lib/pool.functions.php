@@ -1149,10 +1149,13 @@ function PoolIsAllMoved($topool)
  * @param int $mvgames: 0 - all, 1 - nothing, 2 - mutual
  * @return array of game ids to move
  */
-function PoolGetGamesToMove($poolId, $mvgames)
+function PoolGetGamesToMove($poolId, $mvgames, $confirmedOnly = false)
 {
     $games = [];
     $moves = PoolMovingsToPool($poolId);
+    if ($confirmedOnly) {
+        $moves = array_filter($moves, fn($move) => (bool) $move['ismoved']);
+    }
     foreach ($moves as $row) {
         $team = PoolTeamFromStandings($row['frompool'], $row['fromplacing']);
         if (empty($team['team_id'])) {
@@ -1174,8 +1177,7 @@ function PoolGetGamesToMove($poolId, $mvgames)
                 }
             }
         } elseif ($mvgames == 2) {
-            $moves2 = PoolMovingsToPool($poolId);
-            foreach ($moves2 as $row2) {
+            foreach ($moves as $row2) {
                 $team2 = PoolTeamFromStandings($row2['frompool'], $row2['fromplacing']);
                 if (empty($team2['team_id'])) {
                     continue;
@@ -1542,24 +1544,33 @@ function CopyPoolTemplate(int $templateId): int
  */
 function DeletePool($poolId)
 {
+    $poolId = (int) $poolId;
     $poolInfo = PoolInfo($poolId);
-    if (hasEditSeasonSeriesRight($poolInfo['season'])) {
-        $poolId = (int) $poolId;
-        DBTransactionBegin();
-        try {
-            DBQuery("UPDATE uo_pool SET follower=NULL WHERE follower=$poolId");
-            DBQuery("DELETE FROM uo_pool WHERE pool_id=$poolId");
-            DBQuery("DELETE FROM uo_moveteams WHERE frompool=$poolId OR topool=$poolId");
-            DBTransactionCommit();
-        } catch (Throwable $error) {
-            DBTransactionRollback();
-            throw $error;
-        }
-        CacheForgetNamespace('pool_moved_placings');
-        Log2("pool", "delete", U_($poolInfo['name']));
-    } else {
+    if (!$poolInfo || !hasEditSeasonSeriesRight($poolInfo['season'])) {
         die('Insufficient rights to delete pool');
     }
+
+    $deleted = DBRunTransaction(function () use ($poolId) {
+        if (!DBQueryToValueUncached("SELECT pool_id FROM uo_pool WHERE pool_id=$poolId FOR UPDATE") || !CanDeletePool($poolId)) {
+            return false;
+        }
+        $names = DBQueryToArrayUncached("SELECT scheduling_id FROM uo_moveteams WHERE frompool=$poolId OR topool=$poolId
+            UNION SELECT scheduling_id FROM uo_specialranking WHERE frompool=$poolId");
+        DBExecute("UPDATE uo_pool SET follower=NULL WHERE follower=$poolId");
+        DBExecute("DELETE FROM uo_team_pool WHERE pool=$poolId");
+        DBExecute("DELETE FROM uo_specialranking WHERE frompool=$poolId");
+        SetComment(COMMENT_TYPE_POOL, $poolId, '');
+        DeleteOwnedUrls('pool', [$poolId]);
+        DeleteTargetUserProperties('pool', [$poolId]);
+        DBExecute("DELETE FROM uo_pool WHERE pool_id=$poolId");
+        DeleteUnusedSchedulingNames(array_column($names, 'scheduling_id'));
+        return true;
+    });
+    if ($deleted) {
+        CacheForgetNamespace('pool_moved_placings');
+        Log2("pool", "delete", U_($poolInfo['name']));
+    }
+    return $deleted;
 }
 
 /**
@@ -2344,25 +2355,20 @@ function PoolDeleteMove($frompool, $fromplacing)
     if (hasEditTeamsRight($poolInfo['series'])) {
         // Generated games keep the move's scheduling name and are not updated
         // by a later move, so report the name for the page to warn about.
-        $usedName = DBQueryToValue(sprintf(
-            "SELECT sn.name FROM uo_moveteams mt
-                INNER JOIN uo_scheduling_name sn ON (sn.scheduling_id=mt.scheduling_id)
-            WHERE mt.frompool=%d AND mt.fromplacing=%d
-                AND EXISTS (SELECT 1 FROM uo_game g
-                    WHERE g.scheduling_name_home=mt.scheduling_id OR g.scheduling_name_visitor=mt.scheduling_id)",
-            (int) $frompool,
-            (int) $fromplacing,
-        ));
-
-        $query = sprintf(
-            "DELETE FROM uo_moveteams WHERE frompool=%d AND fromplacing=%d",
-            (int) $frompool,
-            (int) $fromplacing,
-        );
-
-        DBQuery($query);
-        CacheForgetNamespace('pool_moved_placings');
-        return $usedName === null ? null : (string) $usedName;
+        $frompool = (int) $frompool;
+        $fromplacing = (int) $fromplacing;
+        return DBRunTransaction(function () use ($frompool, $fromplacing) {
+            $where = "mt.frompool=$frompool AND mt.fromplacing=$fromplacing";
+            $move = DBQueryToRowUncached("SELECT mt.scheduling_id, sn.name,
+                EXISTS (SELECT 1 FROM uo_game g WHERE mt.scheduling_id
+                    IN (g.scheduling_name_home,g.scheduling_name_visitor)) AS used
+                FROM uo_moveteams mt LEFT JOIN uo_scheduling_name sn ON sn.scheduling_id=mt.scheduling_id
+                WHERE $where FOR UPDATE");
+            DBExecute("DELETE mt FROM uo_moveteams mt WHERE $where");
+            DeleteUnusedSchedulingNames([$move['scheduling_id'] ?? null]);
+            CacheForgetNamespace('pool_moved_placings');
+            return empty($move['used']) ? null : $move['name'];
+        });
     } else {
         die('Insufficient rights to move teams');
     }
@@ -2377,74 +2383,62 @@ function PoolDeleteMove($frompool, $fromplacing)
  */
 function PoolUndoMove($frompool, $fromplacing, $topool)
 {
+    $frompool = (int) $frompool;
+    $fromplacing = (int) $fromplacing;
+    $topool = (int) $topool;
     $poolInfo = PoolInfo($frompool);
     $toPoolInfo = PoolInfo($topool);
-    if (hasEditTeamsRight($poolInfo['series']) && $toPoolInfo && hasEditTeamsRight($toPoolInfo['series'])) {
-
-        // delete moved games
-        $query = sprintf(
-            "DELETE FROM uo_game_pool WHERE pool=%d AND timetable=0",
-            (int) $topool,
-        );
-        DBQuery($query);
-
-        $query = sprintf(
-            "UPDATE uo_moveteams SET ismoved=0 WHERE frompool=%d AND fromplacing=%d",
-            (int) $frompool,
-            (int) $fromplacing,
-        );
-
-        DBQuery($query);
-
-        $query = sprintf(
-            "SELECT scheduling_id FROM uo_moveteams WHERE frompool=%d AND fromplacing=%d",
-            (int) $frompool,
-            (int) $fromplacing,
-        );
-
-        $result = DBQueryToRow($query);
-        $homesched = $result['scheduling_id'];
-
-        //replace real team with pseudo team in games
-        $query = sprintf(
-            "UPDATE uo_game SET
-            hometeam=NULL WHERE scheduling_name_home=%d",
-            (int) $result['scheduling_id'],
-        ); // FIXME set respteam to scheduling_team
-
-        DBQuery($query);
-        $vissched = $result['scheduling_id'];
-
-        $query = sprintf(
-            "UPDATE uo_game SET
-            visitorteam=NULL WHERE scheduling_name_visitor=%d",
-            (int) $result['scheduling_id'],
-        );
-
-        DBQuery($query);
-
-        $team = PoolTeamFromStandings($frompool, $fromplacing, $poolInfo['type'] != 2); // do not count BYE team if we are moving to a playoff pool
-
-        PoolDeleteTeam($topool, $team['team_id']);
-
-
-        //     $query = sprintf("DELETE FROM uo_team_pool WHERE
-        //                 team=%d AND pool=%d",
-        //     (int)$team['team_id'],
-        //     (int)$topool);
-        //     DBQuery($query);
-
-        //     //update team pool
-        //     $query = sprintf("UPDATE uo_team SET
-        //             pool=%d WHERE team_id=%d",
-        //     (int)$frompool,
-        //     (int)$team['team_id']);
-
-        //     DBQuery($query);
-
-    } else {
+    if (!$poolInfo || !$toPoolInfo || !hasEditTeamsRight($poolInfo['series']) || !hasEditTeamsRight($toPoolInfo['series'])) {
         die('Insufficient rights to move teams');
     }
+
+    DBRunTransaction(function () use ($frompool, $fromplacing, $topool, $poolInfo, $toPoolInfo) {
+        $where = "frompool=$frompool AND fromplacing=$fromplacing AND topool=$topool";
+        $move = DBQueryToRowUncached("SELECT scheduling_id, ismoved FROM uo_moveteams WHERE $where FOR UPDATE");
+        if (!$move || !$move['ismoved']) {
+            return;
+        }
+        $team = PoolTeamFromStandings($frompool, $fromplacing, $poolInfo['type'] != 2);
+        if (!empty($team['team_id']) && !CanDeleteTeamFromPool($topool, $team['team_id'])) {
+            return;
+        }
+
+        $carryover = PoolGetGamesToMove($topool, (int) $toPoolInfo['mvgames'], true);
+        DBExecute("UPDATE uo_moveteams SET ismoved=0 WHERE $where");
+        $removed = array_diff($carryover, PoolGetGamesToMove($topool, (int) $toPoolInfo['mvgames'], true));
+        if ($removed !== []) {
+            $games = implode(',', array_map('intval', $removed));
+            DBExecute("DELETE FROM uo_game_pool WHERE pool=$topool AND timetable=0 AND game IN ($games)");
+        }
+
+        $name = (int) $move['scheduling_id'];
+        if ($name > 0) {
+            DBExecute("UPDATE uo_game g JOIN uo_game_pool gp ON gp.game=g.game_id AND gp.timetable=1
+                SET g.respteam=IF(g.respteam=g.hometeam,$name,NULL), g.hometeam=NULL
+                WHERE gp.pool=$topool AND g.scheduling_name_home=$name");
+            DBExecute("UPDATE uo_game g JOIN uo_game_pool gp ON gp.game=g.game_id AND gp.timetable=1
+                SET g.visitorteam=NULL WHERE gp.pool=$topool AND g.scheduling_name_visitor=$name");
+        }
+        if (!empty($team['team_id'])) {
+            PoolDeleteTeam($topool, $team['team_id']);
+        }
+        CacheForgetNamespace('pool_moved_placings');
+    });
+}
+
+/** Remove only supplied scheduling names that no surviving game or move uses. */
+function DeleteUnusedSchedulingNames(array $nameIds)
+{
+    $nameIds = array_filter(array_unique(array_map('intval', $nameIds)));
+    if ($nameIds === []) {
+        return;
+    }
+    $ids = implode(',', $nameIds);
+    DBExecute("DELETE sn FROM uo_scheduling_name sn WHERE sn.scheduling_id IN ($ids)
+        AND NOT EXISTS (SELECT 1 FROM uo_moveteams m WHERE m.scheduling_id=sn.scheduling_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_specialranking r WHERE r.scheduling_id=sn.scheduling_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_game g WHERE sn.scheduling_id
+            IN (g.name,g.scheduling_name_home,g.scheduling_name_visitor,IF(g.hometeam IS NULL,g.respteam,NULL)))");
 }
 
 function PoolConfirmMoves($poolId, $visible = null)
@@ -2548,30 +2542,10 @@ function PseudoTeamsOnly($poolId)
  */
 function CanDeletePool($poolId)
 {
-    $query = sprintf(
-        "SELECT count(*) FROM uo_team WHERE pool=%d",
-        (int) $poolId,
-    );
-    $count = DBQueryToValue($query);
-    if ($count == 0) {
-        $query = sprintf(
-            "SELECT count(*) FROM uo_game_pool WHERE pool=%d AND timetable=1",
-            (int) $poolId,
-        );
-        $count = DBQueryToValue($query);
-        if ($count == 0) {
-            $query = sprintf(
-                "SELECT count(*) FROM uo_game_pool WHERE pool=%d",
-                (int) $poolId,
-            );
-            $count = DBQueryToValue($query);
-            return $count == 0;
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
+    $poolId = (int) $poolId;
+    return (bool) DBQueryToValueUncached("SELECT 1 FROM uo_pool p WHERE p.pool_id=$poolId
+        AND NOT EXISTS (SELECT 1 FROM uo_team WHERE pool=p.pool_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_game_pool WHERE pool=p.pool_id)");
 }
 
 /**

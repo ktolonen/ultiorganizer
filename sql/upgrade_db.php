@@ -1722,6 +1722,39 @@ function upgrade108()
     );
 }
 
+function upgrade109()
+{
+    // Installations missing these foreign keys can have rows that would block
+    // the ALTER TABLE statements below. Remove rows with missing required
+    // parents before restoring the constraints.
+    runQuery("DELETE st FROM uo_spirit_timeout st LEFT JOIN uo_game g ON g.game_id=st.game
+        WHERE st.game IS NOT NULL AND g.game_id IS NULL");
+    runQuery("DELETE fs FROM uo_team_final_standing fs
+        LEFT JOIN uo_team t ON t.team_id=fs.team_id
+        LEFT JOIN uo_series d ON d.series_id=fs.series
+        LEFT JOIN uo_season s ON s.season_id=fs.season
+        WHERE t.team_id IS NULL OR d.series_id IS NULL OR s.season_id IS NULL");
+    runQuery("DELETE ss FROM uo_team_spirit_stats ss
+        LEFT JOIN uo_team t ON t.team_id=ss.team_id
+        LEFT JOIN uo_spirit_category c ON c.category_id=ss.category_id
+        WHERE t.team_id IS NULL OR c.category_id IS NULL");
+
+    // Keep team spirit statistics when only the optional event or division is missing.
+    runQuery("UPDATE uo_team_spirit_stats ss LEFT JOIN uo_season s ON s.season_id=ss.season
+        SET ss.season=NULL WHERE ss.season IS NOT NULL AND s.season_id IS NULL");
+    runQuery("UPDATE uo_team_spirit_stats ss LEFT JOIN uo_series d ON d.series_id=ss.series
+        SET ss.series=NULL WHERE ss.series IS NOT NULL AND d.series_id IS NULL");
+
+    addForeignKey('uo_spirit_timeout', 'fk_spirit_timeout_game', "FOREIGN KEY (`game`) REFERENCES `uo_game` (`game_id`) ON DELETE CASCADE ON UPDATE CASCADE");
+    addForeignKey('uo_team_final_standing', 'fk_team_final_standing_season', "FOREIGN KEY (`season`) REFERENCES `uo_season` (`season_id`) ON DELETE CASCADE ON UPDATE CASCADE");
+    addForeignKey('uo_team_final_standing', 'fk_team_final_standing_series', "FOREIGN KEY (`series`) REFERENCES `uo_series` (`series_id`) ON DELETE CASCADE ON UPDATE CASCADE");
+    addForeignKey('uo_team_final_standing', 'fk_team_final_standing_team', "FOREIGN KEY (`team_id`) REFERENCES `uo_team` (`team_id`) ON DELETE CASCADE ON UPDATE CASCADE");
+    addForeignKey('uo_team_spirit_stats', 'fk_team_spirit_stats_team', "FOREIGN KEY (`team_id`) REFERENCES `uo_team` (`team_id`) ON DELETE CASCADE ON UPDATE CASCADE");
+    addForeignKey('uo_team_spirit_stats', 'fk_team_spirit_stats_category', "FOREIGN KEY (`category_id`) REFERENCES `uo_spirit_category` (`category_id`) ON DELETE CASCADE ON UPDATE CASCADE");
+    addForeignKey('uo_team_spirit_stats', 'fk_team_spirit_stats_series', "FOREIGN KEY (`series`) REFERENCES `uo_series` (`series_id`) ON DELETE SET NULL ON UPDATE CASCADE");
+    addForeignKey('uo_team_spirit_stats', 'fk_team_spirit_stats_season', "FOREIGN KEY (`season`) REFERENCES `uo_season` (`season_id`) ON DELETE SET NULL ON UPDATE CASCADE");
+}
+
 function upgradeGamePoolSeasonJoinSql($gameAlias, $poolAlias)
 {
     if (hasColumn('uo_game', 'pool')) {

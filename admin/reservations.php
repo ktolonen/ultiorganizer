@@ -29,7 +29,9 @@ if (!hasReservationsPageAccess($season)) {
 
 if (!empty($_POST['remove_x'])) {
     $id = $_POST['hiddenDeleteId'];
-    RemoveReservation($id, $season);
+    if (!RemoveReservation($id, $season)) {
+        $html .= "<p class='warning'>" . _("Deletion failed.") . "</p>";
+    }
     $_POST['searchreservation'] = "1"; //do not hide search results
 }
 if (isset($_POST['schedule']) && isset($_POST['reservations'])) {

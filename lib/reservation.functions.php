@@ -320,8 +320,14 @@ function RemoveReservation($id, $season)
 {
     $reservationSeason = ReservationSeason($id);
     if (isSuperAdmin() || (isSeasonAdmin($season) && $reservationSeason === $season)) {
-        $query = sprintf("DELETE FROM uo_reservation WHERE id=%d", (int) $id);
-        DBQuery($query);
+        $id = (int) $id;
+        return DBRunTransaction(function () use ($id) {
+            if (!DBQueryToValueUncached("SELECT id FROM uo_reservation WHERE id=$id FOR UPDATE") || !CanDeleteReservation($id)) {
+                return false;
+            }
+            DeleteTargetUserProperties('reservation', [$id]);
+            return DBExecute("DELETE FROM uo_reservation WHERE id=$id");
+        });
     } else {
         die('Insufficient rights to remove location');
     }
@@ -420,6 +426,6 @@ function CanDeleteReservation($reservationId)
         "SELECT count(*) FROM uo_game WHERE reservation=%d",
         (int) $reservationId,
     );
-    $result = DBQueryToValue($query);
+    $result = DBQueryToValueUncached($query);
     return $result == 0;
 }

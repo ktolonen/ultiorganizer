@@ -544,18 +544,22 @@ function SeriesEnrolledTeams($seriesId)
  */
 function DeleteSeries($seriesId)
 {
+    $seriesId = (int) $seriesId;
     $seriesInfo = SeriesInfo($seriesId);
-    if (hasEditSeasonSeriesRight($seriesInfo['season'])) {
-        Log2("series", "delete", SeriesName($seriesId));
-        $query = sprintf(
-            "DELETE FROM uo_series WHERE series_id='%d'",
-            (int) $seriesId,
-        );
-
-        return DBQuery($query);
+    if (!$seriesInfo || !hasEditSeasonSeriesRight($seriesInfo['season'])) {
+        return null;
     }
-
-    return null;
+    return DBRunTransaction(function () use ($seriesId) {
+        if (!DBQueryToValueUncached("SELECT series_id FROM uo_series WHERE series_id=$seriesId FOR UPDATE") || !CanDeleteSeries($seriesId)) {
+            return false;
+        }
+        Log2("series", "delete", SeriesName($seriesId));
+        SetComment(COMMENT_TYPE_SERIES, $seriesId, '');
+        DeleteOwnedUrls('series', [$seriesId]);
+        DeleteTargetUserProperties('series', [$seriesId]);
+        DBExecute("DELETE FROM uo_series_stats WHERE series_id=$seriesId");
+        return DBExecute("DELETE FROM uo_series WHERE series_id=$seriesId");
+    });
 }
 
 /**
@@ -931,21 +935,10 @@ function ConfirmEnrolledTeam($seriesId, $id)
  */
 function CanDeleteSeries($seriesId)
 {
-    $query = sprintf(
-        "SELECT count(*) FROM uo_pool WHERE series='%s'",
-        DBEscapeString($seriesId),
-    );
-    $result = DBQueryToValue($query);
-    if ($result == 0) {
-        $query = sprintf(
-            "SELECT count(*) FROM uo_team WHERE series='%s'",
-            DBEscapeString($seriesId),
-        );
-        $result = DBQueryToValue($query);
-        return $result == 0;
-    } else {
-        return false;
-    }
+    $seriesId = (int) $seriesId;
+    return (bool) DBQueryToValueUncached("SELECT 1 FROM uo_series s WHERE s.series_id=$seriesId
+        AND NOT EXISTS (SELECT 1 FROM uo_pool p WHERE p.series=s.series_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_team t WHERE t.series=s.series_id)");
 }
 
 /**

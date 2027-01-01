@@ -71,3 +71,18 @@ Confirm with `SELECT MAX(version) FROM uo_database` against `DB_VERSION`. Recove
 - Use nullable columns or defaults when possible.
 - If a destructive change is required, migrate data before removing or renaming old structures.
 - Do not rely on manual production DB edits outside the schema file and upgrade functions.
+
+## Version 109
+
+Version 109 restores missing foreign keys for spirit stoppages, final
+standings and team spirit statistics. The database validates existing
+references when adding a foreign key. Before adding the constraints, the
+upgrade deletes:
+
+- Spirit stoppages whose game ID points to a missing game.
+- Final standings whose team, division or event is missing.
+- Team spirit statistics whose team or spirit category is missing.
+
+Team spirit statistics with a missing optional event or division are kept with
+that reference cleared. The Database equalization orphan report covers other
+legacy references.

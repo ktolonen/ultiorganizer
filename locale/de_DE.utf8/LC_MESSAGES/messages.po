@@ -882,13 +882,17 @@ msgstr "Gastteam"
 msgid "Away team forfeited"
 msgstr "Gastteam kampflos"
 
+#: lib/data.functions.php:2254
+msgid "Away team scheduling name"
+msgstr "Auswärtsteamname im Spielplan"
+
 #: cust/bula/head.php:12
 msgid "BULA"
 msgstr "BULA"
 
 #: admin/addserieformats.php:158 admin/addtimekeepertemplate.php:152
-#: admin/select_teams.php:160 spiritkeeper/editgame.php:99
-#: spiritkeeper/teamgames.php:127
+#: admin/dbequalize.php:241 admin/select_teams.php:160
+#: spiritkeeper/editgame.php:99 spiritkeeper/teamgames.php:127
 msgid "Back"
 msgstr "Zurück"
 
@@ -1226,10 +1230,45 @@ msgstr ""
 "Bereinige verwaiste Eintraege, indem nullable Fremdschluessel auf NULL "
 "gesetzt oder untergeordnete Zeilen geloescht bzw. neu zugewiesen werden."
 
+#: admin/dbequalize.php:42
+#, php-format
+msgid "Cleaned up %d orphan rows."
+msgstr "%d verwaiste Zeilen bereinigt."
+
+#: admin/dbequalize.php:259
+msgid "Cleanup clears the following pool reference and keeps the pool."
+msgstr ""
+"Die Bereinigung leert den Verweis auf die nachfolgende Gruppe und behält die "
+"Gruppe bei."
+
+#: admin/dbequalize.php:261
+msgid "Cleanup deletes the link only if no game media entry uses it."
+msgstr ""
+"Die Bereinigung löscht den Link nur, wenn ihn kein Medienereignis eines "
+"Spiels verwendet."
+
+#: admin/dbequalize.php:260
+msgid ""
+"Cleanup deletes the unreferenced player profile and its uploaded profile "
+"image."
+msgstr ""
+"Die Bereinigung löscht das Spielendenprofil ohne Verweise und sein "
+"hochgeladenes Profilbild."
+
 #: admin/dbequalize.php:239 scorekeeper/addhalftime.php:116
 #: user/addresult.php:126
 msgid "Clear"
 msgstr "Löschen"
+
+#: admin/dbequalize.php:258
+msgid "Clear all eligible references"
+msgstr "Alle bereinigbaren Referenzen leeren"
+
+#: admin/dbequalize.php:256
+msgid "Clear all eligible stale references in this category across all pages?"
+msgstr ""
+"Alle bereinigbaren ungültigen Referenzen dieser Kategorie auf allen Seiten "
+"leeren?"
 
 #: admin/serverconf.php:453
 msgid "Clear cache"
@@ -1250,6 +1289,14 @@ msgstr "Endplatzierungen löschen"
 #: admin/finalstandings.php:154
 msgid "Clear saved final standings for this division?"
 msgstr "Gespeicherte Endplatzierungen für diese Division löschen?"
+
+#: admin/dbequalize.php:257
+msgid "Clear selected references"
+msgstr "Ausgewählte Referenzen leeren"
+
+#: admin/dbequalize.php:252
+msgid "Clear the selected stale references?"
+msgstr "Die ausgewählten ungültigen Referenzen leeren?"
 
 #: lib/data.functions.php:690
 #, php-format
@@ -1731,6 +1778,15 @@ msgstr "Defensivaktionen"
 msgid "Delete"
 msgstr "Löschen"
 
+#: admin/dbequalize.php:257
+msgid "Delete all eligible orphan rows in this category across all pages?"
+msgstr ""
+"Alle löschbaren verwaisten Zeilen dieser Kategorie auf allen Seiten löschen?"
+
+#: admin/dbequalize.php:258
+msgid "Delete all eligible rows"
+msgstr "Alle löschbaren Zeilen löschen"
+
 #: scorekeeper/addcomment.php:39 spiritkeeper/editgame.php:119
 #: spiritkeeper/submitsotg.php:94 user/addscoresheet.php:725
 #: user/addspirit.php:29
@@ -1783,13 +1839,17 @@ msgid "Delete scoresheet change history after archiving statistics"
 msgstr ""
 "Änderungsverlauf des Spielberichts nach dem Archivieren der Statistik löschen"
 
-#: admin/dbequalize.php:237
+#: admin/dbequalize.php:257 admin/dbequalize.php:327
 msgid "Delete selected"
 msgstr "Ausgewähltes löschen"
 
 #: user/addspirit.php:67
 msgid "Delete spirit score"
 msgstr "Spirit-Wertung loeschen"
+
+#: admin/dbequalize.php:253
+msgid "Delete the selected orphan rows?"
+msgstr "Die ausgewählten verwaisten Zeilen löschen?"
 
 #: admin/seasonpoints.php:204
 msgid "Delete this round?"
@@ -1833,6 +1893,12 @@ msgstr ""
 "der Archivierung des Events zu verhindern. Benutzerkonten, globale "
 "Administratorrechte, Spielerprofilrechte, Pool-Sichtbarkeit und Sichtbarkeit "
 "im Administrationsmenü werden nicht geändert."
+
+#: admin/dbequalize.php:37 admin/poolgames.php:50 admin/poolgames.php:63
+#: admin/reservations.php:33 admin/seasongames.php:69 admin/seasons.php:56
+#: plugins/lisence_modifier.php:94
+msgid "Deletion failed."
+msgstr "Löschen fehlgeschlagen."
 
 #: admin/adduser.php:112
 msgid "Deliver the password to the user manually."
@@ -1940,6 +2006,10 @@ msgstr "Liga-/Klassenverantwortlicher"
 #: admin/seriesseeding.php:25
 msgid "Division seeding"
 msgstr "Setzliste Klasse/Liga"
+
+#: lib/data.functions.php:2140
+msgid "Division statistics record"
+msgstr "Datensatz der Divisionsstatistik"
 
 #: seriesstatus.php:119
 msgid "Division statistics:"
@@ -2241,6 +2311,10 @@ msgstr "Gib die Spieler fuer dieses Spiel ein."
 msgid "Enter your new password below."
 msgstr "Gib unten dein neues Passwort ein."
 
+#: lib/data.functions.php:2237
+msgid "Entry"
+msgstr "Eintrag"
+
 #: admin/dbadmin.php:73
 msgid "Equalization"
 msgstr "Vereinheitlichung"
@@ -2514,6 +2588,10 @@ msgstr "Spielfelder"
 msgid "Field position/role"
 msgstr "Position/Rolle"
 
+#: lib/data.functions.php:2138 lib/data.functions.php:2188
+msgid "Field reservation"
+msgstr "Platzreservierung"
+
 #: menufunctions.php:396
 msgid "Field reservations"
 msgstr "Platzreservierungen"
@@ -2580,6 +2658,10 @@ msgstr "Endergebnis"
 #: admin/editgame.php:139
 msgid "Final scores"
 msgstr "Endergebnisse"
+
+#: lib/data.functions.php:2142
+msgid "Final standing"
+msgstr "Endplatzierung"
 
 #: menufunctions.php:519 menufunctions.php:692 seasonlist.php:33 teams.php:49
 #: admin/finalstandings.php:15 admin/finalstandings.php:21
@@ -2663,6 +2745,10 @@ msgstr "Folge den Anweisungen in der Email, um die Adresse zu bestätigen"
 #: register.php:102
 msgid "Follow the link in the email to confirm your registration."
 msgstr "Folge dem Link in der Email, um die Registrierung zu bestätigen."
+
+#: lib/data.functions.php:2251
+msgid "Following pool"
+msgstr "Nachfolgende Gruppe"
 
 #: frontpage.php:40
 msgid "For feedback, improvement ideas, or any other questions, contact:"
@@ -2861,10 +2947,6 @@ msgid "Game finished: write final score and get captain's signature."
 msgstr ""
 "Spiel beendet: Endergebnis eintragen und Unterschrift des Kapitaens einholen."
 
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "Game has"
-msgstr "Spiele hat"
-
 #: gameplay.php:699 teamcard.php:817 lib/timetable.functions.php:693
 msgid "Game history"
 msgstr "Frühere Spiele"
@@ -2958,6 +3040,10 @@ msgstr "Spielergebnis zu %s - %s geändert!"
 msgid "Game rounds"
 msgstr "Spielrunden"
 
+#: lib/data.functions.php:2255
+msgid "Game scheduling name"
+msgstr "Spielname im Spielplan"
+
 #: user/addscoresheet.php:698 user/respgames.php:26
 msgid "Game scoresheet"
 msgstr "Spielbericht"
@@ -3023,13 +3109,19 @@ msgstr "Spiele existieren bereits."
 msgid "Games in selected event"
 msgstr "Spiele im gewählten Turnier"
 
+#: lib/data.functions.php:1290
+msgid "Games outside this event still use its players."
+msgstr "Spiele außerhalb dieser Veranstaltung verwenden weiterhin Spieler dieser Veranstaltung."
+
+#: lib/data.functions.php:1290
+msgid "Games outside this event still use its teams or reservations."
+msgstr ""
+"Spiele in anderen Turnieren verwenden weiterhin Teams oder Reservierungen "
+"dieses Turniers."
+
 #: statistics.php:29 statistics.php:255
 msgid "Games played"
 msgstr "Gespielte Spiele"
-
-#: user/teamplayers.php:31
-msgid "Games played in the team:"
-msgstr "Im Team gespielt:"
 
 #: lib/common.functions.php:1674
 msgid "Games played together"
@@ -3168,10 +3260,6 @@ msgstr "Punkte bei Offence"
 msgid "Goals from turnovers"
 msgstr "Punkte nach Turnovers"
 
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "Goals must be removed before removing the team"
-msgstr "Punkte müssen entfernt werden bevor ein Team gelöscht werden kann"
-
 #: admin/seasonstandings.php:377
 msgid "Goals scored"
 msgstr "Erzielte Punkte"
@@ -3184,6 +3272,10 @@ msgstr "Gold"
 #: admin/serverconf.php:261
 msgid "Google Maps key"
 msgstr "Google Maps-Schlüssel"
+
+#: lib/data.functions.php:2242
+msgid "Grant ID"
+msgstr "Berechtigungs-ID"
 
 #: admin/addseasonusers.php:111 admin/addseasonusers.php:136
 #: admin/addseasonusers.php:172 admin/addseasonusers.php:243
@@ -3376,6 +3468,10 @@ msgstr "Das Heimteam hat das Recht, den Spielbericht zu bearbeiten"
 #: admin/serverconf.php:359
 msgid "Home team is game responsible"
 msgstr "Heimteam ist für Spieleingabe verantwortlich"
+
+#: lib/data.functions.php:2253
+msgid "Home team scheduling name"
+msgstr "Heimteamname im Spielplan"
 
 #: clubcard.php:68 menufunctions.php:286 menufunctions.php:292
 #: lib/url.functions.php:128
@@ -3822,6 +3918,10 @@ msgstr "Lizenz für Jahr:"
 msgid "Link"
 msgstr "Link"
 
+#: lib/data.functions.php:2238
+msgid "Link ID"
+msgstr "Link-ID"
+
 #: admin/privacyplayer.php:107
 #, php-format
 msgid "Linked player rows: %d"
@@ -3830,10 +3930,6 @@ msgstr "Verknüpfte Spielerzeilen: %d"
 #: menufunctions.php:633 admin/spirit.php:343
 msgid "Links"
 msgstr "Links"
-
-#: admin/dbequalize.php:203
-msgid "List"
-msgstr "Liste"
 
 #: games.php:328
 msgid "List (PDF)"
@@ -4052,6 +4148,10 @@ msgstr "Masseneingabe"
 msgid "Media added"
 msgstr "Medien hinzugefügt"
 
+#: lib/data.functions.php:2151
+msgid "Media event"
+msgstr "Medienereignis"
+
 #: user/addmedialink.php:196
 msgid "Media owner"
 msgstr "Medienbesitzer"
@@ -4109,10 +4209,23 @@ msgstr "Fehlende IDs"
 msgid "Missing and duplicate shirt numbers"
 msgstr "Fehlende und doppelte Trikotnummern"
 
+#: lib/data.functions.php:2223
+msgid "Missing from the game roster"
+msgstr "Fehlt in der Spielerliste des Spiels"
+
 #: lib/club.functions.php:215 lib/player.functions.php:1190
 #: lib/season.functions.php:1600 lib/team.functions.php:1447
 msgid "Missing image processing support on the server."
 msgstr "Auf dem Server fehlt die Unterstuetzung fuer Bildverarbeitung."
+
+#: lib/data.functions.php:2226
+msgid "Missing reference"
+msgstr "Fehlender Verweis"
+
+#: admin/dbequalize.php:248 admin/dbequalize.php:327
+#, php-format
+msgid "Missing reference: %s"
+msgstr "Fehlender Verweis: %s"
 
 #: lib/data.functions.php:1613
 #, php-format
@@ -4164,6 +4277,10 @@ msgstr "Spirit-Bewertung für %s fehlt. "
 #: teams.php:460
 msgid "Missing spirit submissions"
 msgstr "Fehlende Spirit-Einreichungen"
+
+#: lib/data.functions.php:2224
+msgid "Missing timetable pool"
+msgstr "Spielplangruppe fehlt"
 
 #: lib/pool.functions.php:1418 lib/pool.functions.php:1425
 msgid "Mixed ratio rule"
@@ -4365,7 +4482,7 @@ msgstr "Neue Übersetzung"
 msgid "New user?"
 msgstr "Neuer Benutzer?"
 
-#: admin/eventviewer.php:133
+#: admin/dbequalize.php:296 admin/eventviewer.php:133
 msgid "Next"
 msgstr "Weiter"
 
@@ -4376,6 +4493,10 @@ msgstr "Spitzname"
 #: user/teamplayers.php:235
 msgid "No"
 msgstr "Nein"
+
+#: lib/data.functions.php:2332
+msgid "No ID"
+msgstr "Keine ID"
 
 #: admin/seasonbanner.php:41
 msgid "No banner set."
@@ -4483,6 +4604,10 @@ msgstr "Kein Name"
 #: admin/dbequalize.php:47
 msgid "No orphan profiles found"
 msgstr "Keine verwaisten Profile gefunden"
+
+#: admin/dbequalize.php:245
+msgid "No orphan rows found."
+msgstr "Keine verwaisten Zeilen gefunden."
 
 #: admin/spirit.php:530 admin/spirit.php:551
 msgid "No played games found missing Spiritkeeper submissions!"
@@ -4780,6 +4905,10 @@ msgstr "Organisation"
 msgid "Organizer"
 msgstr "Organisator"
 
+#: admin/dbequalize.php:207 admin/dbequalize.php:211
+msgid "Orphan check"
+msgstr "Prüfung auf verwaiste Datensätze"
+
 #: lib/url.functions.php:128 user/playerprofile.php:268
 #: user/playerprofile.php:270
 msgid "Other"
@@ -4800,6 +4929,10 @@ msgstr "Unser Spirit im Vergleich zu ihrem"
 #: statistics.php:240
 msgid "Overall"
 msgstr "Gesamt"
+
+#: lib/data.functions.php:2245
+msgid "Owner"
+msgstr "Eigentümer"
 
 #: admin/reservations.php:147 lib/search.functions.php:784
 msgid "PDF"
@@ -4868,6 +5001,10 @@ msgstr ""
 #: login/login_failed.php:24
 msgid "Password reset link sent."
 msgstr "Link zum Zuruecksetzen des Passworts gesendet."
+
+#: lib/data.functions.php:2147
+msgid "Password reset request"
+msgstr "Anfrage zum Zurücksetzen des Passworts"
 
 #: lib/user.functions.php:2341
 msgid "Password reset request for Ultiorganizer"
@@ -5057,6 +5194,10 @@ msgstr "Der Datenschutzbericht des Spielers konnte nicht erstellt werden."
 msgid "Player privacy tools"
 msgstr "Datenschutzwerkzeuge für Spieler"
 
+#: lib/data.functions.php:2152 lib/data.functions.php:2184
+msgid "Player profile"
+msgstr "Spielendenprofil"
+
 #: admin/select_userrole.php:59 user/userinfo.php:478 user/userinfo.php:515
 msgid "Player profile administrator"
 msgstr "Spielerprofilverwalter"
@@ -5241,6 +5382,10 @@ msgstr "Pool ist komplett:"
 msgid "Pool is locked."
 msgstr "Pool ist gesperrt."
 
+#: lib/data.functions.php:2134
+msgid "Pool membership"
+msgstr "Gruppenzugehörigkeit"
+
 #: admin/addseasonpools.php:71
 msgid "Pool name is mandatory!"
 msgstr "Gruppenname erforderlich"
@@ -5248,6 +5393,14 @@ msgstr "Gruppenname erforderlich"
 #: poolstatus.php:51 poolstatus.php:74 admin/poolgames.php:18
 msgid "Pool not found"
 msgstr "Gruppe nicht gefunden"
+
+#: lib/data.functions.php:2230
+msgid "Pool placing"
+msgstr "Gruppenplatzierung"
+
+#: lib/data.functions.php:2320
+msgid "Pool selection"
+msgstr "Gruppenauswahl"
 
 #: menufunctions.php:691 menufunctions.php:710 poolstatus.php:13
 #: poolstatus.php:24 poolstatus.php:36 poolstatus.php:50 poolstatus.php:73
@@ -5312,7 +5465,7 @@ msgstr "Vorheriges Team"
 msgid "Preview bulk translations"
 msgstr "Vorschau der Massenübersetzungen"
 
-#: admin/eventviewer.php:124
+#: admin/dbequalize.php:293 admin/eventviewer.php:124
 msgid "Previous"
 msgstr "Zurueck"
 
@@ -5463,6 +5616,14 @@ msgstr "Neu berechnen"
 msgid "Recalculated"
 msgstr "Neu berechnet"
 
+#: admin/dbequalize.php:303
+msgid "Record"
+msgstr "Datensatz"
+
+#: admin/dbequalize.php:231 admin/dbequalize.php:267
+msgid "Reference"
+msgstr "Referenz"
+
 #: admin/eventviewer.php:107 admin/seasonscoresheethistory.php:44
 msgid "Refresh"
 msgstr "Neu laden"
@@ -5564,9 +5725,17 @@ msgstr "Link ersetzen"
 msgid "Replace token"
 msgstr "Token ersetzen"
 
+#: lib/data.functions.php:2236
+msgid "Requested"
+msgstr "Angefordert"
+
 #: admin/addseasons.php:324
 msgid "Require accreditation"
 msgstr "Akkreditierung erforderlich"
+
+#: admin/dbequalize.php:330
+msgid "Requires manual review"
+msgstr "Manuelle Prüfung erforderlich"
 
 #: admin/dbadmin.php:37
 msgid "Rerun the conversion after cleanup."
@@ -5831,7 +6000,7 @@ msgstr "Rundenpunkte"
 msgid "Rounds"
 msgstr "Runden"
 
-#: admin/dbadmin.php:101 admin/dbbackup.php:106
+#: admin/dbadmin.php:101 admin/dbbackup.php:106 admin/dbequalize.php:231
 msgid "Rows"
 msgstr "Zeilen"
 
@@ -6086,6 +6255,10 @@ msgstr "Anzeigetafel"
 msgid "Scorekeeper"
 msgstr "Protokollführer"
 
+#: lib/data.functions.php:2146
+msgid "Scorekeeper access grant"
+msgstr "Scorekeeper-Zugangsberechtigung"
+
 #: gameplay.php:371 cust/default/pdfscoresheet.php:72
 #: cust/slkl/pdfscoresheet.php:73 cust/wfdf/pdfscoresheet.php:352
 #: cust/wfdf/pdfscoresheet.php:451 cust/wfdf/pdfscoresheet.php:1412
@@ -6322,9 +6495,19 @@ msgstr ""
 "Wähle einen Schlüssel und bearbeite jede unterstützte Sprache in einer "
 "eigenen Zeile."
 
+#: admin/dbequalize.php:230
+msgid "Select a nonzero count to inspect its rows."
+msgstr ""
+"Wählen Sie eine Anzahl größer als null aus, um die zugehörigen Zeilen zu "
+"prüfen."
+
 #: admin/addreservation.php:77
 msgid "Select a valid location from the list or add it first."
 msgstr "Waehle einen gueltigen Ort aus der Liste oder fuege ihn zuerst hinzu."
+
+#: admin/dbequalize.php:263
+msgid "Select all"
+msgstr "Alle auswählen"
 
 #: ext/index.php:190
 msgid "Select and Update"
@@ -6436,6 +6619,10 @@ msgstr "Benutzerrollen auswählen"
 msgid "Selected country's team standings and game results"
 msgstr "Teamtabellen und Spielergebnisse des ausgewaehlten Landes"
 
+#: lib/data.functions.php:2321
+msgid "Selected event"
+msgstr "Ausgewähltes Turnier"
+
 #: admin/privacyplayer.php:105
 msgid "Selected player"
 msgstr "Ausgewählter Spieler"
@@ -6496,6 +6683,10 @@ msgstr "Spieluhr setzen auf"
 #: scorekeeper/addresult.php:158
 msgid "Set rosters"
 msgstr "Kader festlegen"
+
+#: lib/data.functions.php:2241
+msgid "Setting ID"
+msgstr "Einstellungs-ID"
 
 #: menufunctions.php:410 admin/seasonadmin.php:113 admin/spirit.php:458
 msgid "Settings"
@@ -6696,6 +6887,10 @@ msgstr "Quelle"
 msgid "Special playoff template"
 msgstr "Spezielle Playout-Baum-Vorlage"
 
+#: lib/data.functions.php:2135
+msgid "Special ranking"
+msgstr "Sonderplatzierung"
+
 #: menufunctions.php:689 menufunctions.php:731 spiritstatus.php:13 teams.php:51
 #: admin/addseasons.php:340 admin/spirit.php:443 admin/spiritsettings.php:71
 #: cust/wfdf/pdfscoresheet.php:936 user/addspirit.php:15
@@ -6721,6 +6916,10 @@ msgstr "Spirit-Admins"
 #: lib/scoresheethistory.functions.php:598 user/scoresheethistory.php:113
 msgid "Spirit captain"
 msgstr "Spirit-Kapitän"
+
+#: lib/data.functions.php:2186
+msgid "Spirit category"
+msgstr "Spirit-Kategorie"
 
 #: admin/spiritsettings.php:78
 msgid "Spirit comments visible"
@@ -6862,6 +7061,10 @@ msgstr "Spirit-Einstellungen gespeichert."
 #: admin/spiritsettings.php:53
 msgid "Spirit settings were not saved."
 msgstr "Spirit-Einstellungen wurden nicht gespeichert."
+
+#: lib/data.functions.php:2143
+msgid "Spirit statistics"
+msgstr "Spirit-Statistik"
 
 #: gameplay.php:74 ext/rss.php:151 ext/rss.php:195
 #: lib/scoresheethistory.functions.php:694 scorekeeper/endgame.php:26
@@ -7427,6 +7630,10 @@ msgstr ""
 msgid "There are %d players without a profile id. Run statistics anyway?"
 msgstr "Es gibt %d Spieler ohne Profil-ID. Statistiken trotzdem berechnen?"
 
+#: admin/dbequalize.php:247
+msgid "These rows require manual review."
+msgstr "Diese Zeilen müssen manuell geprüft werden."
+
 #: admin/spiritsettings.php:60
 msgid ""
 "These settings control how spirit scores are collected, shown, and locked "
@@ -7748,6 +7955,10 @@ msgstr ""
 msgid "Today"
 msgstr "Heute"
 
+#: lib/data.functions.php:2243
+msgid "Token ID"
+msgstr "Token-ID"
+
 #: admin/apitokens.php:120
 msgid "Token created."
 msgstr "Token erstellt."
@@ -8000,6 +8211,10 @@ msgstr "Unbekannter Turnier-Importmodus."
 msgid "Unnamed player"
 msgstr "Unbenannter Spieler"
 
+#: lib/data.functions.php:2225
+msgid "Unreferenced"
+msgstr "Ohne Verweis"
+
 #: admin/schedule.php:379 admin/scorekeepinglinks.php:127
 msgid "Unscheduled"
 msgstr "Nicht im Spielplan"
@@ -8129,9 +8344,17 @@ msgstr "Benutzerrechte für %s hinzugefügt."
 msgid "User rights added for:"
 msgstr "Benutzerrechte hinzugefügt für:"
 
+#: lib/data.functions.php:2319
+msgid "User role"
+msgstr "Benutzerrolle"
+
 #: user/userinfo.php:390
 msgid "User roles"
 msgstr "Nutzerrollen"
+
+#: lib/data.functions.php:2145
+msgid "User setting"
+msgstr "Benutzereinstellung"
 
 #: login.php:20 register.php:126 admin/adduser.php:110 admin/adduser.php:127
 #: admin/privacyuser.php:88 lib/search.functions.php:629
@@ -8487,12 +8710,13 @@ msgstr "beidh."
 msgid "bytes"
 msgstr "Bytes"
 
-#: user/teamplayers.php:30
+#: scorekeeper/addplayerlists.php:62 user/addplayerlists.php:85
+#: user/addplayerlists.php:167 user/teamplayers.php:30
 msgid "cannot be removed from the roster"
 msgstr "kann nicht aus dem Kader entfernt werden"
 
-#: admin/dbequalize.php:146 admin/dbequalize.php:168 admin/dbequalize.php:175
-#: admin/dbequalize.php:182 admin/dbequalize.php:189
+#: admin/dbequalize.php:140 admin/dbequalize.php:162 admin/dbequalize.php:169
+#: admin/dbequalize.php:176 admin/dbequalize.php:183
 msgid "cannot delete"
 msgstr "kann nicht löschen"
 
@@ -8615,10 +8839,6 @@ msgstr "Assist des Punktes"
 #: lib/data.functions.php:658
 msgid "goal scorer"
 msgstr "Punktfänger"
-
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "goals"
-msgstr "Punkte"
 
 #: scorekeeper/addplayerlists.php:122
 msgid "has an invalid jersey number"

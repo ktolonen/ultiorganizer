@@ -6,6 +6,7 @@ include_once 'lib/team.functions.php';
 include_once 'lib/club.functions.php';
 include_once 'lib/pool.functions.php';
 include_once 'lib/series.functions.php';
+include_once 'lib/data.functions.php';
 $LAYOUT_ID = DBEQUALIZER;
 $title = _("Database equalization");
 $filter = 'teams';
@@ -23,31 +24,41 @@ if (!empty($_GET["filter"])) {
 } elseif (!empty($_POST["filter"])) {
     $filter = $_POST["filter"];
 }
-if (!in_array($filter, ['teams', 'clubs', 'pools', 'series', 'profiles'], true)) {
+if (!in_array($filter, ['teams', 'clubs', 'pools', 'series', 'profiles', 'orphans'], true)) {
     $filter = 'teams';
 }
 
-if (isset($_POST['deleteorphan']) && isSuperAdmin() && $filter == 'profiles') {
-    $orphanCount = (int) DBQueryToValue("
-		SELECT COUNT(*) FROM uo_player_profile pr
-		LEFT JOIN uo_player p ON p.profile_id = pr.profile_id
-		LEFT JOIN uo_player_stats ps ON ps.profile_id = pr.profile_id
-		WHERE p.profile_id IS NULL AND ps.profile_id IS NULL
-	");
+$reference = is_string($_GET['reference'] ?? null) ? $_GET['reference'] : '';
+$page = filter_var($_GET['page'] ?? 0, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 100000]]) ?: 0;
+if ($filter === 'orphans' && isset($_POST['cleanorphans'])) {
+    $expected = $_SESSION['orphanCleanupToken'] ?? '';
+    $submitted = $_POST['orphanCleanupToken'] ?? '';
+    if ($expected === '' || !is_string($submitted) || !hash_equals($expected, $submitted)) {
+        $result .= "<p class='warning'>" . _("Deletion failed.") . "</p>";
+    } else {
+        unset($_SESSION['orphanCleanupToken']);
+        $all = $_POST['cleanorphans'] === 'all';
+        $selected = $all ? null : (is_array($_POST['rows'] ?? null) ? $_POST['rows'] : []);
+        $count = CleanDatabaseOrphans($reference, $selected);
+        if ($all) {
+            $page = 0;
+        }
+        $result .= "<p>" . sprintf(_("Cleaned up %d orphan rows."), $count) . "</p>";
+    }
+} elseif (isset($_POST['deleteorphan']) && isSuperAdmin() && $filter == 'profiles') {
+    $deleted = DBRunTransaction(fn() => DeleteUnreferencedPlayerProfiles());
+    $orphanCount = count($deleted);
 
     if ($orphanCount > 0) {
-        DBQuery("
-			DELETE pr FROM uo_player_profile pr
-			LEFT JOIN uo_player p ON p.profile_id = pr.profile_id
-			LEFT JOIN uo_player_stats ps ON ps.profile_id = pr.profile_id
-			WHERE p.profile_id IS NULL AND ps.profile_id IS NULL
-		");
+        foreach ($deleted as $profile) {
+            DeleteProfileUpload('players', $profile['profile_id'], $profile['profile_image']);
+        }
         $result .= "<p>" . sprintf(_("Deleted %d orphan profiles"), $orphanCount) . "</p>";
     } else {
         $result .= "<p>" . _("No orphan profiles found") . "</p>";
     }
     $result .= "<hr/>";
-} elseif (isset($_POST['mergeprofiles']) && !empty($_POST['ids']) && isSuperAdmin()) {
+} elseif (isset($_POST['mergeprofiles']) && !empty($_POST['ids']) && isSuperAdmin() && $filter === 'profiles') {
     $selectedIds = array_map('intval', $_POST['ids']);
     $idList = array_filter($selectedIds, function ($value) {
         return $value > 0;
@@ -123,7 +134,7 @@ if (isset($_POST['deleteorphan']) && isSuperAdmin() && $filter == 'profiles') {
     }
 
     $result .= "<hr/>";
-} elseif (isset($_POST['rename']) && !empty($_POST['ids']) && isSuperAdmin()) {
+} elseif ($filter !== 'orphans' && isset($_POST['rename']) && !empty($_POST['ids']) && isSuperAdmin()) {
     $ids = $_POST["ids"];
     $name = $_POST["newname"];
     foreach ($ids as $id) {
@@ -155,36 +166,36 @@ if (isset($_POST['deleteorphan']) && isSuperAdmin() && $filter == 'profiles') {
         }
     }
     $result .= "<hr/>";
-} elseif (isset($_POST['remove']) && !empty($_POST['ids']) && isSuperAdmin()) {
+} elseif ($filter !== 'orphans' && isset($_POST['remove']) && !empty($_POST['ids']) && isSuperAdmin()) {
     $ids = $_POST["ids"];
     $type = $_POST["filter"];
     $name = $_POST["newname"];
     foreach ($ids as $id) {
         if ($filter == 'teams') {
-            if (CanDeleteTeam($id)) {
-                $result .= "<p>" . utf8entities(TeamName($id)) . " " . _("removed") . "</p>";
-                DeleteTeam($id);
+            $label = TeamName($id);
+            if ($label !== null && DeleteTeam($id)) {
+                $result .= "<p>" . utf8entities($label) . " " . _("removed") . "</p>";
             } else {
                 $result .= "<p class='warning'>" . utf8entities(TeamName($id)) . " " . _("cannot delete") . "</p>";
             }
         } elseif ($filter == 'clubs') {
-            if (CanDeleteClub($id)) {
-                $result .= "<p>" . utf8entities(ClubName($id)) . " " . _("removed") . "</p>";
-                RemoveClub($id);
+            $label = ClubName($id);
+            if ($label !== null && RemoveClub($id)) {
+                $result .= "<p>" . utf8entities($label) . " " . _("removed") . "</p>";
             } else {
                 $result .= "<p class='warning'>" . utf8entities(ClubName($id)) . " " . _("cannot delete") . "</p>";
             }
         } elseif ($filter == 'pools') {
-            if (CanDeletePool($id)) {
-                $result .= "<p>" . utf8entities(PoolName($id)) . " " . _("removed") . "</p>";
-                DeletePool($id);
+            $label = PoolName($id);
+            if ($label !== null && DeletePool($id)) {
+                $result .= "<p>" . utf8entities($label) . " " . _("removed") . "</p>";
             } else {
                 $result .= "<p class='warning'>" . utf8entities(PoolName($id)) . " " . _("cannot delete") . "</p>";
             }
         } elseif ($filter == 'series') {
-            if (CanDeleteSeries($id)) {
-                $result .= "<p>" . utf8entities(SeriesName($id)) . " " . _("removed") . "</p>";
-                DeletePool($id);
+            $label = SeriesName($id);
+            if ($label !== null && DeleteSeries($id)) {
+                $result .= "<p>" . utf8entities($label) . " " . _("removed") . "</p>";
             } else {
                 $result .= "<p class='warning'>" . utf8entities(SeriesName($id)) . " " . _("cannot delete") . "</p>";
             }
@@ -199,18 +210,156 @@ pageTopHeadClose($title);
 leftMenu($LAYOUT_ID);
 contentStart();
 $html .= $result;
-$html .=  "<div>\n";
-$html .=  _("List") . ": ";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=teams'>" . _("Teams") . "</a>";
-$html .=  "&nbsp;&nbsp;";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=clubs'>" . _("Clubs") . "</a>";
-$html .=  "&nbsp;&nbsp;";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=pools'>" . _("Pools") . "</a>";
-$html .=  "&nbsp;&nbsp;";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=series'>" . _("Division") . "</a>";
-$html .=  "&nbsp;&nbsp;";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=profiles'>" . _("Profiles") . "</a>";
-$html .=  "</div>\n";
+$filters = [
+    'teams' => _("Teams"),
+    'clubs' => _("Clubs"),
+    'pools' => _("Pools"),
+    'series' => _("Division"),
+    'profiles' => _("Profiles"),
+    'orphans' => _("Orphan check"),
+];
+$html .= "<div class='grouplinks'>";
+foreach ($filters as $key => $label) {
+    $class = $key === $filter ? 'groupinglink current' : 'groupinglink';
+    $current = $key === $filter ? " aria-current='page'" : '';
+    $html .= "<a class='$class'$current href='" . utf8entities($baseurl) . "&amp;filter=$key'>" . utf8entities($label) . "</a> ";
+}
+$html .= "</div>\n";
+
+if ($filter === 'orphans') {
+    $orphanUrl = $baseurl . '&filter=orphans';
+    $html .= "<h2>" . _("Orphan check") . "</h2>";
+    $details = $reference === '' ? null : DatabaseOrphanRows($reference, $page);
+    if ($details === null) {
+        $html .= "<p>" . _("Select a nonzero count to inspect its rows.") . "</p>";
+        $html .= "<table><thead><tr><th>" . _("Reference") . "</th><th>" . _("Rows") . "</th></tr></thead><tbody>";
+        foreach (DatabaseOrphanCounts() as $row) {
+            $count = (int) $row['row_count'];
+            $countUrl = $orphanUrl . '&reference=' . rawurlencode($row['reference_name']);
+            $html .= "<tr><td>" . utf8entities($row['reference_name']) . "</td><td class='right'>"
+                . ($count > 0 ? "<a href='" . utf8entities($countUrl) . "'>$count</a>" : '0') . "</td></tr>";
+        }
+        $html .= "</tbody></table>";
+    } else {
+        $detailUrl = $orphanUrl . '&reference=' . rawurlencode($reference);
+        $html .= "<p><a href='" . utf8entities($orphanUrl) . "'>" . _("Back") . "</a></p>";
+        $category = $details['record'] . ' / ' . ($details['target'] === null
+            ? $details['issue']
+            : sprintf(_("Missing reference: %s"), $details['target']));
+        $html .= "<h3>" . utf8entities($category) . "</h3>";
+        $canClean = in_array(true, array_map(fn($row) => (bool) $row['can_clean'], $details['rows']), true);
+        $clearsFollower = $details['action'] === 'follower';
+        $formUrl = utf8entities($detailUrl . "&page=$page");
+        $token = '';
+        if ($canClean || $details['eligible_count'] > 0) {
+            $_SESSION['orphanCleanupToken'] ??= bin2hex(random_bytes(16));
+            $token = "<input type='hidden' name='orphanCleanupToken' value='" . utf8entities($_SESSION['orphanCleanupToken']) . "'/>";
+        }
+        $actionNote = match ($details['action']) {
+            'follower' => _("Cleanup clears the following pool reference and keeps the pool."),
+            'profile' => _("Cleanup deletes the unreferenced player profile and its uploaded profile image."),
+            'url' => _("Cleanup deletes the link only if no game media entry uses it."),
+            default => '',
+        };
+        if ($actionNote !== '' && $details['rows'] !== []) {
+            $html .= "<p>" . utf8entities($actionNote) . "</p>";
+        }
+        if ($details['eligible_count'] > 0) {
+            $confirmAll = utf8entities(json_encode(implode("\n\n", array_filter([
+                $category . " (" . $details['eligible_count'] . ")",
+                $clearsFollower
+                    ? _("Clear all eligible stale references in this category across all pages?")
+                    : _("Delete all eligible orphan rows in this category across all pages?"),
+                $actionNote,
+            ]))));
+            $label = $clearsFollower ? _("Clear all eligible references") : _("Delete all eligible rows");
+            $html .= "<form method='post' action='$formUrl' onsubmit='return confirm($confirmAll)'>$token"
+                . "<p><button class='button' type='submit' name='cleanorphans' value='all'>"
+                . utf8entities($label) . " (" . $details['eligible_count'] . ")</button></p></form>";
+        }
+        if ($details['rows'] === []) {
+            $html .= "<p>" . _("No orphan rows found.") . "</p>";
+        } elseif (!$canClean) {
+            $html .= "<p>" . _("These rows require manual review.") . "</p>";
+        } else {
+            $confirm = utf8entities(json_encode(implode("\n\n", array_filter([
+                $clearsFollower ? _("Clear the selected stale references?") : _("Delete the selected orphan rows?"),
+                $actionNote,
+            ]))));
+            $html .= "<form id='orphan-rows' method='post' action='$formUrl' onsubmit='"
+                . "var rows = this.querySelectorAll(&quot;input[data-orphan-row]:checked&quot;);"
+                . " if (!rows.length) return false;"
+                . " var examples = [];"
+                . " for (var i = 0; i < Math.min(rows.length, 3); i++) examples.push(rows[i].labels[0].innerText);"
+                . " if (rows.length > examples.length) examples.push(&quot;&hellip;&quot;);"
+                . " return confirm(" . utf8entities(json_encode($category))
+                . " + &quot; (&quot; + rows.length + &quot;)\\n\\n&quot; + examples.join(&quot;\\n\\n&quot;)"
+                . " + &quot;\\n\\n&quot; + $confirm);'>$token";
+            $label = $clearsFollower ? _("Clear selected references") : _("Delete selected");
+            $html .= "<p><button class='button' type='submit' name='cleanorphans' value='1'>" . $label . "</button></p>";
+        }
+        if ($details['rows'] !== []) {
+            $html .= "<table><thead><tr>";
+            if ($canClean) {
+                $html .= "<th><input type='checkbox' aria-label='" . utf8entities(_("Select all")) . "' onclick="
+                    . '"var rows = this.form.querySelectorAll(\'input[data-orphan-row]\');'
+                    . ' for (var i = 0; i < rows.length; i++) rows[i].checked = this.checked;" /></th>';
+            }
+            $html .= "<th>" . _("Record") . "</th></tr></thead><tbody>";
+            foreach ($details['rows'] as $index => $row) {
+                $eligible = (bool) $row['can_clean'];
+                unset($row['can_clean']);
+                $preview = $details['previews'][$index];
+                $fields = [];
+                foreach ($preview['fields'] as [$label, $value, $name]) {
+                    if ($name !== null && $name !== '') {
+                        $value = U_($name) . ($value === null ? '' : " ($value)");
+                    }
+                    $fields[] = utf8entities($label . ' ' . $value);
+                }
+                $html .= "<tr>";
+                if ($canClean) {
+                    $html .= "<td>";
+                    if ($eligible) {
+                        $html .= "<input type='checkbox' id='orphan-row-$index' name='rows[]' data-orphan-row value='"
+                            . utf8entities(json_encode($row, JSON_INVALID_UTF8_SUBSTITUTE)) . "'/>";
+                    }
+                    $html .= "</td>";
+                }
+                $lines = [];
+                if ($preview['title'] !== $details['record'] || $fields === []) {
+                    $lines[] = "<strong>" . utf8entities($preview['title']) . "</strong>";
+                }
+                if ($fields !== []) {
+                    $lines[] = implode(' &middot; ', $fields);
+                }
+                if ($preview['missing'] !== null) {
+                    [$label, $value] = $preview['missing'];
+                    $lines[] = utf8entities(sprintf(_("Missing reference: %s"), $label . ' ' . $value));
+                }
+                if ($canClean && !$eligible) {
+                    $lines[] = _("Requires manual review");
+                }
+                $text = implode('<br/>', $lines);
+                $html .= "<td>" . ($eligible ? "<label for='orphan-row-$index'>$text</label>" : $text) . "</td></tr>";
+            }
+            $html .= "</tbody></table>";
+        }
+        if ($canClean) {
+            $html .= "</form>";
+        }
+        if ($page > 0) {
+            $html .= "<a href='" . utf8entities($detailUrl . '&page=' . ($page - 1)) . "'>" . _("Previous") . "</a> ";
+        }
+        if ($details['more']) {
+            $html .= "<a href='" . utf8entities($detailUrl . '&page=' . ($page + 1)) . "'>" . _("Next") . "</a>";
+        }
+    }
+    echo $html;
+    contentEnd();
+    pageEnd();
+    return;
+}
 
 $html .=  "<form id='ids' method='post' action='" . utf8entities($baseurl) . "'>\n";
 

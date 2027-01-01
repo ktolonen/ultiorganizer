@@ -88,8 +88,11 @@ if (isset($_POST['save'])) {
     DBQuery($query);
     $accId = $_POST['accreditation_id'];
 } elseif (isset($_POST['remove_x'])) {
-    $id = $_POST['hiddenDeleteId'];
-    DBQuery("DELETE FROM uo_license WHERE accreditation_id='" . $id . "'");
+    $id = DBEscapeString((string) ($_POST['hiddenDeleteId'] ?? ''));
+    DBQuery($cleanupDeleteQuery . " AND l.accreditation_id='$id'");
+    if (DBAffectedRows() === 0) {
+        $cleanupMessage = _("Deletion failed.");
+    }
 } elseif (isset($_POST['cleanup_unused'])) {
     $cleanupRemoved = (int) DBQueryToValue($cleanupCandidatesQuery);
     if ($cleanupRemoved > 0) {

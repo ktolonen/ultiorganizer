@@ -230,17 +230,40 @@ function SetMail($urlparams)
     }
 }
 
-function RemoveUrl($urlId)
+function RemoveUrl($urlId, $ownerId = null)
 {
-    if (isSuperAdmin()) {
-        $query = sprintf(
-            "DELETE FROM uo_urls WHERE url_id=%d",
-            (int) $urlId,
-        );
-        return DBQuery($query);
-    } else {
+    if (!isSuperAdmin()) {
         die('Insufficient rights to remove url');
     }
+    $urlId = (int) $urlId;
+    $owner = $ownerId === null ? '' : " AND owner='ultiorganizer' AND owner_id='" . DBEscapeString($ownerId) . "'";
+    return DBRunTransaction(function () use ($urlId, $owner) {
+        $url = DBQueryToRowUncached("SELECT url_id, ismedialink FROM uo_urls WHERE url_id=$urlId$owner FOR UPDATE");
+        if (!$url) {
+            return false;
+        }
+        if ($url['ismedialink']) {
+            return RemoveMediaUrl($urlId);
+        }
+        return DBExecute("DELETE FROM uo_urls WHERE url_id=$urlId");
+    });
+}
+
+/** Remove URLs and their media-event references within an authorized deletion. */
+function DeleteOwnedUrls($owner, array $ownerIds, ?int $urlId = null)
+{
+    if ($ownerIds === []) {
+        return;
+    }
+    $owner = DBEscapeString($owner);
+    $ids = "'" . implode("','", array_map('DBEscapeString', $ownerIds)) . "'";
+    $where = "u.owner='$owner' AND u.owner_id IN ($ids)";
+    if ($urlId !== null) {
+        $where .= " AND u.url_id=$urlId";
+    }
+    DBExecute("DELETE e FROM uo_gameevent e JOIN uo_urls u ON e.info=CAST(u.url_id AS CHAR)
+        WHERE e.type='media' AND $where");
+    return DBExecute("DELETE u FROM uo_urls u WHERE $where");
 }
 
 function AddMediaUrl($urlparams)

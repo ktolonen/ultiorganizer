@@ -1313,12 +1313,7 @@ function RemovePlayerProfileUrl($playerId, $urlId)
 {
     $playerInfo = RequirePlayerInfo($playerId);
     if (hasEditPlayerProfileRight($playerId)) {
-        $query = sprintf(
-            "DELETE FROM uo_urls WHERE url_id=%d AND owner='player' AND owner_id='%s'",
-            (int) $urlId,
-            DBEscapeString($playerInfo['profile_id']),
-        );
-        return DBQuery($query);
+        return DBRunTransaction(fn() => DeleteOwnedUrls('player', [$playerInfo['profile_id']], (int) $urlId));
     } else {
         die('Insufficient rights to remove url');
     }
@@ -1383,4 +1378,27 @@ function PlayersToCsv($season, $separator)
     // Gets the data from the database
     $result = DBQuery($query);
     return ResultsetToCsv($result, $separator);
+}
+
+/** Remove unreferenced profiles and return their upload metadata for cleanup after commit. */
+function DeleteUnreferencedPlayerProfiles(?array $profileIds = null, ?string $seasonId = null)
+{
+    if (!isSuperAdmin() && ($profileIds === null || $seasonId === null || !isSeasonAdmin($seasonId))) {
+        die('Insufficient rights to remove player profiles');
+    }
+    if ($profileIds === []) {
+        return [];
+    }
+    $where = $profileIds === null ? '' : ' AND pr.profile_id IN (' . implode(',', array_map('intval', $profileIds)) . ')';
+    $rows = DBQueryToArrayUncached("SELECT pr.profile_id, pr.profile_image FROM uo_player_profile pr
+        WHERE NOT EXISTS (SELECT 1 FROM uo_player p WHERE p.profile_id=pr.profile_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_player_stats ps WHERE ps.profile_id=pr.profile_id)
+        $where FOR UPDATE");
+    $ids = array_column($rows, 'profile_id');
+    if ($ids !== []) {
+        DeleteOwnedUrls('player', $ids);
+        DeleteTargetUserProperties('player', $ids);
+        DBExecute("DELETE FROM uo_player_profile WHERE profile_id IN (" . implode(',', array_map('intval', $ids)) . ")");
+    }
+    return $rows;
 }

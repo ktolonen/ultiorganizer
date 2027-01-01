@@ -278,3 +278,18 @@ function CreateThumb($file_src, $file_dst, $w_dst, $h_dst)
 
     return $result;
 }
+
+/** Remove the image and thumbnail of a profile already deleted from the database. */
+function DeleteProfileUpload($directory, $id, $filename)
+{
+    $filename = (string) $filename;
+    if ($filename === '' || basename($filename) !== $filename) {
+        return;
+    }
+    $path = UPLOAD_DIR . $directory . '/' . (int) $id . '/';
+    foreach ([$path . 'thumbs/' . $filename, $path . $filename] as $file) {
+        if (is_file($file)) {
+            unlink($file);
+        }
+    }
+}

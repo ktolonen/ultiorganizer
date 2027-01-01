@@ -155,7 +155,7 @@ if (!empty($_POST['save'])) {
     $serverConf = GetSimpleServerConf();
 } elseif (!empty($_POST['remove_x'])) {
     $id = $_POST['hiddenDeleteId'];
-    RemoveUrl($id);
+    RemoveUrl($id, 0);
 }
 
 $settings = GetServerConf();

@@ -50,7 +50,7 @@ if (!empty($_POST['save'])) {
     }
 } elseif (!empty($_POST['remove_x'])) {
     $id = $_POST['hiddenDeleteId'];
-    RemoveUrl($id);
+    RemoveUrl($id, $seasonId);
 }
 
 //common page
