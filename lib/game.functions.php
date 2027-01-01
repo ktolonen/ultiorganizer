@@ -2068,6 +2068,20 @@ function GameRosterReferencedPlayers($gameId, array $playerIds)
     return array_map('intval', array_column($rows, 'player'));
 }
 
+/** Check whether deleting these players would change any surviving scoresheet. */
+function PlayersUsedInSurvivingGames(array $playerIds, array $deletedGameIds): bool
+{
+    if ($playerIds === []) {
+        return false;
+    }
+    $players = implode(',', array_map('intval', $playerIds));
+    $games = implode(',', array_map('intval', $deletedGameIds)) ?: '0';
+    return (bool) DBQueryToValueUncached("SELECT
+        EXISTS (SELECT 1 FROM uo_played WHERE player IN ($players) AND game NOT IN ($games))
+        OR EXISTS (SELECT 1 FROM uo_goal WHERE (scorer IN ($players) OR assist IN ($players)) AND game NOT IN ($games))
+        OR EXISTS (SELECT 1 FROM uo_defense WHERE author IN ($players) AND game NOT IN ($games))");
+}
+
 /** Remove one roster row through a browser editor, retaining credited players. */
 function GameRemoveUnreferencedPlayer($gameId, $playerId)
 {

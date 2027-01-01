@@ -103,4 +103,5 @@ review. A row can appear under more than one relationship.
 
 Deleting an entity removes its own links and access settings. Event snapshot
 replacement uses timetable ownership for game deletion and refuses replacement
-when a surviving game still uses one of the event's teams or reservations.
+when a surviving game still uses one of the event's teams, players, or
+reservations.

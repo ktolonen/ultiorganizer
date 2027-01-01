@@ -3022,6 +3022,10 @@ msgid "Games in selected event"
 msgstr "Vastuupelit valitussa tapahtumassa"
 
 #: lib/data.functions.php:1290
+msgid "Games outside this event still use its players."
+msgstr "Tämän tapahtuman pelaajia käytetään edelleen muiden tapahtumien peleissä."
+
+#: lib/data.functions.php:1290
 msgid "Games outside this event still use its teams or reservations."
 msgstr ""
 "Tämän tapahtuman joukkueita tai varauksia käytetään edelleen muiden "

@@ -3060,6 +3060,10 @@ msgid "Games in selected event"
 msgstr "Juegos en evento seleccionado"
 
 #: lib/data.functions.php:1290
+msgid "Games outside this event still use its players."
+msgstr "Los partidos de otros eventos todavía usan jugadores de este evento."
+
+#: lib/data.functions.php:1290
 msgid "Games outside this event still use its teams or reservations."
 msgstr ""
 "Los juegos de otros eventos todavía usan equipos o reservas de este evento."

@@ -1286,6 +1286,9 @@ class EventSnapshotService
                 OR g.reservation IN ($reservationSql)) LIMIT 1")) {
             throw new EventSnapshotException(_("Games outside this event still use its teams or reservations."));
         }
+        if (PlayersUsedInSurvivingGames($ids['players'], $ids['games'])) {
+            throw new EventSnapshotException(_("Games outside this event still use its players."));
+        }
 
         $teamImages = DBQueryToArrayUncached("SELECT team_id, profile_image FROM uo_team_profile WHERE team_id IN ($teamSql)");
         $this->deleteComments($seasonId, $ids);

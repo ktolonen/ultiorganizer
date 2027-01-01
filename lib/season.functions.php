@@ -1167,7 +1167,11 @@ function DeleteSeasonWithData($seasonId)
                 OR (g.hometeam IS NOT NULL AND t.team_id=g.respteam))
             LEFT JOIN uo_reservation r ON r.id=g.reservation AND r.season=$season
             WHERE (t.team_id IS NOT NULL OR r.id IS NOT NULL)
-            AND g.game_id NOT IN (SELECT game_id FROM tmp_del_game)") > 0) {
+            AND g.game_id NOT IN (SELECT game_id FROM tmp_del_game)") > 0
+            || PlayersUsedInSurvivingGames(
+                array_column(DBQueryToArrayUncached("SELECT player_id FROM uo_player WHERE team IN (SELECT team_id FROM tmp_del_team)"), 'player_id'),
+                array_column(DBQueryToArrayUncached("SELECT game_id FROM tmp_del_game"), 'game_id'),
+            )) {
             DBQuery('ROLLBACK');
             DBSetExceptionMode($previousExceptionMode);
             return false;
