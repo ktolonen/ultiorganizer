@@ -146,7 +146,6 @@ class EventSnapshotService
         }
 
         $delegatedAdminsLosingAccess = [];
-        $orphanedProfilesRemoved = 0;
 
         try {
             DBSetExceptionMode(true);
@@ -155,22 +154,15 @@ class EventSnapshotService
 
             $replacedProfileIds = [];
             if ($mode === 'replace') {
-                // A replace deletes the event's series, teams, games, and
-                // reservations and reinserts them with new IDs, but it does not
-                // touch user-role rows. Roles delegated to those entities keep
-                // pointing at the deleted IDs, so capture the affected users
-                // before deletion to warn that their access must be re-granted.
                 $delegatedAdminsLosingAccess = $this->delegatedAdminsLosingAccess($target['season_id']);
-                // Capture the event's player profiles before deletion so the
-                // synthetic profiles created for profile-less players can be
-                // cleaned up if the re-import does not reference them again.
-                $replacedProfileIds = $this->collectEventIds($target['season_id'])['profiles'];
-                $this->deleteEventOwnedRows($target['season_id']);
+                $replaced = $this->collectEventIds($target['season_id'], true);
+                $replacedProfileIds = $replaced['profiles'];
+                $removedTeams = $this->deleteEventOwnedRows($target['season_id'], $replaced);
             }
 
             $this->importSnapshotRows($target);
             $this->refreshDerivedData($target['season_id']);
-            $orphanedProfilesRemoved = $this->removeOrphanedProfiles($replacedProfileIds);
+            $removedProfiles = DeleteUnreferencedPlayerProfiles($replacedProfileIds, $target['season_id']);
 
             DBTransactionCommit();
             $this->transactionStarted = false;
@@ -188,8 +180,15 @@ class EventSnapshotService
         DBSetExceptionMode(false);
 
         $this->clearImportCaches();
-
+        foreach ($removedTeams ?? [] as $row) {
+            DeleteProfileUpload('teams', $row['team_id'], $row['profile_image']);
+        }
+        foreach ($removedProfiles as $row) {
+            DeleteProfileUpload('players', $row['profile_id'], $row['profile_image']);
+        }
+        $orphanedProfilesRemoved = count($removedProfiles);
         if (!empty($delegatedAdminsLosingAccess)) {
+            SetUserSessionData($_SESSION['uid']);
             $this->warnings[] = sprintf(
                 _("Admin rights delegated to specific divisions, teams, games, or reservations are not migrated by a replace import. Re-grant access for: %s."),
                 implode(', ', $delegatedAdminsLosingAccess),
@@ -268,7 +267,7 @@ class EventSnapshotService
         ];
     }
 
-    private function collectEventIds($seasonId)
+    private function collectEventIds($seasonId, $ownedGamesOnly = false)
     {
         $seasonSafe = DBEscapeString($seasonId);
         $season = DBQueryToRow("SELECT spiritmode FROM uo_season WHERE season_id='$seasonSafe'", true);
@@ -304,9 +303,10 @@ class EventSnapshotService
         }
         $locations = $this->uniqueInts($locations);
 
+        $ownership = $ownedGamesOnly ? ' AND timetable=1' : '';
         $games = empty($pools)
             ? []
-            : $this->columnValues(DBQueryToArray("SELECT DISTINCT game FROM uo_game_pool WHERE pool IN ($poolSql)", true), 'game');
+            : $this->columnValues(DBQueryToArray("SELECT DISTINCT game FROM uo_game_pool WHERE pool IN ($poolSql)$ownership", true), 'game');
         $gameSql = $this->intList($games);
 
         $scheduling = [];
@@ -1269,59 +1269,36 @@ class EventSnapshotService
         return array_keys($users);
     }
 
-    /**
-     * Remove player profiles a replace import left without any player.
-     *
-     * Players without a profile are exported with a synthetic profile, and on a
-     * later replace those synthetics are unmatchable (no accreditation, no
-     * birthdate), so the re-import inserts fresh ones and the previous event's
-     * synthetic profiles become orphaned. Only profiles that belonged to the
-     * replaced event and are now referenced by no player are deleted, so shared
-     * profiles still used elsewhere are left untouched.
-     */
-    private function removeOrphanedProfiles($profileIds)
+    private function deleteEventOwnedRows($seasonId, array $ids)
     {
-        if (empty($profileIds)) {
-            return 0;
-        }
-        $profileSql = $this->intList($profileIds);
-        if ($profileSql === '') {
-            return 0;
-        }
-        $orphans = $this->columnValues(DBQueryToArray(
-            "SELECT profile_id FROM uo_player_profile
-            WHERE profile_id IN ($profileSql)
-            AND profile_id NOT IN (SELECT profile_id FROM uo_player WHERE profile_id IS NOT NULL)",
-            true,
-        ), 'profile_id');
-        if (empty($orphans)) {
-            return 0;
-        }
-        DBQuery("DELETE FROM uo_player_profile WHERE profile_id IN (" . $this->intList($orphans) . ")");
-        return count($orphans);
-    }
-
-    private function deleteEventOwnedRows($seasonId)
-    {
-        $ids = $this->collectEventIds($seasonId);
-        $this->deleteComments($seasonId, $ids);
-        $this->deleteUrls($seasonId, $ids);
-
         $gameSql = $this->intList($ids['games']);
         $playerSql = $this->intList($ids['players']);
         $teamSql = $this->intList($ids['teams']);
         $poolSql = $this->intList($ids['pools']);
         $seriesSql = $this->intList($ids['series']);
         $roundSql = $this->intList($ids['rounds']);
-        $schedulingSql = $this->intList($ids['scheduling']);
         $seasonSafe = DBEscapeString($seasonId);
+        $reservationSql = $this->intList($ids['reservations']);
 
-        DBQuery("DELETE FROM uo_spirit_score WHERE game_id IN ($gameSql)");
-        DBQuery("DELETE FROM uo_defense WHERE game IN ($gameSql)");
-        DBQuery("DELETE FROM uo_spirit_timeout WHERE game IN ($gameSql)");
-        DBQuery("DELETE FROM uo_timeout WHERE game IN ($gameSql)");
-        DBQuery("DELETE FROM uo_gameevent WHERE game IN ($gameSql)");
-        DBQuery("DELETE FROM uo_goal WHERE game IN ($gameSql)");
+        if (DBQueryToValueUncached("SELECT 1 FROM uo_game g WHERE g.game_id NOT IN ($gameSql)
+            AND (g.hometeam IN ($teamSql) OR g.visitorteam IN ($teamSql)
+                OR (g.hometeam IS NOT NULL AND g.respteam IN ($teamSql))
+                OR g.reservation IN ($reservationSql)) LIMIT 1")) {
+            throw new EventSnapshotException(_("Games outside this event still use its teams or reservations."));
+        }
+
+        $teamImages = DBQueryToArrayUncached("SELECT team_id, profile_image FROM uo_team_profile WHERE team_id IN ($teamSql)");
+        $this->deleteComments($seasonId, $ids);
+        foreach (['series' => 'series', 'pools' => 'pool', 'teams' => 'team', 'reservations' => 'reservation'] as $key => $type) {
+            DeleteTargetUserProperties($type, $ids[$key]);
+        }
+        DeleteOwnedUrls('ultiorganizer', [$seasonId]);
+        DeleteOwnedUrls('series', $ids['series']);
+        DeleteOwnedUrls('pool', $ids['pools']);
+        DeleteOwnedUrls('team', $ids['teams']);
+        DBExecute("DELETE FROM uo_accreditationlog WHERE player IN ($playerSql) OR team IN ($teamSql)");
+        DBExecute("UPDATE uo_pool SET follower=NULL WHERE follower IN ($poolSql)");
+
         DBQuery("DELETE FROM uo_played WHERE game IN ($gameSql) OR player IN ($playerSql)");
         DBQuery("DELETE FROM uo_game_pool WHERE game IN ($gameSql) OR pool IN ($poolSql)");
         DBQuery("DELETE FROM uo_moveteams WHERE frompool IN ($poolSql) OR topool IN ($poolSql)");
@@ -1329,7 +1306,7 @@ class EventSnapshotService
         DBQuery("DELETE FROM uo_season_points WHERE round_id IN ($roundSql) OR team_id IN ($teamSql)");
         DBQuery("DELETE FROM uo_team_final_standing WHERE season='$seasonSafe' OR series IN ($seriesSql) OR team_id IN ($teamSql)");
         DBQuery("DELETE FROM uo_team_pool WHERE team IN ($teamSql) OR pool IN ($poolSql)");
-        DBQuery("DELETE FROM uo_game WHERE game_id IN ($gameSql)");
+        DeleteGameRows($ids['games']);
         DBQuery("DELETE FROM uo_player WHERE player_id IN ($playerSql)");
         DBQuery("DELETE FROM uo_team_profile WHERE team_id IN ($teamSql)");
         DBQuery("DELETE FROM uo_team WHERE team_id IN ($teamSql)");
@@ -1338,24 +1315,9 @@ class EventSnapshotService
         DBQuery("DELETE FROM uo_movingtime WHERE season='$seasonSafe'");
         DBQuery("DELETE FROM uo_season_round WHERE season='$seasonSafe'");
         DBQuery("DELETE FROM uo_series WHERE season='$seasonSafe'");
-        DBQuery("DELETE FROM uo_scheduling_name
-            WHERE scheduling_id IN ($schedulingSql)
-            AND scheduling_id NOT IN (
-                SELECT referenced_scheduling_id FROM (
-                    SELECT scheduling_name_home AS referenced_scheduling_id FROM uo_game WHERE scheduling_name_home IS NOT NULL
-                    UNION
-                    SELECT scheduling_name_visitor FROM uo_game WHERE scheduling_name_visitor IS NOT NULL
-                    UNION
-                    SELECT name FROM uo_game WHERE name IS NOT NULL
-                    UNION
-                    SELECT respteam FROM uo_game WHERE hometeam IS NULL AND respteam IS NOT NULL
-                    UNION
-                    SELECT scheduling_id FROM uo_moveteams WHERE scheduling_id IS NOT NULL
-                    UNION
-                    SELECT scheduling_id FROM uo_specialranking WHERE scheduling_id IS NOT NULL
-                ) referenced_names
-            )");
+        DeleteUnusedSchedulingNames($ids['scheduling']);
         DeleteSeasonStats($seasonId);
+        return $teamImages;
     }
 
     private function refreshDerivedData($seasonId)
@@ -1842,14 +1804,6 @@ class EventSnapshotService
         DBQuery("DELETE FROM uo_comment WHERE " . implode(" OR ", array_map(fn($c) => "(" . $c . ")", $conditions)));
     }
 
-    private function deleteUrls($seasonId, $ids)
-    {
-        $where = $this->urlOwnerWhere($seasonId, $ids['series'], $ids['pools'], $ids['teams'], $ids['games']);
-        if ($where !== '') {
-            DBQuery("DELETE FROM uo_urls WHERE $where");
-        }
-    }
-
     private function urlOwnerWhere($seasonId, $series, $pools, $teams, $games)
     {
         $conditions = [sprintf("(owner='ultiorganizer' AND owner_id='%s')", DBEscapeString($seasonId))];
@@ -1983,4 +1937,101 @@ class EventSnapshotService
         }
         return date('Y-m-d', $timestamp);
     }
+}
+
+/** Count missing parents for legacy and polymorphic references in the admin report. */
+function DatabaseOrphanCounts()
+{
+    if (!isSuperAdmin()) {
+        die('Insufficient rights to check database references');
+    }
+    $queries = [];
+    $relations = [
+        ['team_pool', 'pool', 'pool', 'pool_id'],
+        ['team_pool', 'team', 'team', 'team_id'],
+        ['specialranking', 'frompool', 'pool', 'pool_id'],
+        ['specialranking', 'scheduling_id', 'scheduling_name', 'scheduling_id'],
+        ['pool', 'follower', 'pool', 'pool_id', 'c.follower>0'],
+        ['pool', 'series', 'series', 'series_id'],
+        ['series', 'season', 'season', 'season_id'],
+        ['reservation', 'season', 'season', 'season_id'],
+        ['season_stats', 'season', 'season', 'season_id'],
+        ['series_stats', 'series_id', 'series', 'series_id'],
+        ['spirit_timeout', 'game', 'game', 'game_id'],
+        ['team_final_standing', 'team_id', 'team', 'team_id'],
+        ['team_final_standing', 'series', 'series', 'series_id'],
+        ['team_final_standing', 'season', 'season', 'season_id'],
+        ['team_spirit_stats', 'team_id', 'team', 'team_id'],
+        ['team_spirit_stats', 'series', 'series', 'series_id'],
+        ['team_spirit_stats', 'season', 'season', 'season_id'],
+        ['team_spirit_stats', 'category_id', 'spirit_category', 'category_id'],
+        ['accreditationlog', 'game', 'game', 'game_id', 'c.game>0'],
+        ['accreditationlog', 'player', 'player', 'player_id', 'c.player>0'],
+        ['accreditationlog', 'team', 'team', 'team_id', 'c.team>0'],
+        ['accreditationlog', 'userid', 'users', 'userid'],
+        ['userproperties', 'userid', 'users', 'userid'],
+        ['scorekeeper_grant', 'userid', 'users', 'userid'],
+        ['passwordresetrequest', 'userid', 'users', 'userid'],
+        ['urls', 'publisher_id', 'users', 'id', 'c.publisher_id>0'],
+        ['game', 'respteam', 'team', 'team_id', 'c.hometeam IS NOT NULL AND c.respteam>0'],
+        ['game', 'respteam', 'scheduling_name', 'scheduling_id', 'c.hometeam IS NULL AND c.respteam>0'],
+        ['game', 'scheduling_name_home', 'scheduling_name', 'scheduling_id', 'c.scheduling_name_home>0'],
+        ['game', 'scheduling_name_visitor', 'scheduling_name', 'scheduling_id', 'c.scheduling_name_visitor>0'],
+        ['game', 'name', 'scheduling_name', 'scheduling_id', 'c.name>0'],
+    ];
+    foreach ($relations as $relation) {
+        [$table, $field, $parent, $key] = $relation;
+        $where = $relation[4] ?? "c.$field IS NOT NULL";
+        $queries[] = "SELECT '$table.$field -> $parent' AS reference_name, COUNT(*) AS row_count FROM uo_$table c
+            WHERE $where AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE p.$key=c.$field)";
+    }
+
+    $targets = [
+        ['season', 'season', 'season_id', 'ultiorganizer', '1', ['seasonadmin', 'spiritadmin']],
+        ['series', 'series', 'series_id', 'series', '2', ['seriesadmin']],
+        ['pool', 'pool', 'pool_id', 'pool', '3', []],
+        ['team', 'team', 'team_id', 'team', '', ['teamadmin', 'accradmin']],
+        ['game', 'game', 'game_id', 'game', '4,5,6', ['gameadmin']],
+        ['club', 'club', 'club_id', 'club', '', []],
+        ['player', 'player_profile', 'profile_id', 'player', '', ['playeradmin']],
+        ['reservation', 'reservation', 'id', '', '', ['resadmin', 'resgameadmin']],
+    ];
+    foreach ($targets as [$type, $parent, $key, $owner, $comments, $roles]) {
+        if ($owner !== '') {
+            $queries[] = "SELECT 'urls.owner_id ($type)', COUNT(*) FROM uo_urls c
+                WHERE c.owner='$owner' AND c.owner_id IS NOT NULL
+                AND (c.owner<>'ultiorganizer' OR c.owner_id<>'0')
+                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CAST(p.$key AS CHAR)=c.owner_id)";
+        }
+        if ($comments !== '') {
+            $queries[] = "SELECT 'comment.id ($type)', COUNT(*) FROM uo_comment c WHERE c.type IN ($comments)
+                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CAST(p.$key AS CHAR)=c.id)";
+        }
+        foreach ($roles as $role) {
+            $queries[] = "SELECT 'userrole ($role)', COUNT(*) FROM uo_userproperties c
+                WHERE c.name='userrole' AND c.value LIKE '$role:%'
+                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CONCAT('$role:',p.$key)=c.value)";
+        }
+        if (in_array($type, ['season', 'series', 'pool', 'team'], true)) {
+            $queries[] = "SELECT 'poolselector ($type)', COUNT(*) FROM uo_userproperties c
+                WHERE c.name='poolselector' AND c.value LIKE '$type:%'
+                AND NOT EXISTS (SELECT 1 FROM uo_$parent p WHERE CONCAT('$type:',p.$key)=c.value)";
+        }
+    }
+
+    $queries[] = "SELECT 'editseason', COUNT(*) FROM uo_userproperties c WHERE c.name='editseason'
+        AND NOT EXISTS (SELECT 1 FROM uo_season p WHERE p.season_id=c.value)";
+    $queries[] = "SELECT 'api_token.scope_id (season)', COUNT(*) FROM uo_api_token c WHERE c.scope_type='season'
+        AND NOT EXISTS (SELECT 1 FROM uo_season p WHERE p.season_id=c.scope_id)";
+    $queries[] = "SELECT 'api_token.scope_id (user)', COUNT(*) FROM uo_api_token c WHERE c.scope_type='user'
+        AND NOT EXISTS (SELECT 1 FROM uo_users p WHERE p.userid=c.scope_id)";
+    $queries[] = "SELECT 'gameevent.info (media)', COUNT(*) FROM uo_gameevent c WHERE c.type='media'
+        AND NOT EXISTS (SELECT 1 FROM uo_urls p WHERE CAST(p.url_id AS CHAR)=c.info)";
+    $queries[] = "SELECT 'game -> game_pool (timetable)', COUNT(*) FROM uo_game c
+        WHERE NOT EXISTS (SELECT 1 FROM uo_game_pool p WHERE p.game=c.game_id AND p.timetable=1)";
+    foreach ([['goal', 'scorer'], ['goal', 'assist'], ['defense', 'author']] as [$table, $field]) {
+        $queries[] = "SELECT '$table.$field -> played', COUNT(*) FROM uo_$table c WHERE c.$field>0
+            AND NOT EXISTS (SELECT 1 FROM uo_played p WHERE p.game=c.game AND p.player=c.$field)";
+    }
+    return DBQueryToArrayUncached(implode(" UNION ALL ", $queries) . " ORDER BY row_count DESC, reference_name");
 }

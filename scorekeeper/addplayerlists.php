@@ -57,8 +57,9 @@ if (isset($_POST['save'])) {
                 }
             }
         }
-        if (!$found) {
-            GameRemovePlayer($gameId, $player['player_id']);
+        if (!$found && !GameRemoveUnreferencedPlayer($gameId, $player['player_id'])) {
+            $html .= "<p class='warning'>" . utf8entities(PlayerName($player['player_id'])) . " "
+                . _("cannot be removed from the roster") . ".</p>";
         }
     }
 

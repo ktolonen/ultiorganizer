@@ -46,16 +46,8 @@ contentStart();
 //process itself on submit
 if (!empty($_POST['remove_x'])) {
     $id = $_POST['hiddenDeleteId'];
-    $ok = true;
-
-    //run some test to for safe deletion
-    $goals = GameAllGoals($id);
-    if (count($goals)) {
-        $html .= "<p class='warning'>" . _("Game has") . " " . count($goals) . " " . _("goals") . ". " . _("Goals must be removed before removing the team") . ".</p>";
-        $ok = false;
-    }
-    if ($ok) {
-        DeleteGame($id);
+    if (GamePool($id) != $poolId || !DeleteGame($id)) {
+        $html .= "<p class='warning'>" . _("Deletion failed.") . "</p>";
     }
 } elseif (!empty($_POST['swap_x'])) {
     $id = $_POST['hiddenDeleteId'];
@@ -63,11 +55,13 @@ if (!empty($_POST['remove_x'])) {
     if (!count($goals)) {
         GameChangeHome($id);
     }
-} elseif (!empty($_POST['removemoved'])) {
+} elseif (isset($_POST['removemoved_x'])) {
     $id = $_POST['hiddenDeleteId'];
     DeleteMovedGame($id, $poolId);
 } elseif (!empty($_POST['removeall'])) {
-    PoolDeleteAllGames($poolId);
+    if (!PoolDeleteAllGames($poolId)) {
+        $html .= "<p class='warning'>" . _("Deletion failed.") . "</p>";
+    }
 } elseif (!empty($_POST['fakegenerate'])) {
     if (!empty($_POST['rounds'])) {
         $rounds = $_POST['rounds'];

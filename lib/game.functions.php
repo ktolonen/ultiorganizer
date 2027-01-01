@@ -2054,6 +2054,33 @@ function GameAddNewPlayer($gameId, $firstname, $lastname, $accrid, $teamId, $num
     }
 }
 
+/** Return players whose scoresheet entries require their game roster rows. */
+function GameRosterReferencedPlayers($gameId, array $playerIds)
+{
+    if ($playerIds === []) {
+        return [];
+    }
+    $gameId = (int) $gameId;
+    $ids = implode(',', array_map('intval', $playerIds));
+    $rows = DBQueryToArrayUncached("SELECT scorer AS player FROM uo_goal WHERE game=$gameId AND scorer IN ($ids)
+        UNION SELECT assist FROM uo_goal WHERE game=$gameId AND assist IN ($ids)
+        UNION SELECT author FROM uo_defense WHERE game=$gameId AND author IN ($ids)");
+    return array_map('intval', array_column($rows, 'player'));
+}
+
+/** Remove one roster row through a browser editor, retaining credited players. */
+function GameRemoveUnreferencedPlayer($gameId, $playerId)
+{
+    if (!hasEditGamePlayersRight($gameId)) {
+        die('Insufficient rights to edit game');
+    }
+    $gameId = (int) $gameId;
+    return DBRunTransaction(function () use ($gameId, $playerId) {
+        DBQueryToValueUncached("SELECT game_id FROM uo_game WHERE game_id=$gameId FOR UPDATE");
+        return GameRosterReferencedPlayers($gameId, [$playerId]) === [] && GameRemovePlayer($gameId, $playerId);
+    });
+}
+
 function GameRemovePlayer($gameId, $playerId)
 {
     if (hasEditGamePlayersRight($gameId)) {
@@ -3159,30 +3186,38 @@ function GameProcessMassInput($post)
 
 function DeleteGame($gameId)
 {
-    $series = GameSeries($gameId);
-    if (hasEditGamesRight($series)) {
-        Log2("game", "delete", GameNameFromId($gameId));
-        $query = sprintf(
-            "DELETE FROM uo_game 
-        WHERE game_id='%d'",
-            (int) $gameId,
-        );
-
-        $result = DBQuery($query);
-
-
-        $query = sprintf(
-            "DELETE FROM uo_game_pool
-        WHERE game='%d' AND timetable=1",
-            (int) $gameId,
-        );
-
-        $result = DBQuery($query);
-
-        return $result;
-    } else {
+    $gameId = (int) $gameId;
+    if (!hasEditGamesRight(GameSeries($gameId))) {
         die('Insufficient rights to delete game');
     }
+
+    return DBRunTransaction(function () use ($gameId) {
+        if (!DBQueryToValueUncached("SELECT game_id FROM uo_game WHERE game_id=$gameId FOR UPDATE") || !CanDeleteGame($gameId)) {
+            return false;
+        }
+        Log2("game", "delete", GameNameFromId($gameId));
+        DeleteGameRows([$gameId]);
+        return true;
+    });
+}
+
+/** Delete games locked and authorized by the caller, including non-FK references. */
+function DeleteGameRows(array $gameIds)
+{
+    if ($gameIds === []) {
+        return;
+    }
+    $gameIds = array_map('intval', $gameIds);
+    $ids = implode(',', $gameIds);
+    $idStrings = "'" . implode("','", $gameIds) . "'";
+    $names = DBQueryToArrayUncached("SELECT name, scheduling_name_home, scheduling_name_visitor,
+        IF(hometeam IS NULL, respteam, NULL) AS responsible FROM uo_game WHERE game_id IN ($ids)");
+    DBExecute("DELETE FROM uo_comment WHERE type IN (4,5,6) AND id IN ($idStrings)");
+    DeleteOwnedUrls('game', $gameIds);
+    DeleteTargetUserProperties('game', $gameIds);
+    DBExecute("DELETE FROM uo_accreditationlog WHERE game IN ($ids)");
+    DBExecute("DELETE FROM uo_game WHERE game_id IN ($ids)");
+    DeleteUnusedSchedulingNames(array_merge(...array_map('array_values', $names)));
 }
 
 function DeleteMovedGame($gameId, $poolId)
@@ -3207,29 +3242,27 @@ function DeleteMovedGame($gameId, $poolId)
 
 function PoolDeleteAllGames($poolId)
 {
-    $series = PoolSeries($poolId);
-    if (hasEditGamesRight($series)) {
-        Log1("game", "delete", $poolId, 0, "Delete pool games");
-        // Delete games owned by this pool first; FK CASCADE removes their uo_game_pool rows.
-        $query = sprintf(
-            "DELETE g FROM uo_game g
-                INNER JOIN uo_game_pool gp ON (gp.game=g.game_id AND gp.timetable=1)
-                WHERE gp.pool=%d",
-            (int) $poolId,
-        );
-        $result = DBQuery($query);
-
-        // Mop up remaining carryover (timetable=0) entries pointing at this pool.
-        $query = sprintf(
-            "DELETE FROM uo_game_pool WHERE pool=%d",
-            (int) $poolId,
-        );
-        $result = DBQuery($query);
-
-        return $result;
-    } else {
+    $poolId = (int) $poolId;
+    if (!hasEditGamesRight(PoolSeries($poolId))) {
         die('Insufficient rights to delete game');
     }
+
+    return DBRunTransaction(function () use ($poolId) {
+        $games = DBQueryToArrayUncached("SELECT g.game_id FROM uo_game g
+            JOIN uo_game_pool gp ON gp.game=g.game_id WHERE gp.pool=$poolId AND gp.timetable=1
+            ORDER BY g.game_id FOR UPDATE");
+        $gameIds = array_column($games, 'game_id');
+        foreach ($gameIds as $gameId) {
+            if (!CanDeleteGame($gameId)) {
+                return false;
+            }
+        }
+        DeleteGameRows($gameIds);
+        DBExecute("DELETE FROM uo_game_pool WHERE pool=$poolId AND timetable=0");
+        ResolvePoolStandings($poolId);
+        PoolResolvePlayed($poolId);
+        return true;
+    });
 }
 
 function PoolSeries($poolId)
@@ -3375,41 +3408,17 @@ function ClearReservation($reservationId)
 
 function CanDeleteGame($gameId)
 {
-    $query = sprintf(
-        "SELECT count(*) FROM uo_goal WHERE game=%d",
-        (int) $gameId,
-    );
-    $count = DBQueryToValue($query);
-
-    if ($count == 0) {
-        $query = sprintf(
-            "SELECT count(*) FROM uo_played WHERE game=%d",
-            (int) $gameId,
-        );
-        $count = DBQueryToValue($query);
-        if ($count == 0) {
-            $query = sprintf(
-                "SELECT count(*) FROM uo_gameevent WHERE game=%d",
-                (int) $gameId,
-            );
-            $count = DBQueryToValue($query);
-            if ($count == 0) {
-                $query = sprintf(
-                    "SELECT homescore,visitorscore FROM uo_game WHERE game_id=%d",
-                    (int) $gameId,
-                );
-                $row = DBQueryToRow($query);
-
-                return (intval($row['homescore']) + intval($row['visitorscore'])) == 0;
-            } else {
-                return false;
-            } // FIXME test hasstarted?
-        } else {
-            return false;
-        }
-    } else {
-        return false;
-    }
+    $gameId = (int) $gameId;
+    return (bool) DBQueryToValueUncached("SELECT 1 FROM uo_game g WHERE g.game_id=$gameId
+        AND COALESCE(g.homescore,0)=0 AND COALESCE(g.visitorscore,0)=0
+        AND COALESCE(g.hasstarted,0)=0 AND COALESCE(g.isongoing,0)=0 AND g.forfeit=0
+        AND NOT EXISTS (SELECT 1 FROM uo_goal a WHERE a.game=g.game_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_played a WHERE a.game=g.game_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_gameevent a WHERE a.game=g.game_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_defense a WHERE a.game=g.game_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_timeout a WHERE a.game=g.game_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_spirit_timeout a WHERE a.game=g.game_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_spirit_score a WHERE a.game_id=g.game_id)");
 }
 
 function ResultsToCsv($season, $separator)

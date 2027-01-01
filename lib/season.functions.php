@@ -1050,23 +1050,44 @@ function SeasonAdmins($seasonId)
  */
 function DeleteSeason($seasonId)
 {
-    if (isSuperAdmin()) {
-        Log2("season", "delete", SeasonName($seasonId));
-        // Deleting the row loses the filename, so the banner has to go first
-        // or its file is orphaned with no way to reach it from the app.
-        RemoveSeasonBanner($seasonId);
-        $query = sprintf(
-            "DELETE FROM uo_season WHERE season_id='%s'",
-            DBEscapeString($seasonId),
-        );
-        $result = DBExecute($query);
-        if ($result) {
-            ClearSeasonRuntimeCache();
-        }
-        return $result;
-    } else {
+    if (!isSuperAdmin()) {
         die('Insufficient rights to delete season');
     }
+    require_once __DIR__ . '/statistical.functions.php';
+    require_once __DIR__ . '/url.functions.php';
+    $season = "'" . DBEscapeString($seasonId) . "'";
+    $deleted = DBRunTransaction(function () use ($season, $seasonId) {
+        $row = DBQueryToRowUncached("SELECT name, banner_image FROM uo_season WHERE season_id=$season FOR UPDATE");
+        if (!$row || !CanDeleteSeason($seasonId)) {
+            return null;
+        }
+        $reservations = DBQueryToArrayUncached("SELECT id FROM uo_reservation WHERE season=$season FOR UPDATE");
+        foreach ($reservations as $reservation) {
+            if (!CanDeleteReservation($reservation['id'])) {
+                return null;
+            }
+        }
+        Log2("season", "delete", $row['name']);
+        DeleteTargetUserProperties('reservation', array_column($reservations, 'id'));
+        DeleteTargetUserProperties('season', [$seasonId]);
+        SetComment(COMMENT_TYPE_SEASON, $seasonId, '');
+        DeleteOwnedUrls('ultiorganizer', [$seasonId]);
+        DeleteSeasonStats($seasonId);
+        DBExecute("DELETE FROM uo_api_token WHERE scope_type='season' AND scope_id=$season");
+        DBExecute("DELETE FROM uo_reservation WHERE season=$season");
+        DBExecute("DELETE FROM uo_season WHERE season_id=$season");
+        return $row;
+    });
+    if (!$deleted) {
+        return false;
+    }
+    $banner = (string) $deleted['banner_image'];
+    if ($banner !== '' && basename($banner) === $banner && is_file(UPLOAD_DIR . 'banners/' . $banner)) {
+        unlink(UPLOAD_DIR . 'banners/' . $banner);
+    }
+    ClearSeasonRuntimeCache();
+    SetUserSessionData($_SESSION['uid']);
+    return true;
 }
 
 /**
@@ -1123,6 +1144,14 @@ function DeleteSeasonWithData($seasonId)
         DBQuery("INSERT INTO tmp_del_location SELECT DISTINCT location FROM uo_reservation
             WHERE season=$season AND location IS NOT NULL");
         DBQuery("INSERT INTO tmp_del_pool SELECT pool_id FROM uo_pool WHERE series IN (SELECT series_id FROM tmp_del_series)");
+        DBQuery("INSERT IGNORE INTO tmp_del_scheduling SELECT g.name FROM uo_game g
+            JOIN tmp_del_game deleted ON deleted.game_id=g.game_id WHERE g.name IS NOT NULL");
+        DBQuery("INSERT IGNORE INTO tmp_del_scheduling SELECT g.scheduling_name_home FROM uo_game g
+            JOIN tmp_del_game deleted ON deleted.game_id=g.game_id WHERE g.scheduling_name_home IS NOT NULL");
+        DBQuery("INSERT IGNORE INTO tmp_del_scheduling SELECT g.scheduling_name_visitor FROM uo_game g
+            JOIN tmp_del_game deleted ON deleted.game_id=g.game_id WHERE g.scheduling_name_visitor IS NOT NULL");
+        DBQuery("INSERT IGNORE INTO tmp_del_scheduling SELECT g.respteam FROM uo_game g
+            JOIN tmp_del_game deleted ON deleted.game_id=g.game_id WHERE g.hometeam IS NULL AND g.respteam IS NOT NULL");
         // MySQL cannot open a temporary table twice in one statement, so each pool column gets its own.
         DBQuery("INSERT IGNORE INTO tmp_del_scheduling SELECT scheduling_id FROM uo_moveteams
             WHERE frompool IN (SELECT pool_id FROM tmp_del_pool) AND scheduling_id IS NOT NULL");
@@ -1134,36 +1163,33 @@ function DeleteSeasonWithData($seasonId)
         // A game moved to another event keeps its teams; deleting them would corrupt that game.
         // Without a home team, respteam holds a scheduling name id instead of a team id.
         if (DBQueryToValue("SELECT COUNT(*) FROM uo_game g
-            JOIN tmp_del_team t ON (t.team_id IN (g.hometeam, g.visitorteam)
+            LEFT JOIN tmp_del_team t ON (t.team_id IN (g.hometeam, g.visitorteam)
                 OR (g.hometeam IS NOT NULL AND t.team_id=g.respteam))
-            WHERE g.game_id NOT IN (SELECT game_id FROM tmp_del_game)") > 0) {
+            LEFT JOIN uo_reservation r ON r.id=g.reservation AND r.season=$season
+            WHERE (t.team_id IS NOT NULL OR r.id IS NOT NULL)
+            AND g.game_id NOT IN (SELECT game_id FROM tmp_del_game)") > 0) {
             DBQuery('ROLLBACK');
             DBSetExceptionMode($previousExceptionMode);
             return false;
         }
 
-        // Roles resolve their season through the target rows, so they go before those rows.
-        DeleteEventUserRoles($seasonId);
-        DBQuery("DELETE FROM uo_userproperties WHERE name='editseason' AND value=$season");
-        DBQuery("DELETE FROM uo_userproperties WHERE name='poolselector'
-            AND value='" . DBEscapeString('season:' . $seasonId) . "'");
-        DBQuery("DELETE FROM uo_userproperties WHERE name='poolselector'
-            AND value IN (SELECT CONCAT('series:', CAST(series_id AS CHAR)) FROM tmp_del_series)");
-        DBQuery("DELETE FROM uo_userproperties WHERE name='poolselector'
-            AND value IN (SELECT CONCAT('pool:', CAST(pool_id AS CHAR)) FROM tmp_del_pool)");
-        DBQuery("DELETE FROM uo_userproperties WHERE name='poolselector'
-            AND value IN (SELECT CONCAT('team:', CAST(team_id AS CHAR)) FROM tmp_del_team)");
+        DeleteTargetUserProperties('season', [$seasonId]);
+        DeleteTargetUserProperties('series', array_column(DBQueryToArray("SELECT series_id FROM tmp_del_series"), 'series_id'));
+        DeleteTargetUserProperties('pool', array_column(DBQueryToArray("SELECT pool_id FROM tmp_del_pool"), 'pool_id'));
+        DeleteTargetUserProperties('team', array_column(DBQueryToArray("SELECT team_id FROM tmp_del_team"), 'team_id'));
+        DeleteTargetUserProperties('game', array_column(DBQueryToArray("SELECT game_id FROM tmp_del_game"), 'game_id'));
+        DeleteTargetUserProperties('reservation', array_column(DBQueryToArray("SELECT id FROM uo_reservation WHERE season=$season"), 'id'));
         DeleteSeasonStats($seasonId);
         DBQuery("DELETE FROM uo_api_token WHERE scope_type='season' AND scope_id=$season");
         DBQuery("DELETE FROM uo_comment WHERE type=1 AND id=$season");
         DBQuery("DELETE FROM uo_comment WHERE type=2 AND id IN (SELECT CAST(series_id AS CHAR) FROM tmp_del_series)");
         DBQuery("DELETE FROM uo_comment WHERE type=3 AND id IN (SELECT CAST(pool_id AS CHAR) FROM tmp_del_pool)");
         DBQuery("DELETE FROM uo_comment WHERE type IN (4,5,6) AND id IN (SELECT CAST(game_id AS CHAR) FROM tmp_del_game)");
-        DBQuery("DELETE FROM uo_urls WHERE owner='ultiorganizer' AND owner_id=$season");
-        DBQuery("DELETE FROM uo_urls WHERE owner='series' AND owner_id IN (SELECT CAST(series_id AS CHAR) FROM tmp_del_series)");
-        DBQuery("DELETE FROM uo_urls WHERE owner='pool' AND owner_id IN (SELECT CAST(pool_id AS CHAR) FROM tmp_del_pool)");
-        DBQuery("DELETE FROM uo_urls WHERE owner='team' AND owner_id IN (SELECT CAST(team_id AS CHAR) FROM tmp_del_team)");
-        DBQuery("DELETE FROM uo_urls WHERE owner='game' AND owner_id IN (SELECT CAST(game_id AS CHAR) FROM tmp_del_game)");
+        DeleteOwnedUrls('ultiorganizer', [$seasonId]);
+        DeleteOwnedUrls('series', array_column(DBQueryToArray("SELECT series_id FROM tmp_del_series"), 'series_id'));
+        DeleteOwnedUrls('pool', array_column(DBQueryToArray("SELECT pool_id FROM tmp_del_pool"), 'pool_id'));
+        DeleteOwnedUrls('team', array_column(DBQueryToArray("SELECT team_id FROM tmp_del_team"), 'team_id'));
+        DeleteOwnedUrls('game', array_column(DBQueryToArray("SELECT game_id FROM tmp_del_game"), 'game_id'));
 
         DBQuery("DELETE FROM uo_spirit_score WHERE game_id IN (SELECT game_id FROM tmp_del_game)");
         DBQuery("DELETE FROM uo_spirit_timeout WHERE game IN (SELECT game_id FROM tmp_del_game)");
@@ -1187,18 +1213,12 @@ function DeleteSeasonWithData($seasonId)
         DBQuery("DELETE FROM uo_accreditationlog WHERE player IN
             (SELECT player_id FROM uo_player WHERE team IN (SELECT team_id FROM tmp_del_team))");
         DBQuery("DELETE FROM uo_player WHERE team IN (SELECT team_id FROM tmp_del_team)");
-        $profileIds = array_map('intval', array_column(DBQueryToArray("SELECT profile_id FROM tmp_del_profile
-            WHERE profile_id NOT IN (SELECT profile_id FROM uo_player WHERE profile_id IS NOT NULL)"), 'profile_id'));
-        if ($profileIds) {
-            $profileList = implode(",", $profileIds);
-            DBQuery("DELETE FROM uo_urls WHERE owner='player' AND owner_id IN ('" . implode("','", $profileIds) . "')");
-            DeleteUserRoleRows(DBQueryToArray("SELECT prop_id, userid, value FROM uo_userproperties
-                WHERE name='userrole' AND value IN ('playeradmin:" . implode("','playeradmin:", $profileIds) . "')"), "event-delete");
-            DBQuery("DELETE FROM uo_player_profile WHERE profile_id IN ($profileList)");
-        }
+        $profiles = DeleteUnreferencedPlayerProfiles(array_column(DBQueryToArray("SELECT profile_id FROM tmp_del_profile"), 'profile_id'));
+        $profileIds = array_column($profiles, 'profile_id');
         $teamIds = array_column(DBQueryToArray("SELECT team_id FROM tmp_del_team"), 'team_id');
         DBQuery("DELETE FROM uo_team WHERE team_id IN (SELECT team_id FROM tmp_del_team)");
         DBQuery("DELETE FROM uo_enrolledteam WHERE series IN (SELECT series_id FROM tmp_del_series)");
+        DBQuery("UPDATE uo_pool SET follower=NULL WHERE follower IN (SELECT pool_id FROM tmp_del_pool)");
         DBQuery("DELETE FROM uo_pool WHERE pool_id IN (SELECT pool_id FROM tmp_del_pool)");
         DBQuery("DELETE FROM uo_series WHERE series_id IN (SELECT series_id FROM tmp_del_series)");
         DBQuery("DELETE FROM uo_reservation WHERE season=$season");
@@ -1215,7 +1235,7 @@ function DeleteSeasonWithData($seasonId)
         $clubIds = array_map('intval', array_column(DBQueryToArray("SELECT club FROM tmp_del_club
             WHERE club NOT IN (SELECT club FROM uo_team WHERE club IS NOT NULL)"), 'club'));
         if ($clubIds) {
-            DBQuery("DELETE FROM uo_urls WHERE owner='club' AND owner_id IN ('" . implode("','", $clubIds) . "')");
+            DeleteOwnedUrls('club', $clubIds);
             DBQuery("DELETE FROM uo_club WHERE club_id IN (" . implode(",", $clubIds) . ")");
         }
         DBQuery('COMMIT');
@@ -1518,23 +1538,11 @@ function SetSeasonSpiritSettings($seasonId, $params)
  */
 function CanDeleteSeason($seasonId)
 {
-    $query = sprintf(
-        "SELECT count(*) FROM uo_series WHERE season='%s'",
-        DBEscapeString($seasonId),
-    );
-    $result = DBQueryToValue($query);
-
-    if ($result == 0) {
-        $query = sprintf(
-            "SELECT season_id FROM uo_season WHERE iscurrent=1 AND season_id='%s'",
-            DBEscapeString($seasonId),
-        );
-        $result = DBQueryToValue($query);
-
-        return !($result == $seasonId);
-    } else {
-        return false;
-    }
+    $season = "'" . DBEscapeString($seasonId) . "'";
+    return (bool) DBQueryToValueUncached("SELECT 1 FROM uo_season s WHERE s.season_id=$season
+        AND COALESCE(s.iscurrent,0)=0
+        AND NOT EXISTS (SELECT 1 FROM uo_series d WHERE d.season=s.season_id)
+        AND NOT EXISTS (SELECT 1 FROM uo_reservation r JOIN uo_game g ON g.reservation=r.id WHERE r.season=s.season_id)");
 }
 
 /**

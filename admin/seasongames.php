@@ -65,16 +65,8 @@ $feedback = "<p>...</p>";
 //process itself on submit
 if (!empty($_POST['remove_x'])) {
     $id = $_POST['hiddenDeleteId'];
-    $ok = true;
-
-    //run some test to for safe deletion
-    $goals = GameAllGoals($id);
-    if (count($goals)) {
-        $html .= "<p class='warning'>" . _("Game has") . " " . count($goals) . " " . _("goals") . ". " . _("Goals must be removed before removing the team") . ".</p>";
-        $ok = false;
-    }
-    if ($ok) {
-        DeleteGame($id);
+    if (GameSeason($id) !== $season || !DeleteGame($id)) {
+        $html .= "<p class='warning'>" . _("Deletion failed.") . "</p>";
     }
 } elseif (!empty($_POST['save'])) {
     $feedback = GameProcessMassInput($_POST);

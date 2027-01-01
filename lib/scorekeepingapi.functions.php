@@ -1723,19 +1723,7 @@ function ScorekeeperReplaceRoster($gameId, $side, array $doc)
             $removed[(int) $row['player']] = true;
         }
     }
-    $referenced = [];
-    if ($removed !== []) {
-        $ids = implode(',', array_keys($removed));
-        foreach (DBQueryToArrayUncached(sprintf(
-            "SELECT scorer AS player FROM uo_goal WHERE game=%1\$d AND scorer IN (%2\$s)
-             UNION SELECT assist FROM uo_goal WHERE game=%1\$d AND assist IN (%2\$s)
-             UNION SELECT author FROM uo_defense WHERE game=%1\$d AND author IN (%2\$s)",
-            $gameId,
-            $ids,
-        )) as $row) {
-            $referenced[] = (int) $row['player'];
-        }
-    }
+    $referenced = GameRosterReferencedPlayers($gameId, array_keys($removed));
     if ($referenced !== []) {
         sort($referenced);
         throw new ScorekeepingApiException(409, 'player_referenced', 'Players recorded on a goal or the defence sheet must stay on the roster.', ['player_ids' => $referenced]);

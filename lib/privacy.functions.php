@@ -1022,6 +1022,7 @@ function PrivacyDeleteUserData($userId, $adminUserId)
         DBQuery(sprintf("DELETE FROM uo_userproperties WHERE userid='%s'", DBEscapeString($userId)));
         DBQuery(sprintf("DELETE FROM uo_scorekeeper_grant WHERE userid='%s'", DBEscapeString($userId)));
         UserApiTokensDelete($userId);
+        DBExecute(sprintf("UPDATE uo_urls SET publisher_id=NULL WHERE publisher_id=%d", (int) $subject['user']['id']));
         DBQuery(sprintf("DELETE FROM uo_users WHERE userid='%s'", DBEscapeString($userId)));
         DBQuery('COMMIT');
     } catch (Exception $e) {

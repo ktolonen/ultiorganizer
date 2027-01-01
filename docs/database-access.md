@@ -89,3 +89,14 @@ Reported rule groups:
   - backlog signals in `lib/`, currently `return DBQuery(...)` and `@return mysqli_result`
 
 Only non-allowlisted `forbidden-mysqli` and `forbidden-low-level-db-call` findings fail the checker in v1. `legacy-lib-cursor-api` is report-only for now.
+
+## Orphan check
+
+Superadmins can open **Orphan check** from **Database equalization**. It counts
+missing targets for legacy references, including pool membership, links,
+comments, delegated access, scheduling names and game roster references. The
+report does not change data. A row can appear under more than one relationship.
+
+Deleting an entity removes its own links and access settings. Event snapshot
+replacement uses timetable ownership for game deletion and refuses replacement
+when a surviving game still uses one of the event's teams or reservations.

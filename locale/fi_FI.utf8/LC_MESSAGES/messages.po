@@ -1817,6 +1817,12 @@ msgstr ""
 "oikeuksia, pelaajaprofiilin oikeuksia, lohkojen näkyvyyttä ja "
 "hallintavalikon näkyvyyttä ei muuteta."
 
+#: admin/poolgames.php:50 admin/poolgames.php:63 admin/reservations.php:33
+#: admin/seasongames.php:69 admin/seasons.php:56
+#: plugins/lisence_modifier.php:94
+msgid "Deletion failed."
+msgstr "Poistaminen epäonnistui."
+
 #: admin/adduser.php:112
 msgid "Deliver the password to the user manually."
 msgstr "Toimita salasana käyttäjälle manuaalisesti."
@@ -2840,10 +2846,6 @@ msgstr "Pelitapahtumia poistettu: %d"
 msgid "Game finished: write final score and get captain's signature."
 msgstr "Peli päättyi: kirjaa lopputulos ja pyydä kapteenin allekirjoitus."
 
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "Game has"
-msgstr "Pelissä tehty"
-
 #: gameplay.php:699 teamcard.php:817 lib/timetable.functions.php:693
 msgid "Game history"
 msgstr "Otteluhistoria"
@@ -3002,13 +3004,15 @@ msgstr "Pelit ovat jo olemassa."
 msgid "Games in selected event"
 msgstr "Vastuupelit valitussa tapahtumassa"
 
+#: lib/data.functions.php:1290
+msgid "Games outside this event still use its teams or reservations."
+msgstr ""
+"Tämän tapahtuman joukkueita tai varauksia käytetään edelleen muiden "
+"tapahtumien peleissä."
+
 #: statistics.php:29 statistics.php:255
 msgid "Games played"
 msgstr "Pelatut pelit"
-
-#: user/teamplayers.php:31
-msgid "Games played in the team:"
-msgstr "Pelannut joukkueessa:"
 
 #: lib/common.functions.php:1674
 msgid "Games played together"
@@ -3146,10 +3150,6 @@ msgstr "Hyökkäysvuorosta maali"
 #: gameplay.php:622
 msgid "Goals from turnovers"
 msgstr "Katkomaalit"
-
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "Goals must be removed before removing the team"
-msgstr "Maalit pitää poistaa ennen pelin poistamista"
 
 #: admin/seasonstandings.php:377
 msgid "Goals scored"
@@ -4748,6 +4748,10 @@ msgstr "Järjestäjä"
 msgid "Organizer"
 msgstr "Järjestäjä"
 
+#: admin/dbequalize.php:207 admin/dbequalize.php:211
+msgid "Orphan check"
+msgstr "Orpojen tietueiden tarkistus"
+
 #: lib/url.functions.php:128 user/playerprofile.php:268
 #: user/playerprofile.php:270
 msgid "Other"
@@ -5426,6 +5430,10 @@ msgstr "Laske uudelleen"
 #: lib/scoresheethistory.functions.php:567
 msgid "Recalculated"
 msgstr "Laskettu uudelleen"
+
+#: admin/dbequalize.php:213
+msgid "Reference"
+msgstr "Viittaus"
 
 #: admin/eventviewer.php:107 admin/seasonscoresheethistory.php:44
 msgid "Refresh"
@@ -7440,6 +7448,11 @@ msgstr ""
 "globaaleja ylläpitäjän oikeuksia, pelaajaprofiilin oikeuksia, lohkojen "
 "näkyvyyttä ja hallintavalikon näkyvyyttä ei muuteta."
 
+#: admin/dbequalize.php:212
+msgid "This report counts rows that reference missing records."
+msgstr ""
+"Tässä raportissa lasketaan rivit, jotka viittaavat puuttuviin tietueisiin."
+
 #: user/scoresheethistory.php:757
 msgid "This saved state could not be read"
 msgstr "Tallennettua tilaa ei voitu lukea"
@@ -8410,12 +8423,13 @@ msgstr "molemmat"
 msgid "bytes"
 msgstr "tavua"
 
-#: user/teamplayers.php:30
+#: scorekeeper/addplayerlists.php:62 user/addplayerlists.php:85
+#: user/addplayerlists.php:167 user/teamplayers.php:30
 msgid "cannot be removed from the roster"
 msgstr "ei voida poistaa pelaajalistalta"
 
-#: admin/dbequalize.php:146 admin/dbequalize.php:168 admin/dbequalize.php:175
-#: admin/dbequalize.php:182 admin/dbequalize.php:189
+#: admin/dbequalize.php:140 admin/dbequalize.php:162 admin/dbequalize.php:169
+#: admin/dbequalize.php:176 admin/dbequalize.php:183
 msgid "cannot delete"
 msgstr "ei voitu poistaa"
 
@@ -8538,10 +8552,6 @@ msgstr "maalin syöttäjä"
 #: lib/data.functions.php:658
 msgid "goal scorer"
 msgstr "maalintekijä"
-
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "goals"
-msgstr "maalia"
 
 #: scorekeeper/addplayerlists.php:122
 msgid "has an invalid jersey number"

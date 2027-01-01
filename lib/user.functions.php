@@ -1708,36 +1708,60 @@ function UserApiTokensDelete($userId)
     ));
 }
 
+/** Remove exact, typed references to entities an authorized caller is deleting. */
+function DeleteTargetUserProperties($type, array $ids)
+{
+    $roles = match ($type) {
+        'season' => ['seasonadmin', 'spiritadmin'],
+        'series' => ['seriesadmin'],
+        'team' => ['teamadmin', 'accradmin'],
+        'game' => ['gameadmin'],
+        'reservation' => ['resadmin', 'resgameadmin'],
+        'player' => ['playeradmin'],
+        'pool' => [],
+        default => throw new InvalidArgumentException('Unknown user property target'),
+    };
+    if ($ids === []) {
+        return;
+    }
+    $values = "'" . implode("','", array_map('DBEscapeString', $ids)) . "'";
+    foreach ($roles as $role) {
+        DBExecute("DELETE FROM uo_userproperties WHERE name='userrole' AND SUBSTRING_INDEX(value, ':', 1)='$role'
+            AND SUBSTRING(value, " . (strlen($role) + 2) . ") IN ($values)");
+    }
+    if (in_array($type, ['season', 'series', 'pool', 'team'], true)) {
+        DBExecute("DELETE FROM uo_userproperties WHERE name='poolselector' AND SUBSTRING_INDEX(value, ':', 1)='$type'
+            AND SUBSTRING(value, " . (strlen($type) + 2) . ") IN ($values)");
+    }
+    if ($type === 'season') {
+        DBExecute("DELETE FROM uo_userproperties WHERE name='editseason' AND value IN ($values)");
+    }
+}
+
 function DeleteUser($userid)
 {
-    if ($userid != "anonymous") {
-        if (hasEditUsersRight()) {
-            $query = sprintf(
-                "DELETE FROM uo_userproperties WHERE userid='%s'",
-                DBEscapeString($userid),
-            );
-            $result = DBQuery($query);
-
-            DBQuery(sprintf(
-                "DELETE FROM uo_scorekeeper_grant WHERE userid='%s'",
-                DBEscapeString($userid),
-            ));
-            UserApiTokensDelete($userid);
-            DeletePasswordResetRequests($userid);
-
-            $query = sprintf(
-                "DELETE FROM uo_users WHERE userid='%s'",
-                DBEscapeString($userid),
-            );
-            $result = DBQuery($query);
-
-            Log1("security", "delete", $userid, "", "user");
-        } else {
-            die('Insufficient rights to delete user');
-        }
-    } else {
+    if ($userid === "anonymous") {
         die('Can not delete anonymous user');
     }
+    if (!hasEditUsersRight()) {
+        die('Insufficient rights to delete user');
+    }
+    DBRunTransaction(function () use ($userid) {
+        $id = DBEscapeString($userid);
+        $user = DBQueryToValueUncached("SELECT id FROM uo_users WHERE userid='$id' FOR UPDATE");
+        if ($user === null) {
+            return;
+        }
+        DBExecute("DELETE FROM uo_userproperties WHERE userid='$id'");
+        DBExecute("DELETE FROM uo_scorekeeper_grant WHERE userid='$id'");
+        DBExecute("DELETE FROM uo_registerrequest WHERE userid='$id'");
+        DBExecute("UPDATE uo_accreditationlog SET userid=NULL WHERE userid='$id'");
+        DBExecute("UPDATE uo_urls SET publisher_id=NULL WHERE publisher_id=" . (int) $user);
+        UserApiTokensDelete($userid);
+        DeletePasswordResetRequests($userid);
+        DBExecute("DELETE FROM uo_users WHERE userid='$id'");
+        Log1("security", "delete", $userid, "", "user");
+    });
 }
 
 function DeleteRegisterRequest($userid)

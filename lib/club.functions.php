@@ -3,6 +3,7 @@
 require_once __DIR__ . '/include_only.guard.php';
 denyDirectLibAccess(__FILE__);
 require_once __DIR__ . '/image.functions.php';
+require_once __DIR__ . '/url.functions.php';
 
 function ClubName($clubId)
 {
@@ -129,16 +130,25 @@ function ClubId($name)
 
 function RemoveClub($clubId)
 {
-    if (CanDeleteClub($clubId) && isSuperAdmin()) {
-        Log2("club", "delete", ClubName($clubId));
-        $query = sprintf(
-            "DELETE FROM uo_club WHERE club_id='%s'",
-            DBEscapeString($clubId),
-        );
-        return DBQuery($query);
-    } else {
-        die('Insufficient rights to remove player');
+    if (!isSuperAdmin()) {
+        die('Insufficient rights to remove club');
     }
+    $clubId = (int) $clubId;
+    $club = DBRunTransaction(function () use ($clubId) {
+        $club = DBQueryToRowUncached("SELECT name, profile_image FROM uo_club WHERE club_id=$clubId FOR UPDATE");
+        if (!$club || !CanDeleteClub($clubId)) {
+            return null;
+        }
+        DeleteOwnedUrls('club', [$clubId]);
+        DBExecute("DELETE FROM uo_club WHERE club_id=$clubId");
+        Log2("club", "delete", $club['name']);
+        return $club;
+    });
+    if (!$club) {
+        return false;
+    }
+    DeleteProfileUpload('clubs', $clubId, $club['profile_image']);
+    return true;
 }
 
 function AddClub($seriesId, $name)
@@ -334,12 +344,7 @@ function RemoveClubProfileUrl($teamId, $clubId, $urlId)
 {
     $teaminfo = TeamInfo($teamId);
     if (isSuperAdmin() || (hasEditPlayersRight($teamId) && $teaminfo['club'] == $clubId)) {
-        $query = sprintf(
-            "DELETE FROM uo_urls WHERE url_id=%d AND owner='club' AND owner_id='%s'",
-            (int) $urlId,
-            DBEscapeString($clubId),
-        );
-        return DBQuery($query);
+        return DBRunTransaction(fn() => DeleteOwnedUrls('club', [$clubId], (int) $urlId));
     } else {
         die('Insufficient rights to remove url');
     }

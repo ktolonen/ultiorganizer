@@ -9,7 +9,7 @@ denyDirectLibAccess(__FILE__);
  * Update this constant whenever you add a new `upgradeNN()` step in
  * `sql/upgrade_db.php`, and export the current schema from the upgraded database.
  */
-define('DB_VERSION', 108);
+define('DB_VERSION', 109);
 
 /**
  * Maximum age in seconds before an automatic upgrade lock is considered stale.
@@ -366,6 +366,26 @@ function DBQuery($query)
         DBAbort('DBQuery failed', $query, mysqli_error($mysqlconnectionref));
     }
     return $result;
+}
+
+/** Run a write with rollback on error, including when nested in a transaction. */
+function DBRunTransaction(callable $write)
+{
+    $previous = DBShouldThrowExceptions();
+    DBSetExceptionMode(true);
+    try {
+        DBTransactionBegin();
+        try {
+            $result = $write();
+            DBTransactionCommit();
+            return $result;
+        } catch (Throwable $error) {
+            DBTransactionRollback();
+            throw $error;
+        }
+    } finally {
+        DBSetExceptionMode($previous);
+    }
 }
 
 /**

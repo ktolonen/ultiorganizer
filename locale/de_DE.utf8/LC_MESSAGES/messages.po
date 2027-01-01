@@ -1834,6 +1834,12 @@ msgstr ""
 "Administratorrechte, Spielerprofilrechte, Pool-Sichtbarkeit und Sichtbarkeit "
 "im Administrationsmenü werden nicht geändert."
 
+#: admin/poolgames.php:50 admin/poolgames.php:63 admin/reservations.php:33
+#: admin/seasongames.php:69 admin/seasons.php:56
+#: plugins/lisence_modifier.php:94
+msgid "Deletion failed."
+msgstr "Löschen fehlgeschlagen."
+
 #: admin/adduser.php:112
 msgid "Deliver the password to the user manually."
 msgstr "Gib dem Benutzer das Passwort manuell."
@@ -2861,10 +2867,6 @@ msgid "Game finished: write final score and get captain's signature."
 msgstr ""
 "Spiel beendet: Endergebnis eintragen und Unterschrift des Kapitaens einholen."
 
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "Game has"
-msgstr "Spiele hat"
-
 #: gameplay.php:699 teamcard.php:817 lib/timetable.functions.php:693
 msgid "Game history"
 msgstr "Frühere Spiele"
@@ -3023,13 +3025,15 @@ msgstr "Spiele existieren bereits."
 msgid "Games in selected event"
 msgstr "Spiele im gewählten Turnier"
 
+#: lib/data.functions.php:1290
+msgid "Games outside this event still use its teams or reservations."
+msgstr ""
+"Spiele in anderen Turnieren verwenden weiterhin Teams oder Reservierungen "
+"dieses Turniers."
+
 #: statistics.php:29 statistics.php:255
 msgid "Games played"
 msgstr "Gespielte Spiele"
-
-#: user/teamplayers.php:31
-msgid "Games played in the team:"
-msgstr "Im Team gespielt:"
 
 #: lib/common.functions.php:1674
 msgid "Games played together"
@@ -3167,10 +3171,6 @@ msgstr "Punkte bei Offence"
 #: gameplay.php:622
 msgid "Goals from turnovers"
 msgstr "Punkte nach Turnovers"
-
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "Goals must be removed before removing the team"
-msgstr "Punkte müssen entfernt werden bevor ein Team gelöscht werden kann"
 
 #: admin/seasonstandings.php:377
 msgid "Goals scored"
@@ -4780,6 +4780,10 @@ msgstr "Organisation"
 msgid "Organizer"
 msgstr "Organisator"
 
+#: admin/dbequalize.php:207 admin/dbequalize.php:211
+msgid "Orphan check"
+msgstr "Prüfung auf verwaiste Datensätze"
+
 #: lib/url.functions.php:128 user/playerprofile.php:268
 #: user/playerprofile.php:270
 msgid "Other"
@@ -5462,6 +5466,10 @@ msgstr "Neu berechnen"
 #: lib/scoresheethistory.functions.php:567
 msgid "Recalculated"
 msgstr "Neu berechnet"
+
+#: admin/dbequalize.php:213
+msgid "Reference"
+msgstr "Referenz"
 
 #: admin/eventviewer.php:107 admin/seasonscoresheethistory.php:44
 msgid "Refresh"
@@ -7506,6 +7514,10 @@ msgstr ""
 "Pool-Sichtbarkeit und Sichtbarkeit im Administrationsmenü werden nicht "
 "geändert."
 
+#: admin/dbequalize.php:212
+msgid "This report counts rows that reference missing records."
+msgstr "Dieser Bericht zählt Zeilen, die auf fehlende Datensätze verweisen."
+
 #: user/scoresheethistory.php:757
 msgid "This saved state could not be read"
 msgstr "Dieser gespeicherte Stand konnte nicht gelesen werden"
@@ -8487,12 +8499,13 @@ msgstr "beidh."
 msgid "bytes"
 msgstr "Bytes"
 
-#: user/teamplayers.php:30
+#: scorekeeper/addplayerlists.php:62 user/addplayerlists.php:85
+#: user/addplayerlists.php:167 user/teamplayers.php:30
 msgid "cannot be removed from the roster"
 msgstr "kann nicht aus dem Kader entfernt werden"
 
-#: admin/dbequalize.php:146 admin/dbequalize.php:168 admin/dbequalize.php:175
-#: admin/dbequalize.php:182 admin/dbequalize.php:189
+#: admin/dbequalize.php:140 admin/dbequalize.php:162 admin/dbequalize.php:169
+#: admin/dbequalize.php:176 admin/dbequalize.php:183
 msgid "cannot delete"
 msgstr "kann nicht löschen"
 
@@ -8615,10 +8628,6 @@ msgstr "Assist des Punktes"
 #: lib/data.functions.php:658
 msgid "goal scorer"
 msgstr "Punktfänger"
-
-#: admin/poolgames.php:51 admin/seasongames.php:73
-msgid "goals"
-msgstr "Punkte"
 
 #: scorekeeper/addplayerlists.php:122
 msgid "has an invalid jersey number"

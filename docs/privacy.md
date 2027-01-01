@@ -89,3 +89,7 @@ Deletion:
 - write one non-identifying audit entry
 
 `uo_passwordresetrequest` has no foreign key, hence the explicit delete. It is left out of the report because a pending row holds a live reset token.
+
+Ordinary account deletion clears the deleted account's attribution on media
+links and accreditation records. Privacy deletion clears media-link
+attribution and deletes the account's accreditation records.

@@ -6,6 +6,7 @@ include_once 'lib/team.functions.php';
 include_once 'lib/club.functions.php';
 include_once 'lib/pool.functions.php';
 include_once 'lib/series.functions.php';
+include_once 'lib/data.functions.php';
 $LAYOUT_ID = DBEQUALIZER;
 $title = _("Database equalization");
 $filter = 'teams';
@@ -23,25 +24,18 @@ if (!empty($_GET["filter"])) {
 } elseif (!empty($_POST["filter"])) {
     $filter = $_POST["filter"];
 }
-if (!in_array($filter, ['teams', 'clubs', 'pools', 'series', 'profiles'], true)) {
+if (!in_array($filter, ['teams', 'clubs', 'pools', 'series', 'profiles', 'orphans'], true)) {
     $filter = 'teams';
 }
 
 if (isset($_POST['deleteorphan']) && isSuperAdmin() && $filter == 'profiles') {
-    $orphanCount = (int) DBQueryToValue("
-		SELECT COUNT(*) FROM uo_player_profile pr
-		LEFT JOIN uo_player p ON p.profile_id = pr.profile_id
-		LEFT JOIN uo_player_stats ps ON ps.profile_id = pr.profile_id
-		WHERE p.profile_id IS NULL AND ps.profile_id IS NULL
-	");
+    $deleted = DBRunTransaction(fn() => DeleteUnreferencedPlayerProfiles());
+    $orphanCount = count($deleted);
 
     if ($orphanCount > 0) {
-        DBQuery("
-			DELETE pr FROM uo_player_profile pr
-			LEFT JOIN uo_player p ON p.profile_id = pr.profile_id
-			LEFT JOIN uo_player_stats ps ON ps.profile_id = pr.profile_id
-			WHERE p.profile_id IS NULL AND ps.profile_id IS NULL
-		");
+        foreach ($deleted as $profile) {
+            DeleteProfileUpload('players', $profile['profile_id'], $profile['profile_image']);
+        }
         $result .= "<p>" . sprintf(_("Deleted %d orphan profiles"), $orphanCount) . "</p>";
     } else {
         $result .= "<p>" . _("No orphan profiles found") . "</p>";
@@ -161,30 +155,30 @@ if (isset($_POST['deleteorphan']) && isSuperAdmin() && $filter == 'profiles') {
     $name = $_POST["newname"];
     foreach ($ids as $id) {
         if ($filter == 'teams') {
-            if (CanDeleteTeam($id)) {
-                $result .= "<p>" . utf8entities(TeamName($id)) . " " . _("removed") . "</p>";
-                DeleteTeam($id);
+            $label = TeamName($id);
+            if ($label !== null && DeleteTeam($id)) {
+                $result .= "<p>" . utf8entities($label) . " " . _("removed") . "</p>";
             } else {
                 $result .= "<p class='warning'>" . utf8entities(TeamName($id)) . " " . _("cannot delete") . "</p>";
             }
         } elseif ($filter == 'clubs') {
-            if (CanDeleteClub($id)) {
-                $result .= "<p>" . utf8entities(ClubName($id)) . " " . _("removed") . "</p>";
-                RemoveClub($id);
+            $label = ClubName($id);
+            if ($label !== null && RemoveClub($id)) {
+                $result .= "<p>" . utf8entities($label) . " " . _("removed") . "</p>";
             } else {
                 $result .= "<p class='warning'>" . utf8entities(ClubName($id)) . " " . _("cannot delete") . "</p>";
             }
         } elseif ($filter == 'pools') {
-            if (CanDeletePool($id)) {
-                $result .= "<p>" . utf8entities(PoolName($id)) . " " . _("removed") . "</p>";
-                DeletePool($id);
+            $label = PoolName($id);
+            if ($label !== null && DeletePool($id)) {
+                $result .= "<p>" . utf8entities($label) . " " . _("removed") . "</p>";
             } else {
                 $result .= "<p class='warning'>" . utf8entities(PoolName($id)) . " " . _("cannot delete") . "</p>";
             }
         } elseif ($filter == 'series') {
-            if (CanDeleteSeries($id)) {
-                $result .= "<p>" . utf8entities(SeriesName($id)) . " " . _("removed") . "</p>";
-                DeletePool($id);
+            $label = SeriesName($id);
+            if ($label !== null && DeleteSeries($id)) {
+                $result .= "<p>" . utf8entities($label) . " " . _("removed") . "</p>";
             } else {
                 $result .= "<p class='warning'>" . utf8entities(SeriesName($id)) . " " . _("cannot delete") . "</p>";
             }
@@ -199,18 +193,35 @@ pageTopHeadClose($title);
 leftMenu($LAYOUT_ID);
 contentStart();
 $html .= $result;
-$html .=  "<div>\n";
-$html .=  _("List") . ": ";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=teams'>" . _("Teams") . "</a>";
-$html .=  "&nbsp;&nbsp;";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=clubs'>" . _("Clubs") . "</a>";
-$html .=  "&nbsp;&nbsp;";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=pools'>" . _("Pools") . "</a>";
-$html .=  "&nbsp;&nbsp;";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=series'>" . _("Division") . "</a>";
-$html .=  "&nbsp;&nbsp;";
-$html .=  "<a href='" . utf8entities($baseurl) . "&amp;filter=profiles'>" . _("Profiles") . "</a>";
-$html .=  "</div>\n";
+$filters = [
+    'teams' => _("Teams"),
+    'clubs' => _("Clubs"),
+    'pools' => _("Pools"),
+    'series' => _("Division"),
+    'profiles' => _("Profiles"),
+    'orphans' => _("Orphan check"),
+];
+$html .= "<div class='grouplinks'>";
+foreach ($filters as $key => $label) {
+    $class = $key === $filter ? 'groupinglink current' : 'groupinglink';
+    $current = $key === $filter ? " aria-current='page'" : '';
+    $html .= "<a class='$class'$current href='" . utf8entities($baseurl) . "&amp;filter=$key'>" . utf8entities($label) . "</a> ";
+}
+$html .= "</div>\n";
+
+if ($filter === 'orphans') {
+    $html .= "<h2>" . _("Orphan check") . "</h2>";
+    $html .= "<p>" . _("This report counts rows that reference missing records.") . "</p>";
+    $html .= "<table><thead><tr><th>" . _("Reference") . "</th><th>" . _("Rows") . "</th></tr></thead><tbody>";
+    foreach (DatabaseOrphanCounts() as $row) {
+        $html .= "<tr><td>" . utf8entities($row['reference_name']) . "</td><td class='right'>"
+            . (int) $row['row_count'] . "</td></tr>";
+    }
+    echo $html . "</tbody></table>";
+    contentEnd();
+    pageEnd();
+    return;
+}
 
 $html .=  "<form id='ids' method='post' action='" . utf8entities($baseurl) . "'>\n";
 

@@ -52,13 +52,8 @@ if (!empty($_POST['remove_x']) && !empty($_POST['hiddenDeleteId'])) {
         $html .= "<p class='warning'>" . _("You cannot remove a current event") . ".</p>";
         $ok = false;
     }
-    if ($ok) {
-        DeleteSeason($id);
-        //remove rights from deleted season
-        $propId = getPropId($_SESSION['uid'], 'editseason', $id);
-        RemoveEditSeason($_SESSION['uid'], $propId);
-        $propId = getPropId($_SESSION['uid'], 'userrole', 'seasonadmin:' . $id);
-        RemoveUserRole($_SESSION['uid'], $propId);
+    if ($ok && !DeleteSeason($id)) {
+        $html .= "<p class='warning'>" . _("Deletion failed.") . "</p>";
     }
 }
 //common page

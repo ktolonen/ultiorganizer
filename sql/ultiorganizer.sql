@@ -351,7 +351,8 @@ INSERT IGNORE INTO `uo_database` (`version`, `updated`) VALUES
 	(105, '2026-11-01 00:00:00'),
 	(106, '2026-11-15 00:00:00'),
 	(107, '2026-11-29 00:00:00'),
-	(108, '2026-12-25 00:00:00');
+	(108, '2026-12-25 00:00:00'),
+	(109, '2026-12-28 00:00:00');
 
 CREATE TABLE IF NOT EXISTS `uo_defense` (
   `game` int(10) NOT NULL,

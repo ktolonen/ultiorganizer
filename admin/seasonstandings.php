@@ -43,10 +43,11 @@ if (!empty($_POST['remove_x'])) {
     $pool = $_POST['PoolId'];
     $team = $_POST['TeamDeleteId'];
     if (CanDeleteTeamFromPool($pool, $team)) {
-        PoolDeleteTeam($pool, $team);
         $move = PoolGetMoveByTeam($pool, $team);
         if (count($move)) {
             PoolUndoMove($move[0]['frompool'], $move[0]['fromplacing'], $pool);
+        } else {
+            PoolDeleteTeam($pool, $team);
         }
     }
 }
