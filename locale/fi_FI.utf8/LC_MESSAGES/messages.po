@@ -874,6 +874,10 @@ msgstr "Vierasjoukkue"
 msgid "Away team forfeited"
 msgstr "Vierasjoukkue luovutti"
 
+#: lib/data.functions.php:2254
+msgid "Away team scheduling name"
+msgstr "Vierasjoukkueen aikataulutusnimi"
+
 #: cust/bula/head.php:12
 msgid "BULA"
 msgstr "BULA"
@@ -1219,6 +1223,23 @@ msgstr ""
 #, php-format
 msgid "Cleaned up %d orphan rows."
 msgstr "Siivottiin %d orpoa riviä."
+
+#: admin/dbequalize.php:259
+msgid "Cleanup clears the following pool reference and keeps the pool."
+msgstr "Siivous tyhjentää viittauksen seuraavaan lohkoon ja säilyttää lohkon."
+
+#: admin/dbequalize.php:261
+msgid "Cleanup deletes the link only if no game media entry uses it."
+msgstr ""
+"Siivous poistaa linkin vain, jos yksikään pelin mediatapahtuma ei käytä sitä."
+
+#: admin/dbequalize.php:260
+msgid ""
+"Cleanup deletes the unreferenced player profile and its uploaded profile "
+"image."
+msgstr ""
+"Siivous poistaa pelaajaprofiilin, johon ei viitata, ja sen ladatun "
+"profiilikuvan."
 
 #: admin/dbequalize.php:239 scorekeeper/addhalftime.php:116
 #: user/addresult.php:126
@@ -1967,6 +1988,10 @@ msgstr "Sarjavastaava"
 msgid "Division seeding"
 msgstr "Rankkaus sarjassa"
 
+#: lib/data.functions.php:2140
+msgid "Division statistics record"
+msgstr "Sarjan tilastotietue"
+
 #: seriesstatus.php:119
 msgid "Division statistics:"
 msgstr "Sarjan tilastot:"
@@ -2261,6 +2286,10 @@ msgstr "Syötä pelin pelaajat."
 msgid "Enter your new password below."
 msgstr "Syötä uusi salasanasi alle."
 
+#: lib/data.functions.php:2237
+msgid "Entry"
+msgstr "Merkintä"
+
 #: admin/dbadmin.php:73
 msgid "Equalization"
 msgstr "Yhdenmukaistaminen"
@@ -2533,6 +2562,10 @@ msgstr "Pelipaikat"
 msgid "Field position/role"
 msgstr "Pelipaikka"
 
+#: lib/data.functions.php:2138 lib/data.functions.php:2188
+msgid "Field reservation"
+msgstr "Kenttävaraus"
+
 #: menufunctions.php:396
 msgid "Field reservations"
 msgstr "Kenttävaraukset"
@@ -2599,6 +2632,10 @@ msgstr "Pelin tulos"
 #: admin/editgame.php:139
 msgid "Final scores"
 msgstr "Pelin tulos"
+
+#: lib/data.functions.php:2142
+msgid "Final standing"
+msgstr "Lopullinen sijoitus"
 
 #: menufunctions.php:519 menufunctions.php:692 seasonlist.php:33 teams.php:49
 #: admin/finalstandings.php:15 admin/finalstandings.php:21
@@ -2682,6 +2719,10 @@ msgstr "Seuraa sähköpostissa olevia ohjeita vahvistaaksesi rekisteröitymisen"
 #: register.php:102
 msgid "Follow the link in the email to confirm your registration."
 msgstr "Seuraa sähköpostissa olevaa linkkiä vahvistaaksesi rekisteröitymisen."
+
+#: lib/data.functions.php:2251
+msgid "Following pool"
+msgstr "Seuraava lohko"
 
 #: frontpage.php:40
 msgid "For feedback, improvement ideas, or any other questions, contact:"
@@ -2976,6 +3017,10 @@ msgstr "Ottelun tulos %s - %s päivitetty!"
 msgid "Game rounds"
 msgstr "Pelikierroksia"
 
+#: lib/data.functions.php:2255
+msgid "Game scheduling name"
+msgstr "Pelin aikataulutusnimi"
+
 #: user/addscoresheet.php:698 user/respgames.php:26
 msgid "Game scoresheet"
 msgstr "Pelin pöytäkirja"
@@ -3205,6 +3250,10 @@ msgstr "Kulta"
 msgid "Google Maps key"
 msgstr "Google Maps avain"
 
+#: lib/data.functions.php:2242
+msgid "Grant ID"
+msgstr "Käyttöoikeuden tunniste"
+
 #: admin/addseasonusers.php:111 admin/addseasonusers.php:136
 #: admin/addseasonusers.php:172 admin/addseasonusers.php:243
 #: admin/addseasonusers.php:291 admin/addteamadmins.php:100
@@ -3396,6 +3445,10 @@ msgstr "Kotijoukkueella on oikeus muuttaa pelin pöytäkirjaa"
 #: admin/serverconf.php:359
 msgid "Home team is game responsible"
 msgstr "Kotijoukkue on vastuussa pelistä"
+
+#: lib/data.functions.php:2253
+msgid "Home team scheduling name"
+msgstr "Kotijoukkueen aikataulutusnimi"
 
 #: clubcard.php:68 menufunctions.php:286 menufunctions.php:292
 #: lib/url.functions.php:128
@@ -3838,6 +3891,10 @@ msgstr "Lisenssi vuodelle:"
 msgid "Link"
 msgstr "Linkki"
 
+#: lib/data.functions.php:2238
+msgid "Link ID"
+msgstr "Linkin tunniste"
+
 #: admin/privacyplayer.php:107
 #, php-format
 msgid "Linked player rows: %d"
@@ -4063,6 +4120,10 @@ msgstr "Joukkosyöttäminen"
 msgid "Media added"
 msgstr "Media lisätty"
 
+#: lib/data.functions.php:2151
+msgid "Media event"
+msgstr "Mediatapahtuma"
+
 #: user/addmedialink.php:196
 msgid "Media owner"
 msgstr "Median omistaja"
@@ -4120,10 +4181,23 @@ msgstr "Puuttuvat ID:t"
 msgid "Missing and duplicate shirt numbers"
 msgstr "Puuttuvat ja päällekkäiset pelinumerot"
 
+#: lib/data.functions.php:2223
+msgid "Missing from the game roster"
+msgstr "Puuttuu pelin pelaajalistalta"
+
 #: lib/club.functions.php:215 lib/player.functions.php:1190
 #: lib/season.functions.php:1600 lib/team.functions.php:1447
 msgid "Missing image processing support on the server."
 msgstr "Palvelimelta puuttuu kuvankäsittelyn tuki."
+
+#: lib/data.functions.php:2226
+msgid "Missing reference"
+msgstr "Puuttuva viittaus"
+
+#: admin/dbequalize.php:248 admin/dbequalize.php:327
+#, php-format
+msgid "Missing reference: %s"
+msgstr "Puuttuva viittaus: %s"
 
 #: lib/data.functions.php:1613
 #, php-format
@@ -4175,6 +4249,10 @@ msgstr "Spirit-pisteet puuttuvat joukkueelta %s. "
 #: teams.php:460
 msgid "Missing spirit submissions"
 msgstr "Puuttuvat spirit-arvioinnit"
+
+#: lib/data.functions.php:2224
+msgid "Missing timetable pool"
+msgstr "Aikataulun lohko puuttuu"
 
 #: lib/pool.functions.php:1418 lib/pool.functions.php:1425
 msgid "Mixed ratio rule"
@@ -4387,6 +4465,10 @@ msgstr "Lempinimi"
 #: user/teamplayers.php:235
 msgid "No"
 msgstr "Ei"
+
+#: lib/data.functions.php:2332
+msgid "No ID"
+msgstr "Ei tunnistetta"
 
 #: admin/seasonbanner.php:41
 msgid "No banner set."
@@ -4814,6 +4896,10 @@ msgstr "Meidän spirit verrattuna heidän spiritiinsä"
 msgid "Overall"
 msgstr "Yhteensä"
 
+#: lib/data.functions.php:2245
+msgid "Owner"
+msgstr "Omistaja"
+
 #: admin/reservations.php:147 lib/search.functions.php:784
 msgid "PDF"
 msgstr "PDF"
@@ -4881,6 +4967,10 @@ msgstr ""
 #: login/login_failed.php:24
 msgid "Password reset link sent."
 msgstr "Salasanan nollauslinkki lähetetty."
+
+#: lib/data.functions.php:2147
+msgid "Password reset request"
+msgstr "Salasanan palautuspyyntö"
 
 #: lib/user.functions.php:2341
 msgid "Password reset request for Ultiorganizer"
@@ -5070,6 +5160,10 @@ msgstr "Pelaajan tietosuojaraporttia ei voitu luoda."
 msgid "Player privacy tools"
 msgstr "Pelaajan tietosuojatyökalut"
 
+#: lib/data.functions.php:2152 lib/data.functions.php:2184
+msgid "Player profile"
+msgstr "Pelaajaprofiili"
+
 #: admin/select_userrole.php:59 user/userinfo.php:478 user/userinfo.php:515
 msgid "Player profile administrator"
 msgstr "Käyttäjien ylläpitäjä"
@@ -5253,6 +5347,10 @@ msgstr "Lohko on pelattu:"
 msgid "Pool is locked."
 msgstr "Lohko on lukittu."
 
+#: lib/data.functions.php:2134
+msgid "Pool membership"
+msgstr "Lohkojäsenyys"
+
 #: admin/addseasonpools.php:71
 msgid "Pool name is mandatory!"
 msgstr "Lohkon nimi on pakollinen tieto!"
@@ -5260,6 +5358,14 @@ msgstr "Lohkon nimi on pakollinen tieto!"
 #: poolstatus.php:51 poolstatus.php:74 admin/poolgames.php:18
 msgid "Pool not found"
 msgstr "Lohkoa ei löydy"
+
+#: lib/data.functions.php:2230
+msgid "Pool placing"
+msgstr "Sijoitus lohkossa"
+
+#: lib/data.functions.php:2320
+msgid "Pool selection"
+msgstr "Lohkon valinta"
 
 #: menufunctions.php:691 menufunctions.php:710 poolstatus.php:13
 #: poolstatus.php:24 poolstatus.php:36 poolstatus.php:50 poolstatus.php:73
@@ -5472,6 +5578,10 @@ msgstr "Laske uudelleen"
 msgid "Recalculated"
 msgstr "Laskettu uudelleen"
 
+#: admin/dbequalize.php:303
+msgid "Record"
+msgstr "Tietue"
+
 #: admin/dbequalize.php:231 admin/dbequalize.php:267
 msgid "Reference"
 msgstr "Viittaus"
@@ -5576,9 +5686,17 @@ msgstr "Vaihda linkki"
 msgid "Replace token"
 msgstr "Vaihda token"
 
+#: lib/data.functions.php:2236
+msgid "Requested"
+msgstr "Pyydetty"
+
 #: admin/addseasons.php:324
 msgid "Require accreditation"
 msgstr "Vaadi akkreditointi"
+
+#: admin/dbequalize.php:330
+msgid "Requires manual review"
+msgstr "Tarkistettava käsin"
 
 #: admin/dbadmin.php:37
 msgid "Rerun the conversion after cleanup."
@@ -6098,6 +6216,10 @@ msgstr "Tulostaulu"
 msgid "Scorekeeper"
 msgstr "Pöytäkirjanpitäjä"
 
+#: lib/data.functions.php:2146
+msgid "Scorekeeper access grant"
+msgstr "Scorekeeper-käyttöoikeus"
+
 #: gameplay.php:371 cust/default/pdfscoresheet.php:72
 #: cust/slkl/pdfscoresheet.php:73 cust/wfdf/pdfscoresheet.php:352
 #: cust/wfdf/pdfscoresheet.php:451 cust/wfdf/pdfscoresheet.php:1412
@@ -6449,6 +6571,10 @@ msgstr "Valitse käyttöoikeudet"
 msgid "Selected country's team standings and game results"
 msgstr "Valitun maan joukkueiden sijoitukset ja pelitulokset"
 
+#: lib/data.functions.php:2321
+msgid "Selected event"
+msgstr "Valittu tapahtuma"
+
 #: admin/privacyplayer.php:105
 msgid "Selected player"
 msgstr "Valittu pelaaja"
@@ -6509,6 +6635,10 @@ msgstr "Aseta pelikelloksi"
 #: scorekeeper/addresult.php:158
 msgid "Set rosters"
 msgstr "Aseta pelaajalistat"
+
+#: lib/data.functions.php:2241
+msgid "Setting ID"
+msgstr "Asetuksen tunniste"
 
 #: menufunctions.php:410 admin/seasonadmin.php:113 admin/spirit.php:458
 msgid "Settings"
@@ -6707,6 +6837,10 @@ msgstr "Lähde"
 msgid "Special playoff template"
 msgstr "Playoff puun malli"
 
+#: lib/data.functions.php:2135
+msgid "Special ranking"
+msgstr "Erikoissijoitus"
+
 #: menufunctions.php:689 menufunctions.php:731 spiritstatus.php:13 teams.php:51
 #: admin/addseasons.php:340 admin/spirit.php:443 admin/spiritsettings.php:71
 #: cust/wfdf/pdfscoresheet.php:936 user/addspirit.php:15
@@ -6732,6 +6866,10 @@ msgstr "Spirit-ylläpitäjät"
 #: lib/scoresheethistory.functions.php:598 user/scoresheethistory.php:113
 msgid "Spirit captain"
 msgstr "Spirit-kapteeni"
+
+#: lib/data.functions.php:2186
+msgid "Spirit category"
+msgstr "Spirit-luokka"
 
 #: admin/spiritsettings.php:78
 msgid "Spirit comments visible"
@@ -6872,6 +7010,10 @@ msgstr "Spirit-asetukset tallennettu."
 #: admin/spiritsettings.php:53
 msgid "Spirit settings were not saved."
 msgstr "Spirit-asetuksia ei tallennettu."
+
+#: lib/data.functions.php:2143
+msgid "Spirit statistics"
+msgstr "Spirit-tilastot"
 
 #: gameplay.php:74 ext/rss.php:151 ext/rss.php:195
 #: lib/scoresheethistory.functions.php:694 scorekeeper/endgame.php:26
@@ -7741,6 +7883,10 @@ msgstr ""
 msgid "Today"
 msgstr "Tänään"
 
+#: lib/data.functions.php:2243
+msgid "Token ID"
+msgstr "Tokenin tunniste"
+
 #: admin/apitokens.php:120
 msgid "Token created."
 msgstr "Token luotu."
@@ -7990,6 +8136,10 @@ msgstr "Tuntematon tapahtuman tuontitapa."
 msgid "Unnamed player"
 msgstr "Nimeämätön pelaaja"
 
+#: lib/data.functions.php:2225
+msgid "Unreferenced"
+msgstr "Vailla viittauksia"
+
 #: admin/schedule.php:379 admin/scorekeepinglinks.php:127
 msgid "Unscheduled"
 msgstr "Varaamatta"
@@ -8116,9 +8266,17 @@ msgstr "Oikeudet annettu: %s."
 msgid "User rights added for:"
 msgstr "Oikeudet annettu:"
 
+#: lib/data.functions.php:2319
+msgid "User role"
+msgstr "Käyttäjärooli"
+
 #: user/userinfo.php:390
 msgid "User roles"
 msgstr "Käyttöoikeudet"
+
+#: lib/data.functions.php:2145
+msgid "User setting"
+msgstr "Käyttäjäasetus"
 
 #: login.php:20 register.php:126 admin/adduser.php:110 admin/adduser.php:127
 #: admin/privacyuser.php:88 lib/search.functions.php:629

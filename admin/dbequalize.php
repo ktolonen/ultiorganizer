@@ -243,7 +243,10 @@ if ($filter === 'orphans') {
     } else {
         $detailUrl = $orphanUrl . '&reference=' . rawurlencode($reference);
         $html .= "<p><a href='" . utf8entities($orphanUrl) . "'>" . _("Back") . "</a></p>";
-        $html .= "<h3>" . utf8entities($reference) . "</h3>";
+        $category = $details['record'] . ' / ' . ($details['target'] === null
+            ? $details['issue']
+            : sprintf(_("Missing reference: %s"), $details['target']));
+        $html .= "<h3>" . utf8entities($category) . "</h3>";
         $canClean = in_array(true, array_map(fn($row) => (bool) $row['can_clean'], $details['rows']), true);
         $clearsFollower = $details['action'] === 'follower';
         $formUrl = utf8entities($detailUrl . "&page=$page");
@@ -252,10 +255,23 @@ if ($filter === 'orphans') {
             $_SESSION['orphanCleanupToken'] ??= bin2hex(random_bytes(16));
             $token = "<input type='hidden' name='orphanCleanupToken' value='" . utf8entities($_SESSION['orphanCleanupToken']) . "'/>";
         }
+        $actionNote = match ($details['action']) {
+            'follower' => _("Cleanup clears the following pool reference and keeps the pool."),
+            'profile' => _("Cleanup deletes the unreferenced player profile and its uploaded profile image."),
+            'url' => _("Cleanup deletes the link only if no game media entry uses it."),
+            default => '',
+        };
+        if ($actionNote !== '' && $details['rows'] !== []) {
+            $html .= "<p>" . utf8entities($actionNote) . "</p>";
+        }
         if ($details['eligible_count'] > 0) {
-            $confirmAll = utf8entities(json_encode($clearsFollower
-                ? _("Clear all eligible stale references in this category across all pages?")
-                : _("Delete all eligible orphan rows in this category across all pages?")));
+            $confirmAll = utf8entities(json_encode(implode("\n\n", array_filter([
+                $category . " (" . $details['eligible_count'] . ")",
+                $clearsFollower
+                    ? _("Clear all eligible stale references in this category across all pages?")
+                    : _("Delete all eligible orphan rows in this category across all pages?"),
+                $actionNote,
+            ]))));
             $label = $clearsFollower ? _("Clear all eligible references") : _("Delete all eligible rows");
             $html .= "<form method='post' action='$formUrl' onsubmit='return confirm($confirmAll)'>$token"
                 . "<p><button class='button' type='submit' name='cleanorphans' value='all'>"
@@ -266,10 +282,19 @@ if ($filter === 'orphans') {
         } elseif (!$canClean) {
             $html .= "<p>" . _("These rows require manual review.") . "</p>";
         } else {
-            $confirm = utf8entities(json_encode($clearsFollower
-                ? _("Clear the selected stale references?")
-                : _("Delete the selected orphan rows?")));
-            $html .= "<form id='orphan-rows' method='post' action='$formUrl' onsubmit='return confirm($confirm)'>$token";
+            $confirm = utf8entities(json_encode(implode("\n\n", array_filter([
+                $clearsFollower ? _("Clear the selected stale references?") : _("Delete the selected orphan rows?"),
+                $actionNote,
+            ]))));
+            $html .= "<form id='orphan-rows' method='post' action='$formUrl' onsubmit='"
+                . "var rows = this.querySelectorAll(&quot;input[data-orphan-row]:checked&quot;);"
+                . " if (!rows.length) return false;"
+                . " var examples = [];"
+                . " for (var i = 0; i < Math.min(rows.length, 3); i++) examples.push(rows[i].labels[0].innerText);"
+                . " if (rows.length > examples.length) examples.push(&quot;&hellip;&quot;);"
+                . " return confirm(" . utf8entities(json_encode($category))
+                . " + &quot; (&quot; + rows.length + &quot;)\\n\\n&quot; + examples.join(&quot;\\n\\n&quot;)"
+                . " + &quot;\\n\\n&quot; + $confirm);'>$token";
             $label = $clearsFollower ? _("Clear selected references") : _("Delete selected");
             $html .= "<p><button class='button' type='submit' name='cleanorphans' value='1'>" . $label . "</button></p>";
         }
@@ -280,15 +305,14 @@ if ($filter === 'orphans') {
                     . '"var rows = this.form.querySelectorAll(\'input[data-orphan-row]\');'
                     . ' for (var i = 0; i < rows.length; i++) rows[i].checked = this.checked;" /></th>';
             }
-            $html .= "<th>" . _("Reference") . "</th></tr></thead><tbody>";
+            $html .= "<th>" . _("Record") . "</th></tr></thead><tbody>";
             foreach ($details['rows'] as $index => $row) {
                 $eligible = (bool) $row['can_clean'];
                 unset($row['can_clean']);
-                $label = [];
-                foreach ($row as $column => $value) {
-                    $name = $value === null ? '' : ($details['names'][$column][$value] ?? '');
-                    $label[] = utf8entities($column . '=' . ($value ?? 'NULL'))
-                        . ($name === '' ? '' : ' (' . utf8entities(U_($name)) . ')');
+                $preview = $details['previews'][$index];
+                $fields = [];
+                foreach ($preview['fields'] as [$label, $value]) {
+                    $fields[] = utf8entities($label . ' ' . $value);
                 }
                 $html .= "<tr>";
                 if ($canClean) {
@@ -299,7 +323,21 @@ if ($filter === 'orphans') {
                     }
                     $html .= "</td>";
                 }
-                $text = implode(' ', $label);
+                $lines = [];
+                if ($preview['title'] !== $details['record'] || $fields === []) {
+                    $lines[] = "<strong>" . utf8entities($preview['title']) . "</strong>";
+                }
+                if ($fields !== []) {
+                    $lines[] = implode(' &middot; ', $fields);
+                }
+                if ($preview['missing'] !== null) {
+                    [$label, $value] = $preview['missing'];
+                    $lines[] = utf8entities(sprintf(_("Missing reference: %s"), $label . ' ' . $value));
+                }
+                if ($canClean && !$eligible) {
+                    $lines[] = _("Requires manual review");
+                }
+                $text = implode('<br/>', $lines);
                 $html .= "<td>" . ($eligible ? "<label for='orphan-row-$index'>$text</label>" : $text) . "</td></tr>";
             }
             $html .= "</tbody></table>";
