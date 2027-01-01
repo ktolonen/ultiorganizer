@@ -1724,6 +1724,9 @@ function upgrade108()
 
 function upgrade109()
 {
+    // Installations missing these foreign keys can have rows that would block
+    // the ALTER TABLE statements below. Remove rows with missing required
+    // parents before restoring the constraints.
     runQuery("DELETE st FROM uo_spirit_timeout st LEFT JOIN uo_game g ON g.game_id=st.game
         WHERE st.game IS NOT NULL AND g.game_id IS NULL");
     runQuery("DELETE fs FROM uo_team_final_standing fs
@@ -1735,6 +1738,8 @@ function upgrade109()
         LEFT JOIN uo_team t ON t.team_id=ss.team_id
         LEFT JOIN uo_spirit_category c ON c.category_id=ss.category_id
         WHERE t.team_id IS NULL OR c.category_id IS NULL");
+
+    // Keep team spirit statistics when only the optional event or division is missing.
     runQuery("UPDATE uo_team_spirit_stats ss LEFT JOIN uo_season s ON s.season_id=ss.season
         SET ss.season=NULL WHERE ss.season IS NOT NULL AND s.season_id IS NULL");
     runQuery("UPDATE uo_team_spirit_stats ss LEFT JOIN uo_series d ON d.series_id=ss.series
